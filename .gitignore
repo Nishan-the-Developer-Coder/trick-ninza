@@ -22,3 +22,4 @@ sitemap.xml
 /android/capacitor-cordova-android-plugins/
 *.apk
 *.aab
+.env
