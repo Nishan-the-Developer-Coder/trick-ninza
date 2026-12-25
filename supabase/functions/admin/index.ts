@@ -270,9 +270,12 @@ Deno.serve(async (req: Request) => {
 
 	try {
 		const url = new URL(req.url);
-		const path = url.pathname.replace(/\/+$/, "");
+		// The platform invokes this function under /functions/v1/admin; keep only the part after /admin.
+		const rawPath = url.pathname.replace(/\/+$/, "");
+		const adminIndex = rawPath.indexOf("/admin");
+		const path = adminIndex === -1 ? rawPath : rawPath.slice(adminIndex);
 
-		if (path === "/admin" || path === "/admin/" || path === "") {
+		if (path === "/admin" || path === "") {
 			if (req.method !== "GET") return fail(405, "Method not allowed.");
 			return new Response(adminPage(), { headers: { ...corsHeaders, "Content-Type": "text/html; charset=utf-8" } });
 		}

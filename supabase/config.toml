@@ -1,7 +1,4 @@
 project_id = "trick-ninza"
 
-[functions.admin-auth]
-verify_jwt = false
-
-[functions.admin-api]
+[functions.admin]
 verify_jwt = false
