@@ -1,0 +1,13 @@
+{
+  "projectId": "73928623",
+  "functions": {
+    "admin-api": {
+      "hasChanged": false,
+      "hash": "a2e4f0d2684b896f389315f433b743ee43c0a273e62e8b5562554799c12ab6b4"
+    },
+    "admin-auth": {
+      "hasChanged": false,
+      "hash": "a0ec830e4b8b1550adb2a305c2a27ad6fafa131da8d58f1fdbf81e7568f916b8"
+    }
+  }
+}
