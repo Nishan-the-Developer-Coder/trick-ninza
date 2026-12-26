@@ -9,10 +9,15 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 
-// Serve only public frontend assets (avoid exposing repo configs, scripts, or supabase files).
+// Serve only public frontend assets (avoid exposing repo configs, rules, or scripts).
 app.use("/src", express.static(path.join(__dirname, "src")));
 app.use("/fonts", express.static(path.join(__dirname, "fonts")));
 app.use("/public", express.static(path.join(__dirname, "public")));
+
+// Public Firebase web client configuration (required by the browser SDK).
+app.get("/firebase-applet-config.json", (_req, res) => {
+	res.sendFile(path.join(__dirname, "firebase-applet-config.json"));
+});
 
 const htmlPages = new Map([
 	["/", "index.html"],
@@ -21,6 +26,10 @@ const htmlPages = new Map([
 	["/addition.html", "addition.html"],
 	["/subtraction", "subtraction.html"],
 	["/subtraction.html", "subtraction.html"],
+	["/multiplication", "multiplication.html"],
+	["/multiplication.html", "multiplication.html"],
+	["/admin", "admin.html"],
+	["/admin.html", "admin.html"],
 	["/google716256c5752fd8c5.html", "google716256c5752fd8c5.html"],
 ]);
 

@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "Subject": {
+      "title": "Subject",
+      "description": "A top-level mental-math learning topic such as addition, subtraction, or multiplication.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kicker": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "copy": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "kicker", "copy", "sortOrder", "updatedAt"]
+    },
+    "Trick": {
+      "title": "Trick",
+      "description": "A mental-math shortcut lesson belonging to a subject.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "enum": ["addition", "subtraction", "multiplication"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tint": { "type": "string", "enum": ["saffron", "coral", "blue"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "formula": { "type": "string", "maxLength": 300 },
+        "steps": { "type": "array", "description": "Up to 12 step-by-step instructions." },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subjectId", "title", "label", "duration", "tint", "description", "formula", "steps", "sortOrder", "updatedAt"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "A multiple-choice quiz question attached to a trick.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trickId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "equation": { "type": "string", "maxLength": 200 },
+        "choices": { "type": "array", "description": "2 to 6 answer choice strings." },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "explanation": { "type": "string", "maxLength": 500 },
+        "difficulty": { "type": "string", "enum": ["warm-up", "stretch", "challenge"] },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "trickId", "prompt", "equation", "choices", "answer", "explanation", "difficulty", "sortOrder", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII learner progress profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "totalAttempts": { "type": "integer" },
+        "totalCorrect": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "masteredTricks": { "type": "array", "description": "Up to 100 mastered trick IDs." },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "totalAttempts", "totalCorrect", "streak", "bestStreak", "masteredTricks", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing the user's email address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "PracticeAttempt": {
+      "title": "PracticeAttempt",
+      "description": "Append-only record of a quiz or puzzle answer submitted by a signed-in learner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "trickId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "enum": ["addition", "subtraction", "multiplication"] },
+        "equation": { "type": "string", "maxLength": 200 },
+        "selectedChoice": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "isCorrect": { "type": "boolean" },
+        "isGenerated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "trickId", "subjectId", "equation", "selectedChoice", "isCorrect", "isGenerated", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Grants administrator privileges to a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "addedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable global copy and featured settings managed by administrators.",
+      "type": "object",
+      "properties": {
+        "announcement": { "type": "string", "maxLength": 240 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "routineText": { "type": "string", "maxLength": 300 },
+        "featuredSubject": { "type": "string", "enum": ["addition", "subtraction", "multiplication"] },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["announcement", "heroSubtitle", "routineText", "featuredSubject", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Publicly readable math subjects; writable only by administrators."
+    },
+    "/tricks/{trickId}": {
+      "schema": { "$ref": "#/entities/Trick" },
+      "description": "Publicly readable math tricks referencing a subject; writable only by administrators."
+    },
+    "/quiz_questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuizQuestion" },
+      "description": "Publicly readable quiz questions referencing a trick; writable only by administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII learner progress profile accessible to the owner or an administrator."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document (email) restricted strictly to owner or administrator."
+    },
+    "/practice_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/PracticeAttempt" },
+      "description": "Append-only quiz attempt history scoped to the owning user or administrators."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry managed exclusively by existing administrators."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable site configuration (`site`) editable only by administrators."
+    }
+  }
+}

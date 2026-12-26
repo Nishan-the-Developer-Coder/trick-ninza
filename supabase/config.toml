@@ -1,4 +1,0 @@
-project_id = "trick-ninza"
-
-[functions.admin]
-verify_jwt = false
