@@ -321,36 +321,44 @@ export async function loadUserAttempts(uid, maxCount = 30) {
 export async function seedDefaultContent(adminUser) {
 	if (!adminUser) throw new Error("Sign in required.");
 	const { db } = await initFirebase();
-	const chunkSize = 10; // Keeps existsAfter() lookups per batch well under Firestore's 20-call limit.
+	const chunkSize = 5; // Keeps rule lookups well under Firestore's 20-call batch limit even for non-owner admins.
+	let stage = "seed_default_content/subjects";
 	try {
-		// 1. Seed subjects and default site settings first (0 cross-doc lookups).
-		const baseBatch = writeBatch(db);
+		// 1. Seed subjects first (0 cross-doc lookups).
+		const subjectBatch = writeBatch(db);
 		for (const subject of DEFAULT_SUBJECTS) {
 			const clean = sanitizeSubjectPayload(subject, subject.id);
-			baseBatch.set(doc(db, "subjects", clean.id), { ...clean, updatedAt: serverTimestamp() });
+			subjectBatch.set(doc(db, "subjects", clean.id), { ...clean, updatedAt: serverTimestamp() });
 		}
+		await subjectBatch.commit();
+
+		// 2. Seed default site settings (0 cross-doc lookups).
+		stage = "seed_default_content/settings/site";
 		const cleanSettings = sanitizeSettingsPayload(DEFAULT_SITE_SETTINGS);
-		baseBatch.set(doc(db, "settings", "site"), {
+		await setDoc(doc(db, "settings", "site"), {
 			...cleanSettings,
 			updatedAt: serverTimestamp(),
 			updatedBy: adminUser.uid,
 		});
-		await baseBatch.commit();
 
-		// 2. Seed tricks in small batches (<= 10 existsAfter() checks per batch).
+		// 3. Seed tricks in small batches (<= 5 existsAfter() checks per batch).
 		for (let i = 0; i < DEFAULT_TRICKS.length; i += chunkSize) {
+			const slice = DEFAULT_TRICKS.slice(i, i + chunkSize);
+			stage = `seed_default_content/tricks/${slice[0].id}`;
 			const trickBatch = writeBatch(db);
-			for (const trick of DEFAULT_TRICKS.slice(i, i + chunkSize)) {
+			for (const trick of slice) {
 				const clean = sanitizeTrickPayload(trick, trick.id);
 				trickBatch.set(doc(db, "tricks", clean.id), { ...clean, updatedAt: serverTimestamp() });
 			}
 			await trickBatch.commit();
 		}
 
-		// 3. Seed quiz questions in small batches (<= 10 existsAfter() checks per batch).
+		// 4. Seed quiz questions in small batches (<= 5 existsAfter() checks per batch).
 		for (let i = 0; i < DEFAULT_QUESTIONS.length; i += chunkSize) {
+			const slice = DEFAULT_QUESTIONS.slice(i, i + chunkSize);
+			stage = `seed_default_content/quiz_questions/${slice[0].id}`;
 			const qBatch = writeBatch(db);
-			for (const q of DEFAULT_QUESTIONS.slice(i, i + chunkSize)) {
+			for (const q of slice) {
 				const clean = sanitizeQuestionPayload(q, q.id);
 				qBatch.set(doc(db, "quiz_questions", clean.id), { ...clean, updatedAt: serverTimestamp() });
 			}
@@ -363,7 +371,7 @@ export async function seedDefaultContent(adminUser) {
 			questions: DEFAULT_QUESTIONS.length,
 		};
 	} catch (error) {
-		handleFirestoreError(error, OperationType.WRITE, "seed_default_content");
+		handleFirestoreError(error, OperationType.WRITE, stage);
 	}
 }
 

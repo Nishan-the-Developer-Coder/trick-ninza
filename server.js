@@ -10,7 +10,15 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 
 // Serve only public frontend assets (avoid exposing repo configs, rules, or scripts).
-app.use("/src", express.static(path.join(__dirname, "src")));
+app.use(
+	"/src",
+	express.static(path.join(__dirname, "src"), {
+		etag: true,
+		setHeaders: (res) => {
+			res.setHeader("Cache-Control", "no-cache");
+		},
+	}),
+);
 app.use("/fonts", express.static(path.join(__dirname, "fonts")));
 app.use("/public", express.static(path.join(__dirname, "public")));
 
