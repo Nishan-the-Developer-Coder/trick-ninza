@@ -30,6 +30,8 @@ const htmlPages = new Map([
 	["/multiplication.html", "multiplication.html"],
 	["/admin", "admin.html"],
 	["/admin.html", "admin.html"],
+	["/robots.txt", "robots.txt"],
+	["/sitemap.xml", "sitemap.xml"],
 	["/google716256c5752fd8c5.html", "google716256c5752fd8c5.html"],
 ]);
 

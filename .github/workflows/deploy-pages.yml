@@ -1,0 +1,66 @@
+name: Deploy Trick-Ninza to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check src/data.js
+          node --check src/firebase-app.js
+          node --check src/home.js
+          node --check src/admin.js
+          node --check src/addition.js
+          node --check src/subtraction.js
+          node --check src/multiplication.js
+
+      - name: Assemble static site artifact
+        run: |
+          mkdir -p _site
+          cp index.html addition.html subtraction.html multiplication.html admin.html 404.html _site/
+          cp robots.txt sitemap.xml .nojekyll _site/
+          cp firebase-applet-config.json _site/
+          if [ -f google716256c5752fd8c5.html ]; then cp google716256c5752fd8c5.html _site/; fi
+          cp -r src fonts public _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

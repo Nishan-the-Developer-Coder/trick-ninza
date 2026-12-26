@@ -61,7 +61,8 @@ let googleProvider = null;
 export async function initFirebase() {
 	if (initPromise) return initPromise;
 	initPromise = (async () => {
-		const res = await fetch("/firebase-applet-config.json");
+		const configUrl = new URL("../firebase-applet-config.json", import.meta.url);
+		const res = await fetch(configUrl);
 		if (!res.ok) throw new Error("Failed to load Firebase configuration.");
 		const cfg = await res.json();
 		appInstance = getApps().length ? getApp() : initializeApp(cfg);
