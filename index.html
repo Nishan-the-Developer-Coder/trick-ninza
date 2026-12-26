@@ -1,67 +1,2081 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<title>Math Trick Ninza | Friendly Mental Math Practice</title>
-		<meta name="description" content="Learn friendly mental-math shortcuts with Trick-Ninza's interactive addition and subtraction practice." />
-		<link rel="canonical" href="https://nishan-the-developer-coder.github.io/trick-ninza/" />
-		<meta property="og:title" content="Math Trick Ninza | Friendly Mental Math Practice" />
-		<meta property="og:description" content="Learn friendly mental-math shortcuts with interactive addition and subtraction practice." />
-		<meta property="og:url" content="https://nishan-the-developer-coder.github.io/trick-ninza/" />
-		<meta property="og:type" content="website" />
-		<meta name="twitter:card" content="summary" />
-		<meta name="google-site-verification" content="lwlBjspc41nO5uXKmkqymJPWuhPVY_Q5Piw2mBv8-fo" />
-		<link rel="stylesheet" href="src/fonts.css" />
-		<link rel="stylesheet" href="src/material-symbols.css" />
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.css" integrity="sha384-pHXqrv3W6LFGpC4ffQEL90CJmTBI3rdcCWFOTfFiHrD3lMEY5zC3v4hYBhS2YGIi" crossorigin="anonymous" />
-		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.js" integrity="sha384-e3vlPAvhDRdkx+oYeJja1PD+npQ2/+zdMck4nH0/fqHOCK2iDt9S3/RYjeuZwKFJ" crossorigin="anonymous"></script>
-		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
-		<link rel="icon" href="public/favicon.png" />
-		<link rel="stylesheet" href="src/styles.css" />
-		<!-- Provide the site's identity metadata to search engines. -->
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "WebSite",
-				"name": "Math Trick Ninza",
-				"alternateName": ["Trick-Ninza", "Trick Ninza Math"],
-				"url": "https://nishan-the-developer-coder.github.io/trick-ninza/"
-			}
-		</script>
-		<script data-goatcounter="https://nishansinghacounting.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-	  <meta property="og:image" content="https://bolt.new/static/og_default.png">
-	  <meta name="twitter:card" content="summary_large_image">
-	  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
-	</head>
-	<body data-page="home" data-subject="addition">
-		<div id="app">
-			<!-- Crawlable fallback content before JavaScript renders the interactive app. -->
-			<div class="seo-preload-text">
-				<h1>Math Trick Ninza | Interactive Mental Math Practice</h1>
-				<p>
-					Welcome to Trick-Ninza, your ultimate destination for friendly mental math practice. Learn rapid mental math shortcuts, master
-					addition and subtraction techniques.
-				</p>
-				<h2>Mental Math Shortcuts & Lessons</h2>
-				<p>Discover structured calculation tricks to speed up your addition and subtraction skills.</p>
-				<nav aria-label="Math trick lessons">
-					<a href="addition.html">Addition Tricks</a>
-					<a href="subtraction.html">Subtraction Tricks</a>
-					<a href="multiplication.html">Multiplication Tricks</a>
-				</nav>
-			</div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Math Trick Ninza | Friendly Mental Math Practice</title>
+  <meta name="description" content="Learn friendly mental-math shortcuts with Trick-Ninza's interactive addition, subtraction, and multiplication practice." />
+  <meta property="og:title" content="Math Trick Ninza | Friendly Mental Math Practice" />
+  <meta property="og:description" content="Learn friendly mental-math shortcuts with interactive addition, subtraction, and multiplication practice." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-site-verification" content="lwlBjspc41nO5uXKmkqymJPWuhPVY_Q5Piw2mBv8-fo" />
+  <link rel="icon" href="public/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/beer.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.css" integrity="sha384-pHXqrv3W6LFGpC4ffQEL90CJmTBI3rdcCWFOTfFiHrD3lMEY5zC3v4hYBhS2YGIi" crossorigin="anonymous" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/beer.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.js" integrity="sha384-e3vlPAvhDRdkx+oYeJja1PD+npQ2/+zdMck4nH0/fqHOCK2iDt9S3/RYjeuZwKFJ" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Math Trick Ninza","alternateName":["Trick-Ninza","Trick Ninza Math"],"url":"https://nishan-the-developer-coder.github.io/trick-ninza/"}</script>
+  <style>
+    :root {
+      --font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --tn-radius: 1.25rem;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      max-width: 100%;
+      font-family: var(--font);
+    }
+    i, .material-symbols-outlined {
+      font-family: "Material Symbols Outlined";
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    header.app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 0.5rem 1rem;
+      min-height: 4rem;
+    }
+    main.responsive {
+      max-width: 78rem;
+      padding-bottom: 6.5rem;
+      min-height: calc(100vh - 4rem);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--on-surface);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-link img {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.5rem;
+      object-fit: cover;
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      text-wrap: balance;
+      margin: 0.25rem 0 0.75rem;
+    }
+    .hero-title span {
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      text-wrap: balance;
+      margin: 0.15rem 0 0.5rem;
+    }
+    .meta-line {
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.5rem;
+    }
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .single-line {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .avatar-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .card-clean {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      box-shadow: none;
+    }
+    .card-surface {
+      background: var(--surface-container);
+      box-shadow: none;
+    }
+    .eq-box {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      max-width: 100%;
+      text-align: center;
+    }
+    .eq-stack {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .eq-stack { grid-template-columns: 1fr; }
+      .eq-arrow { transform: rotate(90deg); justify-self: center; }
+    }
+    .formula-box {
+      background: var(--surface-container-high);
+      border-radius: 0.9rem;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .katex-display {
+      margin: 0.35em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding-bottom: 0.15rem;
+    }
+    .katex {
+      font-size: 1.05em;
+      color: inherit;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: var(--surface-container-highest);
+    }
+    .video-frame iframe, .video-el {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 1rem;
+    }
+    .video-el { position: static; max-height: 24rem; background: #000; }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: 0.65rem;
+      margin: 0.85rem 0;
+    }
+    .choice-btn {
+      min-height: 3rem;
+      border-radius: 0.9rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background 150ms ease;
+    }
+    .choice-btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--surface-container-high); }
+    .choice-btn.is-correct { background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); }
+    .choice-btn.is-wrong { background: var(--error-container); color: var(--on-error-container); border-color: var(--error); }
+    .step-item {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .step-item:last-child { border-bottom: 0; }
+    .step-num {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .trick-card {
+      transition: border-color 180ms ease;
+    }
+    .trick-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-align: left;
+      background: transparent;
+      color: var(--on-surface);
+      border: 0;
+      padding: 0.25rem 0;
+      margin: 0;
+      height: auto;
+      border-radius: 0.75rem;
+      box-shadow: none;
+    }
+    .trick-head:hover { background: transparent; }
+    .trick-badge {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.85rem;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    .trick-badge.is-mastered {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .trick-head-copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .trick-title {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .demo-banner {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 0.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+    }
+    .announce-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .announce-bar.tone-info { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .announce-bar.tone-success { background: var(--primary-container); color: var(--on-primary-container); }
+    .announce-bar.tone-warning { background: var(--error-container); color: var(--on-error-container); }
+    .math-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.6rem;
+      border-radius: 0.85rem;
+      background: var(--surface-container-high);
+      margin-bottom: 0.4rem;
+    }
+    .math-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .math-group-label {
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      margin-right: 0.15rem;
+      font-weight: 600;
+    }
+    .math-tool {
+      min-height: 1.9rem;
+      padding: 0 0.45rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .math-tool:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .math-preview {
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      margin: 0.35rem 0 0.85rem;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+    .math-err { color: var(--error); font-size: 0.8rem; margin-top: 0.25rem; }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+      gap: 0.6rem;
+    }
+    .swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.9rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .swatch-btn.active { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
+    .swatch-dot { width: 1.1rem; height: 1.1rem; border-radius: 50%; flex-shrink: 0; }
+    .fab-sticky {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 80;
+    }
+    @media (max-width: 600px) {
+      .fab-sticky { bottom: 5.25rem; right: 1rem; }
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .loading-center {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+    }
+    .compact-mode main.responsive { padding-top: 0.5rem; }
+    .compact-mode article.round { padding: 0.85rem; }
+    dialog.modal { max-height: 90vh; overflow-y: auto; }
+    dialog.modal.wide { width: min(46rem, 94vw); max-width: 94vw; }
+    .divider-line { border: 0; border-top: 1px solid var(--outline-variant); margin: 1rem 0; }
+    .scroll-row { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.4rem; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; }
+    .scroll-row > * { flex-shrink: 0; }
+    .nav-rail-spacer { flex: 1; }
+    nav.left.m.l a, nav.bottom.s a { cursor: pointer; text-decoration: none; }
+    footer.app-footer {
+      margin-top: 2.5rem;
+      padding: 1.25rem 0 0.5rem;
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+    }
+    .hint-text { color: var(--on-surface-variant); font-size: 0.85rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="light">
+  <nav class="left m l" id="nav-rail" aria-label="Primary navigation">
+    <a data-nav="home" class="active"><i>home</i><span>Home</span></a>
+    <a data-nav="learn"><i>menu_book</i><span>Learn</span></a>
+    <a data-nav="puzzles"><i>casino</i><span>Puzzles</span></a>
+    <a data-nav="history"><i>history</i><span>History</span></a>
+    <a data-nav="admin"><i>admin_panel_settings</i><span>Admin</span></a>
+    <span class="nav-rail-spacer"></span>
+    <a data-action="open-theme" aria-label="Appearance"><i>palette</i><span>Theme</span></a>
+    <a data-action="toggle-mode" aria-label="Toggle light or dark mode"><i id="rail-mode-icon">dark_mode</i><span>Mode</span></a>
+  </nav>
 
-			<!-- Keep the initial screen useful while the shared app script initializes. -->
-			<div class="app-loading-screen" data-nosnippet>
-				<svg class="spinner" viewBox="0 0 72 72" role="presentation" aria-hidden="true">
-					<circle class="spinner-track" cx="36" cy="36" r="30"></circle>
-					<circle class="spinner-progress" cx="36" cy="36" r="30"></circle>
-				</svg>
-				<p class="app-loading-text" role="status">Loading Web Homepage...</p>
-			</div>
-		</div>
-		<script type="module" src="src/home.js"></script>
-	</body>
+  <nav class="bottom s" id="nav-bottom" aria-label="Mobile navigation">
+    <a data-nav="home" class="active"><i>home</i><span>Home</span></a>
+    <a data-nav="learn"><i>menu_book</i><span>Learn</span></a>
+    <a data-nav="puzzles"><i>casino</i><span>Puzzles</span></a>
+    <a data-nav="history"><i>history</i><span>History</span></a>
+    <a data-nav="admin"><i>admin_panel_settings</i><span>Admin</span></a>
+  </nav>
+
+  <header class="app-topbar">
+    <nav class="no-padding">
+      <a class="brand-link" href="#home" data-nav="home">
+        <img src="public/favicon.png" alt="" />
+        <span id="header-brand">Trick-Ninza</span>
+      </a>
+      <span class="max"></span>
+      <button class="circle transparent" data-action="open-theme" title="Dynamic theme" aria-label="Choose theme color"><i>palette</i></button>
+      <button class="circle transparent" data-action="toggle-mode" title="Light / Dark mode" aria-label="Toggle dark mode"><i id="top-mode-icon">dark_mode</i></button>
+      <span id="header-auth"></span>
+    </nav>
+  </header>
+
+  <section id="demo-bar-slot"></section>
+
+  <main class="responsive" id="app-main">
+    <section class="loading-center" role="status">
+      <progress class="circle wavy large"></progress>
+      <p class="hint-text">Loading Trick-Ninza...</p>
+    </section>
+  </main>
+
+  <section id="fab-slot"></section>
+
+  <dialog class="modal" id="theme-dialog" aria-labelledby="theme-dialog-title">
+    <h5 id="theme-dialog-title">Appearance</h5>
+    <p class="hint-text">Pick a Material 3 Expressive seed color or switch between light and dark modes.</p>
+    <nav class="group max small-margin" aria-label="Color mode">
+      <button class="max left-round" data-action="set-mode" data-mode="light"><i>light_mode</i><span>Light</span></button>
+      <button class="max no-round" data-action="set-mode" data-mode="dark"><i>dark_mode</i><span>Dark</span></button>
+      <button class="max right-round" data-action="set-mode" data-mode="auto"><i>brightness_auto</i><span>Auto</span></button>
+    </nav>
+    <p class="small bold small-margin">Seed color</p>
+    <section class="swatch-grid" id="theme-swatches"></section>
+    <nav class="small-margin middle-align">
+      <label class="row middle-align" style="gap:0.6rem;cursor:pointer;">
+        <input type="color" id="custom-seed-input" value="#6750A4" aria-label="Custom theme color" />
+        <span>Custom hex color</span>
+      </label>
+    </nav>
+    <nav class="right-align">
+      <button class="border round" data-action="close-dialog" data-dialog="theme-dialog">Done</button>
+    </nav>
+  </dialog>
+
+  <dialog class="modal" id="tour-dialog" aria-labelledby="tour-title">
+    <p class="hint-text" id="tour-step-meta">Step 1 of 4</p>
+    <h5 id="tour-title">Welcome to Trick-Ninza</h5>
+    <p id="tour-copy"></p>
+    <progress class="wavy small-margin" id="tour-progress" value="25" max="100"></progress>
+    <nav class="right-align">
+      <button class="transparent link" data-action="tour-end">Skip</button>
+      <button class="border round" id="tour-prev-btn" data-action="tour-prev">Back</button>
+      <button class="round primary" id="tour-next-btn" data-action="tour-next">Next</button>
+    </nav>
+  </dialog>
+
+  <dialog class="modal" id="info-dialog" aria-labelledby="info-title">
+    <h5 id="info-title">Math Trick Ninza</h5>
+    <p id="info-copy"></p>
+    <p class="hint-text" id="info-support"></p>
+    <nav class="right-align">
+      <a class="border round button" id="info-github" target="_blank" rel="noopener noreferrer"><i>open_in_new</i><span>GitHub</span></a>
+      <button class="round primary" data-action="close-dialog" data-dialog="info-dialog">Close</button>
+    </nav>
+  </dialog>
+
+  <dialog class="modal wide" id="modal-dialog" aria-label="Dialog"></dialog>
+
+  <div class="snackbar" id="snackbar" role="status">
+    <i id="snack-icon">info</i>
+    <span id="snack-text"></span>
+  </div>
+
+  <script type="module">
+    const CATALOG_DATA = {"subjects":[{"id":"addition","label":"Addition","kicker":"Addition foundations","copy":"Fast addition is knowing which place-value move to look for first.","sortOrder":1},{"id":"subtraction","label":"Subtraction","kicker":"Subtraction foundations","copy":"Subtract with less borrowing by rounding, complementing, and working in friendly chunks.","sortOrder":2},{"id":"multiplication","label":"Multiplication","kicker":"Multiplication foundations","copy":"Multiply larger numbers in your head with digit patterns, halving, squares, and friendly bases.","sortOrder":3}],"tricks":[{"id":"add-left-right","subjectId":"addition","title":"Left-to-right addition","label":"Start here","duration":"4 min","tint":"saffron","description":"Process numbers from left to right to match how your mind reads digits. Add the highest place values first, then finish with the ones.","formula":"$$456 + 328 = 700 + 70 + 14 = 784$$","steps":["Add the hundreds: $400 + 300 = 700$.","Add the tens: $50 + 20 = 70$.","Add the ones and combine: $6 + 8 = 14$, so $700 + 70 + 14 = 784$."],"sortOrder":1},{"id":"add-making-tens","subjectId":"addition","title":"Making tens","label":"Friendly pairs","duration":"4 min","tint":"coral","description":"Scan a vertical column for pairs that make $10$. Count each pair as one clean ten, then add any digits left over.","formula":"$$7 + 4 + 3 + 6 = (7 + 3) + (4 + 6) = 20$$","steps":["Look for friendly pairs: $7 + 3$ and $4 + 6$.","Treat each pair as $10$.","Combine the tens: $10 + 10 = 20$."],"sortOrder":2},{"id":"add-compensation","subjectId":"addition","title":"Compensation method","label":"Round and adjust","duration":"5 min","tint":"blue","description":"Round a number to a nearby multiple of $10$ or $100$, add the easy number, then subtract the extra amount you added.","formula":"$$464 + 298 = 464 + 300 - 2 = 762$$","steps":["Round $298$ up to $300$.","Add $464 + 300 = 764$.","Subtract the extra $2$: $764 - 2 = 762$."],"sortOrder":3},{"id":"add-dot-method","subjectId":"addition","title":"Dot method for multi-row addition","label":"Tall columns","duration":"5 min","tint":"saffron","description":"When a vertical column has many single digits, keep only the ones digit in the column and mark a dot whenever a new ten is formed.","formula":"$$7 + 6 + 5 + 8 = 26$$","steps":["Add down the column and mark a dot after each group of $10$.","Keep the remaining ones digit visible as you continue.","Two dots mean $20$; the remaining $6$ makes $20 + 6 = 26$."],"sortOrder":4},{"id":"add-partial-sums","subjectId":"addition","title":"Partial sums method","label":"No instant carrying","duration":"5 min","tint":"coral","description":"Add each place-value column independently, write the partial sums below the line, and combine them in one final step.","formula":"$$687 + 549 = 16 + 120 + 1100 = 1236$$","steps":["Add ones: $7 + 9 = 16$.","Add tens: $80 + 40 = 120$; add hundreds: $600 + 500 = 1100$.","Combine the partial sums: $16 + 120 + 1100 = 1236$."],"sortOrder":5},{"id":"add-column-splitting","subjectId":"addition","title":"Column splitting","label":"Two-digit blocks","duration":"5 min","tint":"blue","description":"Treat four- or six-digit numbers as two-digit blocks. Add the right block first, then the left block and any block carry.","formula":"$$42\\mid35 + 18\\mid24 = 60\\mid59 = 6059$$","steps":["Split each number into two-digit blocks: $42\\mid35$ and $18\\mid24$.","Add the right blocks: $35 + 24 = 59$.","Add the left blocks: $42 + 18 = 60$, giving $60\\mid59 = 6059$."],"sortOrder":6},{"id":"add-double-adjust","subjectId":"addition","title":"Double and adjust","label":"Near doubles","duration":"4 min","tint":"saffron","description":"For adjacent or nearly equal numbers, double the smaller number and add the small difference.","formula":"$$68 + 71 = (68 \\times 2) + 3 = 139$$","steps":["Notice that $71$ is $3$ more than $68$.","Double the smaller number: $68 \\times 2 = 136$.","Add the difference: $136 + 3 = 139$."],"sortOrder":7},{"id":"add-cast-nines","subjectId":"addition","title":"Cast out nines","label":"Check your work","duration":"4 min","tint":"coral","description":"Verify an addition without repeating it. Reduce each number to its digit root, add those roots, and compare the result's root.","formula":"$$432 \\to 9 \\to 0 \\quad|\\quad 516 \\to 12 \\to 3 \\quad|\\quad 948 \\to 21 \\to 3$$","steps":["Reduce each addend to a single digit by adding its digits: $4+3+2=9\\to0$ and $5+1+6=12\\to3$.","Add the reduced digits: $0 + 3 = 3$.","Reduce the answer too: $9 + 4 + 8 = 21 \\to 3$. The roots match."],"sortOrder":8},{"id":"add-fractions","subjectId":"addition","title":"Vertical fractional addition","label":"Mixed numbers","duration":"6 min","tint":"blue","description":"Align whole numbers on the left and fractions on the right. Find a common denominator, then carry a whole if the fraction becomes improper.","formula":"$$4\\dfrac{2}{3} + 2\\dfrac{1}{2} = 6\\dfrac{7}{6} = 7\\dfrac{1}{6}$$","steps":["Add the whole numbers: $4 + 2 = 6$.","Use sixths: $\\dfrac{2}{3} + \\dfrac{1}{2} = \\dfrac{4}{6} + \\dfrac{3}{6} = \\dfrac{7}{6}$.","Carry one whole from $\\dfrac{7}{6}$: $6 + 1\\dfrac{1}{6} = 7\\dfrac{1}{6}$."],"sortOrder":9},{"id":"add-balanced","subjectId":"addition","title":"Base-10 complement","label":"Balanced add","duration":"5 min","tint":"saffron","description":"Shift a small value between addends so the second number becomes a tidy multiple of $10$, without changing the total.","formula":"$$57 + 38 = 55 + 40 = 95$$","steps":["Take $2$ from $57$, making $55$.","Give that $2$ to $38$, making $40$.","Add the tidy numbers: $55 + 40 = 95$."],"sortOrder":10},{"id":"sub-base","subjectId":"subtraction","title":"All from $9$ and the last from $10$","label":"Base subtraction","duration":"5 min","tint":"blue","description":"For subtraction from a power of $10$, subtract every digit from $9$ except the rightmost non-zero digit, which comes from $10$.","formula":"$$10000 - 4637 = 5363$$","steps":["Subtract the first digits from $9$: $9 - 4 = 5$, $9 - 6 = 3$, $9 - 3 = 6$.","Use $10$ for the last non-zero digit: $10 - 7 = 3$.","Read the result directly: $5363$, with no chain borrowing."],"sortOrder":1},{"id":"sub-equal-addition","subjectId":"subtraction","title":"Equal addition method","label":"Constant difference","duration":"5 min","tint":"saffron","description":"Add the same small amount to the top and bottom numbers so the bottom becomes a clean multiple of $10$.","formula":"$$83 - 38 = 85 - 40 = 45$$","steps":["$38$ needs $2$ to become $40$.","Add $2$ to both numbers: $83 + 2 = 85$ and $38 + 2 = 40$.","Subtract the friendly numbers: $85 - 40 = 45$."],"sortOrder":2},{"id":"sub-left-right","subjectId":"subtraction","title":"Left-to-right subtraction","label":"Vedic method","duration":"5 min","tint":"coral","description":"Work through the columns from left to right. Look ahead when a top digit is smaller and use the complement to finish the next column.","formula":"$$734 - 482 = 252$$","steps":["Start with hundreds: $7 - 4 = 3$, then look ahead to the tens.","Because $3 < 8$, adjust the running result to $2$.","Use complements in the remaining columns: $13 - 8 = 5$ and $4 - 2 = 2$."],"sortOrder":3},{"id":"sub-nines-complement","subjectId":"subtraction","title":"Nines complement method","label":"Turn it into add","duration":"5 min","tint":"blue","description":"Convert subtraction into addition with the $9$s complement, then apply the end-around carry.","formula":"$$62 - 37 \\to 62 + 62 = 124 \\to 24 + 1 = 25$$","steps":["Find the $9$s complement of $37$: $99 - 37 = 62$.","Add it to the top number: $62 + 62 = 124$.","Drop the leading $1$ and add it back to the ones: $24 + 1 = 25$."],"sortOrder":4},{"id":"sub-column-split","subjectId":"subtraction","title":"Subtraction by parts","label":"Column split","duration":"5 min","tint":"saffron","description":"Split a multi-digit subtraction into two-digit blocks and subtract each block independently.","formula":"$$85\\mid42 - 21\\mid18 = 64\\mid24 = 6424$$","steps":["Partition the numbers into $85\\mid42$ and $21\\mid18$.","Subtract each block: $85 - 21 = 64$ and $42 - 18 = 24$.","Join the blocks to get $64\\mid24 = 6424$."],"sortOrder":5},{"id":"sub-near-benchmark","subjectId":"subtraction","title":"Near benchmark adjustment","label":"Round and return","duration":"4 min","tint":"coral","description":"Round a number ending in $8$ or $9$ up to the nearest multiple of $10$, subtract the clean number, then return the difference.","formula":"$$546 - 298 = 546 - 300 + 2 = 248$$","steps":["Round $298$ up to $300$.","Subtract $300$ from $546$: $546 - 300 = 246$.","Add back the $2$ you rounded away: $246 + 2 = 248$."],"sortOrder":6},{"id":"sub-reversing","subjectId":"subtraction","title":"Reversing digits","label":"Two-digit difference","duration":"4 min","tint":"blue","description":"When subtracting a two-digit number from its reverse, find the difference between the digits and multiply it by $9$.","formula":"$$92 - 29 = \\left|9 - 2\\right| \\times 9 = 63$$","steps":["Find the positive digit difference: $\\left|9 - 2\\right| = 7$.","Multiply that difference by $9$.","$7 \\times 9 = 63$, so $92 - 29 = 63$."],"sortOrder":7},{"id":"sub-dot-chain","subjectId":"subtraction","title":"Dot method for chain subtraction","label":"Borrowing guide","duration":"6 min","tint":"saffron","description":"For several stacked numbers, place a dot on the adjacent left digit whenever borrowing is needed. Each dot increases that digit's effective value by $1$.","formula":"$$824 - 368 = 456$$","steps":["Work column by column and mark a dot beside a digit that lends a ten.","Ones: $14 - 8 = 6$; tens: $11 - 6 = 5$.","Hundreds finish the result: $8 - 4 = 4$, giving $456$."],"sortOrder":8},{"id":"sub-fractions","subjectId":"subtraction","title":"Vertical fractional subtraction","label":"Mixed numbers","duration":"6 min","tint":"coral","description":"Align the whole numbers and fractions. If the top fraction is smaller, borrow one whole and convert it into fractional parts.","formula":"$$7\\dfrac{1}{4} - 3\\dfrac{3}{4} = 6\\dfrac{5}{4} - 3\\dfrac{3}{4} = 3\\dfrac{1}{2}$$","steps":["Borrow one whole from $7\\dfrac{1}{4}$, making $6\\dfrac{5}{4}$.","Subtract the fractions: $\\dfrac{5}{4} - \\dfrac{3}{4} = \\dfrac{2}{4} = \\dfrac{1}{2}$.","Subtract the wholes: $6 - 3 = 3$, so the answer is $3\\dfrac{1}{2}$."],"sortOrder":9},{"id":"sub-add-up","subjectId":"subtraction","title":"Add-up method","label":"Shopkeeper's algorithm","duration":"5 min","tint":"blue","description":"Count up from the bottom number to the top number in friendly jumps, then add those jumps to find the difference.","formula":"$$100 - 64 = 6 + 30 = 36$$","steps":["Start at $64$ and add $6$ to reach $70$.","Add $30$ more to reach $100$.","Combine the jumps: $6 + 30 = 36$."],"sortOrder":10},{"id":"mul-by-11","subjectId":"multiplication","title":"Multiply by $11$","label":"Digit sandwich","duration":"4 min","tint":"saffron","description":"To multiply any two-digit number by $11$, split its digits apart and tuck their sum right in the middle. Carry $1$ to the left if the sum is $10$ or more.","formula":"$$35 \\times 11 = 3\\mid(3+5)\\mid5 = 385$$","steps":["Separate the two digits: $3\\;\\_\\;5$.","Add the digits together: $3 + 5 = 8$.","Place $8$ in the middle to get $385$. (For $57 \\times 11$: $5 + 7 = 12$, carry $1 \\to 627$.)"],"sortOrder":1},{"id":"mul-square-5","subjectId":"multiplication","title":"Squaring numbers ending in $5$","label":"Instant square","duration":"4 min","tint":"coral","description":"Any number ending in $5$ squared always ends in $25$. Just multiply the front part by the very next whole number and append $25$.","formula":"$$35^{2} = (3 \\times 4)\\mid25 = 1225$$","steps":["Take the digit(s) before $5$: here it is $3$.","Multiply it by one more than itself: $3 \\times 4 = 12$.","Attach $25$ to the end: $1225$."],"sortOrder":2},{"id":"mul-by-9","subjectId":"multiplication","title":"Multiply by $9$ or $99$","label":"Shift and subtract","duration":"4 min","tint":"blue","description":"Replace $9$ with $(10 - 1)$ and $99$ with $(100 - 1)$. Multiply by the easy power of $10$, then subtract the original number once.","formula":"$$46 \\times 9 = 46 \\times (10 - 1) = 460 - 46 = 414$$","steps":["Multiply $46$ by $10$ to get $460$.","Subtract the tens: $460 - 40 = 420$.","Subtract the remaining $6$: $420 - 6 = 414$."],"sortOrder":3},{"id":"mul-by-5-25","subjectId":"multiplication","title":"Multiply by $5$, $25$, or $50$","label":"Halve and shift","duration":"4 min","tint":"saffron","description":"Write $5 = \\frac{10}{2}$ and $25 = \\frac{100}{4}$. Divide by $2$ (or $4$) first, then multiply by $10$ (or $100$) by appending zeros.","formula":"$$48 \\times 25 = \\dfrac{48}{4} \\times 100 = 1200$$","steps":["Notice that $25 = \\dfrac{100}{4}$.","Divide $48$ by $4$: $48 \\div 4 = 12$.","Multiply by $100$: $12 \\times 100 = 1200$."],"sortOrder":4},{"id":"mul-break-apart","subjectId":"multiplication","title":"Break apart (Distributive split)","label":"Friendly chunks","duration":"5 min","tint":"coral","description":"Split one factor into tens and ones, multiply both parts separately, and add them together from left to right.","formula":"$$14 \\times 16 = (14 \\times 10) + (14 \\times 6) = 140 + 84 = 224$$","steps":["Break $16$ into $10 + 6$.","Compute each part: $14 \\times 10 = 140$ and $14 \\times 6 = 84$.","Add the parts together: $140 + 84 = 224$."],"sortOrder":5},{"id":"mul-doubling-halving","subjectId":"multiplication","title":"Doubling and halving","label":"Keep the product","duration":"5 min","tint":"blue","description":"Halve one even factor and double the other factor. The product stays identical, turning awkward pairs into instant mental math.","formula":"$$16 \\times 35 = (16 \\div 2) \\times (35 \\times 2) = 8 \\times 70 = 560$$","steps":["Halve the even factor: $16 \\div 2 = 8$.","Double the partner factor: $35 \\times 2 = 70$.","Multiply the tidy pair: $8 \\times 70 = 560$."],"sortOrder":6},{"id":"mul-near-100","subjectId":"multiplication","title":"Near-$100$ base method","label":"Vedic Nikhilam","duration":"6 min","tint":"saffron","description":"When both numbers are just below $100$, find how far each is below $100$. Cross-subtract for the left block and multiply the deficits for the right two digits.","formula":"$$97 \\times 96 = (97 - 4)\\mid(3 \\times 4) = 9312$$","steps":["Find deficits from $100$: $97$ is $-3$ and $96$ is $-4$.","Cross-subtract for the hundreds: $97 - 4 = 93$ (same as $96 - 3$).","Multiply deficits for the last two digits: $(-3) \\times (-4) = 12 \\therefore 9312$."],"sortOrder":7},{"id":"mul-difference-squares","subjectId":"multiplication","title":"Difference of squares","label":"Meet in the middle","duration":"5 min","tint":"coral","description":"When two numbers sit evenly on either side of a friendly midpoint $m$ with distance $d$, their product is simply $m^{2} - d^{2}$.","formula":"$$28 \\times 32 = 30^{2} - 2^{2} = 900 - 4 = 896$$","steps":["Spot the midpoint between $28$ and $32$: $m = 30$, distance $d = 2$.","Square the midpoint: $30^{2} = 900$.","Subtract $d^{2}$: $900 - 4 = 896$."],"sortOrder":8},{"id":"mul-by-4-8","subjectId":"multiplication","title":"Double-double for $\\times 4$ and $\\times 8$","label":"Rapid doubles","duration":"4 min","tint":"blue","description":"Multiplying by $4$ is doubling twice; multiplying by $8$ is doubling three times. Keep a calm running double instead of recalling tables.","formula":"$$23 \\times 8: \\quad 23 \\to 46 \\to 92 \\to 184$$","steps":["First double ($\\times 2$): $23 \\times 2 = 46$.","Second double ($\\times 4$): $46 \\times 2 = 92$.","Third double ($\\times 8$): $92 \\times 2 = 184$."],"sortOrder":9},{"id":"mul-crosswise","subjectId":"multiplication","title":"Vertical & crosswise (2-digit)","label":"Crisscross","duration":"6 min","tint":"saffron","description":"Multiply any two 2-digit numbers in one line: ones $\\times$ ones, cross-multiply and add for the tens, then tens $\\times$ tens for the hundreds.","formula":"$$23 \\times 14 = (2 \\times 1)\\mid(2 \\times 4 + 3 \\times 1)\\mid(3 \\times 4) = 322$$","steps":["Ones: $3 \\times 4 = 12$ (write $2$, carry $1$).","Crosswise tens: $(2 \\times 4) + (3 \\times 1) = 11$, plus carry $1 = 12$ (write $2$, carry $1$).","Hundreds: $(2 \\times 1) + 1 = 3 \\therefore 322$."],"sortOrder":10}],"questions":[{"id":"add-left-right-1","trickId":"add-left-right","prompt":"Add from the highest place value first.","equation":"$456 + 328$","choices":["$774$","$784$","$794$"],"answer":"$784$","explanation":"$400 + 300$, $50 + 20$, and $6 + 8$ make $784$.","difficulty":"warm-up","sortOrder":1},{"id":"add-left-right-2","trickId":"add-left-right","prompt":"Use the left-to-right move.","equation":"$623 + 248$","choices":["$861$","$871$","$881$"],"answer":"$871$","explanation":"$600 + 200$, $20 + 40$, and $3 + 8$ make $871$.","difficulty":"stretch","sortOrder":2},{"id":"add-making-tens-1","trickId":"add-making-tens","prompt":"Find the friendly pairs.","equation":"$7 + 4 + 3 + 6$","choices":["$18$","$20$","$22$"],"answer":"$20$","explanation":"$7 + 3 = 10$ and $4 + 6 = 10$, giving two tens.","difficulty":"warm-up","sortOrder":1},{"id":"add-making-tens-2","trickId":"add-making-tens","prompt":"Group the digits into pairs that make $10$.","equation":"$8 + 5 + 2 + 5$","choices":["$18$","$20$","$22$"],"answer":"$20$","explanation":"$8 + 2 = 10$ and $5 + 5 = 10$, giving $20$.","difficulty":"stretch","sortOrder":2},{"id":"add-compensation-1","trickId":"add-compensation","prompt":"Round, add, then adjust.","equation":"$464 + 298$","choices":["$752$","$762$","$772$"],"answer":"$762$","explanation":"$464 + 300 - 2 = 762$.","difficulty":"warm-up","sortOrder":1},{"id":"add-compensation-2","trickId":"add-compensation","prompt":"Which friendly rewrite is correct?","equation":"$593 + 198$","choices":["$593 + 200 - 2$","$600 + 198 - 7$","$593 + 190 + 8$"],"answer":"$593 + 200 - 2$","explanation":"$198$ becomes $200$, so subtract the extra $2$.","difficulty":"stretch","sortOrder":2},{"id":"add-dot-method-1","trickId":"add-dot-method","prompt":"Keep the ones and count the tens.","equation":"$7 + 6 + 5 + 8$","choices":["$24$","$26$","$28$"],"answer":"$26$","explanation":"Two tens and $6$ ones make $26$.","difficulty":"warm-up","sortOrder":1},{"id":"add-dot-method-2","trickId":"add-dot-method","prompt":"How many tens and ones are in the column?","equation":"$9 + 8 + 7 + 6$","choices":["$28$","$30$","$32$"],"answer":"$30$","explanation":"The column makes three tens exactly: $30$.","difficulty":"stretch","sortOrder":2},{"id":"add-partial-sums-1","trickId":"add-partial-sums","prompt":"Combine the independent column sums.","equation":"$687 + 549$","choices":["$1226$","$1236$","$1246$"],"answer":"$1236$","explanation":"$16 + 120 + 1100 = 1236$.","difficulty":"warm-up","sortOrder":1},{"id":"add-partial-sums-2","trickId":"add-partial-sums","prompt":"Add the hundreds, tens, and ones separately.","equation":"$432 + 257$","choices":["$679$","$689$","$699$"],"answer":"$689$","explanation":"$400 + 200$, $30 + 50$, and $2 + 7$ make $689$.","difficulty":"stretch","sortOrder":2},{"id":"add-column-splitting-1","trickId":"add-column-splitting","prompt":"Add the two-digit blocks.","equation":"$4235 + 1824$","choices":["$5959$","$6059$","$6159$"],"answer":"$6059$","explanation":"$42 + 18 = 60$ and $35 + 24 = 59$.","difficulty":"warm-up","sortOrder":1},{"id":"add-column-splitting-2","trickId":"add-column-splitting","prompt":"Split into blocks before adding.","equation":"$5618 + 2437$","choices":["$7955$","$8055$","$8155$"],"answer":"$8055$","explanation":"$56 + 24 = 80$ and $18 + 37 = 55$.","difficulty":"stretch","sortOrder":2},{"id":"add-double-adjust-1","trickId":"add-double-adjust","prompt":"Double the smaller number and adjust.","equation":"$68 + 71$","choices":["$129$","$139$","$149$"],"answer":"$139$","explanation":"$(68 \\times 2) + 3 = 139$.","difficulty":"warm-up","sortOrder":1},{"id":"add-double-adjust-2","trickId":"add-double-adjust","prompt":"Spot the near double.","equation":"$75 + 77$","choices":["$142$","$152$","$162$"],"answer":"$152$","explanation":"$(75 \\times 2) + 2 = 152$.","difficulty":"stretch","sortOrder":2},{"id":"add-cast-nines-1","trickId":"add-cast-nines","prompt":"Use digit roots to verify the sum.","equation":"$432 + 516$","choices":["$938$","$948$","$958$"],"answer":"$948$","explanation":"The digit roots are $0 + 3 = 3$, and $948$ also reduces to $3$.","difficulty":"warm-up","sortOrder":1},{"id":"add-cast-nines-2","trickId":"add-cast-nines","prompt":"Which answer has the matching digit root?","equation":"$267 + 384$","choices":["$641$","$651$","$661$"],"answer":"$651$","explanation":"$267 \\to 6$ and $384 \\to 6$; $6 + 6 \\to 3$, matching $651$.","difficulty":"stretch","sortOrder":2},{"id":"add-fractions-1","trickId":"add-fractions","prompt":"Align the fractions and simplify.","equation":"$4\\dfrac{2}{3} + 2\\dfrac{1}{2}$","choices":["$6\\dfrac{5}{6}$","$7\\dfrac{1}{6}$","$7\\dfrac{5}{6}$"],"answer":"$7\\dfrac{1}{6}$","explanation":"$\\dfrac{2}{3} + \\dfrac{1}{2} = \\dfrac{7}{6} = 1\\dfrac{1}{6}$, so total is $7\\dfrac{1}{6}$.","difficulty":"warm-up","sortOrder":1},{"id":"add-fractions-2","trickId":"add-fractions","prompt":"Find a common denominator.","equation":"$2\\dfrac{3}{4} + 1\\dfrac{2}{3}$","choices":["$4\\dfrac{1}{12}$","$4\\dfrac{5}{12}$","$3\\dfrac{5}{12}$"],"answer":"$4\\dfrac{5}{12}$","explanation":"$\\dfrac{3}{4} + \\dfrac{2}{3} = \\dfrac{17}{12} = 1\\dfrac{5}{12}$, so total is $4\\dfrac{5}{12}$.","difficulty":"stretch","sortOrder":2},{"id":"add-balanced-1","trickId":"add-balanced","prompt":"Shift value without changing the total.","equation":"$57 + 38$","choices":["$85$","$95$","$105$"],"answer":"$95$","explanation":"$57 + 38 = 55 + 40 = 95$.","difficulty":"warm-up","sortOrder":1},{"id":"add-balanced-2","trickId":"add-balanced","prompt":"Make the second addend a tidy ten.","equation":"$76 + 29$","choices":["$95$","$105$","$115$"],"answer":"$105$","explanation":"Move $1$ from $76$ to $29$: $75 + 30 = 105$.","difficulty":"stretch","sortOrder":2},{"id":"sub-base-1","trickId":"sub-base","prompt":"Use $9$s and then $10$.","equation":"$10000 - 4637$","choices":["$5263$","$5363$","$5463$"],"answer":"$5363$","explanation":"$9-4$, $9-6$, $9-3$, and $10-7$ give $5363$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-base-2","trickId":"sub-base","prompt":"Subtract directly from the power of $10$.","equation":"$1000 - 286$","choices":["$704$","$714$","$724$"],"answer":"$714$","explanation":"$9-2$, $9-8$, and $10-6$ give $714$.","difficulty":"stretch","sortOrder":2},{"id":"sub-equal-addition-1","trickId":"sub-equal-addition","prompt":"Add the same amount to both numbers.","equation":"$83 - 38$","choices":["$35$","$45$","$55$"],"answer":"$45$","explanation":"Add $2$ to both: $85 - 40 = 45$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-equal-addition-2","trickId":"sub-equal-addition","prompt":"Round the bottom number to a ten.","equation":"$92 - 47$","choices":["$35$","$45$","$55$"],"answer":"$45$","explanation":"Add $3$ to both: $95 - 50 = 45$.","difficulty":"stretch","sortOrder":2},{"id":"sub-left-right-1","trickId":"sub-left-right","prompt":"Work from the left and use complements.","equation":"$734 - 482$","choices":["$242$","$252$","$262$"],"answer":"$252$","explanation":"The left-to-right complement steps lead to $252$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-left-right-2","trickId":"sub-left-right","prompt":"Look ahead before subtracting each column.","equation":"$865 - 327$","choices":["$528$","$538$","$548$"],"answer":"$538$","explanation":"Hundreds, then the adjusted tens and ones, give $538$.","difficulty":"stretch","sortOrder":2},{"id":"sub-nines-complement-1","trickId":"sub-nines-complement","prompt":"Use the $9$s complement and end-around carry.","equation":"$62 - 37$","choices":["$15$","$25$","$35$"],"answer":"$25$","explanation":"The complement of $37$ is $62$; $62 + 62 = 124$, then $24 + 1 = 25$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-nines-complement-2","trickId":"sub-nines-complement","prompt":"Turn the subtraction into an addition.","equation":"$74 - 28$","choices":["$36$","$46$","$56$"],"answer":"$46$","explanation":"The $9$s complement of $28$ is $71$; $74 + 71 = 145$, then $45 + 1 = 46$.","difficulty":"stretch","sortOrder":2},{"id":"sub-column-split-1","trickId":"sub-column-split","prompt":"Subtract the blocks independently.","equation":"$8542 - 2118$","choices":["$6324$","$6424$","$6524$"],"answer":"$6424$","explanation":"$85 - 21 = 64$ and $42 - 18 = 24$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-column-split-2","trickId":"sub-column-split","prompt":"Use two-digit chunks.","equation":"$9736 - 4521$","choices":["$5115$","$5215$","$5315$"],"answer":"$5215$","explanation":"$97 - 45 = 52$ and $36 - 21 = 15$.","difficulty":"stretch","sortOrder":2},{"id":"sub-near-benchmark-1","trickId":"sub-near-benchmark","prompt":"Round the subtrahend and return the difference.","equation":"$546 - 298$","choices":["$238$","$248$","$258$"],"answer":"$248$","explanation":"$546 - 300 + 2 = 248$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-near-benchmark-2","trickId":"sub-near-benchmark","prompt":"Use the nearby benchmark.","equation":"$803 - 397$","choices":["$396$","$406$","$416$"],"answer":"$406$","explanation":"$803 - 400 + 3 = 406$.","difficulty":"stretch","sortOrder":2},{"id":"sub-reversing-1","trickId":"sub-reversing","prompt":"Find the digit difference and multiply by $9$.","equation":"$92 - 29$","choices":["$53$","$63$","$73$"],"answer":"$63$","explanation":"$\\left|9 - 2\\right| \\times 9 = 7 \\times 9 = 63$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-reversing-2","trickId":"sub-reversing","prompt":"Use the reverse-digit shortcut.","equation":"$83 - 38$","choices":["$35$","$45$","$55$"],"answer":"$45$","explanation":"$\\left|8 - 3\\right| \\times 9 = 5 \\times 9 = 45$.","difficulty":"stretch","sortOrder":2},{"id":"sub-dot-chain-1","trickId":"sub-dot-chain","prompt":"Use dots to track each borrow.","equation":"$824 - 368$","choices":["$446$","$456$","$466$"],"answer":"$456$","explanation":"The dot-guided columns are $14 - 8$, $11 - 6$, and $8 - 4$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-dot-chain-2","trickId":"sub-dot-chain","prompt":"Borrow cleanly down the columns.","equation":"$932 - 487$","choices":["$435$","$445$","$455$"],"answer":"$445$","explanation":"The borrowed columns give $12 - 7 = 5$, $12 - 8 = 4$, and $8 - 4 = 4$.","difficulty":"stretch","sortOrder":2},{"id":"sub-fractions-1","trickId":"sub-fractions","prompt":"Borrow one whole before subtracting.","equation":"$7\\dfrac{1}{4} - 3\\dfrac{3}{4}$","choices":["$3\\dfrac{1}{2}$","$4\\dfrac{1}{2}$","$4\\dfrac{3}{4}$"],"answer":"$3\\dfrac{1}{2}$","explanation":"$7\\dfrac{1}{4} = 6\\dfrac{5}{4}$; subtracting gives $3\\dfrac{2}{4} = 3\\dfrac{1}{2}$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-fractions-2","trickId":"sub-fractions","prompt":"Align the fractional parts.","equation":"$5\\dfrac{1}{3} - 2\\dfrac{5}{6}$","choices":["$2\\dfrac{1}{2}$","$3\\dfrac{1}{2}$","$3\\dfrac{2}{3}$"],"answer":"$2\\dfrac{1}{2}$","explanation":"Borrow to make $4\\dfrac{7}{6}$, then subtract $2\\dfrac{5}{6} = 2\\dfrac{1}{2}$.","difficulty":"stretch","sortOrder":2},{"id":"sub-add-up-1","trickId":"sub-add-up","prompt":"Count up in friendly jumps.","equation":"$100 - 64$","choices":["$26$","$36$","$46$"],"answer":"$36$","explanation":"$6$ to $70$ and $30$ to $100$ make $36$.","difficulty":"warm-up","sortOrder":1},{"id":"sub-add-up-2","trickId":"sub-add-up","prompt":"Add the jumps from the smaller number.","equation":"$500 - 278$","choices":["$212$","$222$","$232$"],"answer":"$222$","explanation":"$22$ to $300$, then $200$ to $500$, makes $222$.","difficulty":"stretch","sortOrder":2},{"id":"mul-by-11-1","trickId":"mul-by-11","prompt":"Sandwich the sum of the digits in the middle.","equation":"$35 \\times 11$","choices":["$375$","$385$","$395$"],"answer":"$385$","explanation":"$3 + 5 = 8$ goes between $3$ and $5$ to make $385$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-by-11-2","trickId":"mul-by-11","prompt":"Don't forget to carry the extra ten!","equation":"$57 \\times 11$","choices":["$617$","$627$","$5127$"],"answer":"$627$","explanation":"$5 + 7 = 12$; write $2$ in the middle and carry $1$ to $5 \\to 627$.","difficulty":"stretch","sortOrder":2},{"id":"mul-square-5-1","trickId":"mul-square-5","prompt":"Multiply $3$ by the next whole number and attach $25$.","equation":"$35 \\times 35$","choices":["$1125$","$1225$","$1325$"],"answer":"$1225$","explanation":"$3 \\times 4 = 12$, then attach $25$ to get $1225$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-square-5-2","trickId":"mul-square-5","prompt":"Use the square-ending-in-$5$ pattern.","equation":"$75^{2}$","choices":["$5425$","$5625$","$5825$"],"answer":"$5625$","explanation":"$7 \\times 8 = 56$, then attach $25$ to get $5625$.","difficulty":"stretch","sortOrder":2},{"id":"mul-by-9-1","trickId":"mul-by-9","prompt":"Multiply by $10$, then subtract the original number.","equation":"$46 \\times 9$","choices":["$404$","$414$","$424$"],"answer":"$414$","explanation":"$460 - 46 = 414$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-by-9-2","trickId":"mul-by-9","prompt":"Use $\\times 100$ and subtract once.","equation":"$24 \\times 99$","choices":["$2356$","$2376$","$2386$"],"answer":"$2376$","explanation":"$2400 - 24 = 2376$.","difficulty":"stretch","sortOrder":2},{"id":"mul-by-5-25-1","trickId":"mul-by-5-25","prompt":"Divide by $4$ and multiply by $100$.","equation":"$48 \\times 25$","choices":["$1100$","$1200$","$1400$"],"answer":"$1200$","explanation":"$48 \\div 4 = 12$, then $12 \\times 100 = 1200$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-by-5-25-2","trickId":"mul-by-5-25","prompt":"Halve the number and multiply by $10$.","equation":"$68 \\times 5$","choices":["$320$","$340$","$360$"],"answer":"$340$","explanation":"$68 \\div 2 = 34$, then $34 \\times 10 = 340$.","difficulty":"stretch","sortOrder":2},{"id":"mul-break-apart-1","trickId":"mul-break-apart","prompt":"Split $16$ into $10 + 6$ and add both products.","equation":"$14 \\times 16$","choices":["$214$","$224$","$234$"],"answer":"$224$","explanation":"$(14 \\times 10) + (14 \\times 6) = 140 + 84 = 224$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-break-apart-2","trickId":"mul-break-apart","prompt":"Break $13$ into friendly chunks.","equation":"$27 \\times 13$","choices":["$341$","$351$","$361$"],"answer":"$351$","explanation":"$(27 \\times 10) + (27 \\times 3) = 270 + 81 = 351$.","difficulty":"stretch","sortOrder":2},{"id":"mul-doubling-halving-1","trickId":"mul-doubling-halving","prompt":"Halve $16$ and double $35$.","equation":"$16 \\times 35$","choices":["$520$","$560$","$580$"],"answer":"$560$","explanation":"$8 \\times 70 = 560$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-doubling-halving-2","trickId":"mul-doubling-halving","prompt":"Trade a factor of $2$ to make a tidy zero.","equation":"$18 \\times 15$","choices":["$250$","$270$","$290$"],"answer":"$270$","explanation":"$9 \\times 30 = 270$.","difficulty":"stretch","sortOrder":2},{"id":"mul-near-100-1","trickId":"mul-near-100","prompt":"Cross-subtract deficits from $100$ and multiply them.","equation":"$97 \\times 96$","choices":["$9212$","$9312$","$9412$"],"answer":"$9312$","explanation":"Deficits are $-3$ and $-4$: $97 - 4 = 93$ and $3 \\times 4 = 12 \\therefore 9312$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-near-100-2","trickId":"mul-near-100","prompt":"Use base $100$ with deficits $-2$ and $-5$.","equation":"$98 \\times 95$","choices":["$9210$","$9310$","$9410$"],"answer":"$9310$","explanation":"$98 - 5 = 93$ and $2 \\times 5 = 10 \\therefore 9310$.","difficulty":"stretch","sortOrder":2},{"id":"mul-difference-squares-1","trickId":"mul-difference-squares","prompt":"Square the midpoint $30$ and subtract $2^{2}$.","equation":"$28 \\times 32$","choices":["$886$","$896$","$904$"],"answer":"$896$","explanation":"$30^{2} - 2^{2} = 900 - 4 = 896$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-difference-squares-2","trickId":"mul-difference-squares","prompt":"Spot the midpoint and use $m^{2} - d^{2}$.","equation":"$19 \\times 21$","choices":["$398$","$399$","$401$"],"answer":"$399$","explanation":"$20^{2} - 1^{2} = 400 - 1 = 399$.","difficulty":"stretch","sortOrder":2},{"id":"mul-by-4-8-1","trickId":"mul-by-4-8","prompt":"Double $23$ three times.","equation":"$23 \\times 8$","choices":["$174$","$184$","$194$"],"answer":"$184$","explanation":"$23 \\to 46 \\to 92 \\to 184$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-by-4-8-2","trickId":"mul-by-4-8","prompt":"Double $37$ twice for $\\times 4$.","equation":"$37 \\times 4$","choices":["$138$","$148$","$158$"],"answer":"$148$","explanation":"$37 \\to 74 \\to 148$.","difficulty":"stretch","sortOrder":2},{"id":"mul-crosswise-1","trickId":"mul-crosswise","prompt":"Use vertical and crosswise products.","equation":"$23 \\times 14$","choices":["$312$","$322$","$332$"],"answer":"$322$","explanation":"$2 \\times 1 = 2$, crosswise $8 + 3 = 11$ (+carry $1 = 12$), ones $12 \\therefore 322$.","difficulty":"warm-up","sortOrder":1},{"id":"mul-crosswise-2","trickId":"mul-crosswise","prompt":"Multiply ones, crosswise tens, and tens.","equation":"$31 \\times 22$","choices":["$672$","$682$","$692$"],"answer":"$682$","explanation":"Ones $2$, crosswise $6 + 2 = 8$, tens $6 \\therefore 682$.","difficulty":"stretch","sortOrder":2}],"settings":{"announcement":"","announcementTone":"info","announcementLink":"","announcementLinkLabel":"Learn more","siteTitle":"Trick-Ninza","brandTagline":"math, made friendly, faster & easy, a webapp made by Nishan","heroEyebrow":"Your friendly pocket practice space","heroHeadline":"Think in shortcuts.","heroSubtitle":"Trick-Ninza turns fast math methods into small, friendly moves you can actually remember. Master addition, subtraction, and multiplication shortcuts.","ctaLabel":"Get started","routineTitle":"A tiny routine that sticks","routineText":"4 min to learn a trick, 3 min to try it, 3 min to play with it. Stop while it still feels good.","footerText":"Made for curious minds","featuredSubject":"addition","themePreset":"ocean","showGrainTexture":true,"compactMode":false,"defaultSidebarCollapsed":false,"enableTutorial":true,"enableVideoSection":true,"enablePuzzleRoom":true,"enableHintHelper":true,"enableLocalStorage":true,"enableHistoryTab":true,"enableMasteryBadges":true,"showStreakWidget":true,"showWarmupCard":true,"showFeatureRow":true,"autoExpandFirstTrick":true,"showRoutineByDefault":false,"shuffleChoices":false,"dailyGoal":5,"defaultDifficulty":"all","hintRotationSeconds":60,"maintenanceMode":false,"maintenanceMessage":"We are adding new mental-math tricks. Check back in a few minutes!","allowGuestPractice":true,"allowGoogleSignIn":true,"githubUrl":"https://github.com/Nishan-the-Developer-Coder/trick-ninza","supportEmail":""}};
+    const BOOTSTRAPPED_ADMIN_EMAIL = "nishansinghagomunda@gmail.com";
+    const KEYS = {
+      progress: "trick_ninza_progress_v1",
+      mode: "trick_ninza_view_mode",
+      tour: "trick_ninza_tutorial_seen_v1",
+      m3Theme: "trick_ninza_m3_theme",
+      m3Mode: "trick_ninza_m3_mode",
+    };
+    const THEME_PRESETS = [
+      { id: "violet", label: "Violet", hex: "#6750A4" },
+      { id: "ocean", label: "Ocean", hex: "#0B57D0" },
+      { id: "forest", label: "Forest", hex: "#1B6E3E" },
+      { id: "sunset", label: "Sunset", hex: "#C04A1A" },
+      { id: "lavender", label: "Rose", hex: "#984061" },
+      { id: "midnight", label: "Teal", hex: "#006874" },
+    ];
+    const PRESET_TO_HEX = {
+      ocean: "#0B57D0",
+      forest: "#1B6E3E",
+      sunset: "#C04A1A",
+      lavender: "#984061",
+      midnight: "#006874",
+      violet: "#6750A4",
+    };
+    const VALID_TINTS = ["saffron", "coral", "blue"];
+    const VALID_DIFFS = ["warm-up", "stretch", "challenge"];
+    const VALID_DEF_DIFFS = ["all", "warm-up", "stretch", "challenge"];
+    const VALID_TONES = ["info", "success", "warning"];
+    const VALID_THEME_IDS = ["ocean", "forest", "sunset", "lavender", "midnight"];
+    const ID_RE = /^[a-zA-Z0-9_\-]+$/;
+    const KATEX_DELIMS = [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "\\[", right: "\\]", display: true },
+    ];
+    const MATH_GROUPS = [
+      { label: "Fractions", items: [
+        ["a/b", "Fraction", "\\frac{}{}", 6],
+        ["Big a/b", "Large fraction", "\\dfrac{}{}", 7],
+        ["w a/b", "Mixed number", "{}\\frac{}{}", 1],
+      ]},
+      { label: "Operators", items: [
+        ["×", "Multiply", "\\times "],
+        ["÷", "Divide", "\\div "],
+        ["±", "Plus/Minus", "\\pm "],
+        ["=", "Equals", "= "],
+        ["≠", "Not equal", "\\neq "],
+        ["≈", "Approx", "\\approx "],
+      ]},
+      { label: "Powers", items: [
+        ["x²", "Square", "^{2}"],
+        ["xⁿ", "Power", "^{}", 2],
+        ["√x", "Square root", "\\sqrt{}", 6],
+        ["ⁿ√x", "Nth root", "\\sqrt[]{}", 6],
+      ]},
+      { label: "Misc", items: [
+        ["( )", "Parentheses", "\\left(  \\right)", 7],
+        ["%", "Percent", "\\%"],
+        ["∴", "Therefore", "\\therefore "],
+        ["↵", "Line break", " \\\\\n"],
+      ]},
+    ];
+    const NUDGES = {
+      addition: [
+        { label: "Stretch question", equation: "$8 + 7 + 2 = ?$", hints: ["Look for a pair that makes $10$.", "$8 + 2$ makes a clean ten.", "Add the remaining $7$."] },
+        { label: "Quick estimate", equation: "$387 + 214 = ?$", hints: ["Round to friendly hundreds.", "$387$ is $13$ below $400$.", "$214$ is $14$ above $200$."] },
+        { label: "Place-value move", equation: "$456 + 328 = ?$", hints: ["Start with $400 + 300$.", "Add tens: $50 + 20$.", "Finish with $6 + 8$."] },
+      ],
+      subtraction: [
+        { label: "Stretch question", equation: "$52 - 19 = ?$", hints: ["$19$ is close to $20$.", "$52 - 20$ is easy.", "Add $1$ back."] },
+        { label: "Friendly jump", equation: "$84 - 47 = ?$", hints: ["Jump $47 \\to 50$.", "Jump $50 \\to 80$.", "Finish $80 \\to 84$."] },
+        { label: "Place-value move", equation: "$735 - 218 = ?$", hints: ["Start with $735 - 200$.", "Now take away $18$.", "Split $18$ into $10$ and $8$."] },
+      ],
+      multiplication: [
+        { label: "Digit sandwich", equation: "$43 \\times 11 = ?$", hints: ["Split digits: $4\\ \\_\\ 3$.", "Add them: $4 + 3 = 7$.", "Tuck $7$ inside for $473$."] },
+        { label: "Instant square", equation: "$65^{2} = ?$", hints: ["Ends in $25$.", "Multiply $6 \\times 7$.", "Put $42$ before $25$."] },
+        { label: "Halve & double", equation: "$14 \\times 25 = ?$", hints: ["Halve $14$, double $25$.", "That gives $7 \\times 50$.", "Attach a zero to $35$."] },
+      ],
+    };
+    const TOUR_STEPS = [
+      { title: "Welcome to Trick-Ninza", copy: "Learn friendly mental-math shortcuts with KaTeX-rendered steps, video walkthroughs, and instant quizzes." },
+      { title: "Pick a topic in Learn", copy: "Switch between Addition, Subtraction, Multiplication, and any custom topics added by your admin using the navigation rail or topic bar." },
+      { title: "Try Random Puzzles", copy: "Open Puzzles anytime for fresh auto-generated problems and build your daily streak." },
+      { title: "Local + Cloud Sync", copy: "Your progress saves on this device automatically. Sign in with Google to sync streaks across devices and unlock Admin if authorized." },
+    ];
+
+    const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+    const lsDel = (k) => { try { localStorage.removeItem(k); } catch {} };
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[c]);
+    const isId = (v) => typeof v === "string" && v.length >= 1 && v.length <= 128 && ID_RE.test(v);
+    const clampStr = (v, n) => String(v ?? "").trim().slice(0, n);
+    const clampInt = (v, min, max, fb) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fb; };
+    const toBool = (v, fb) => typeof v === "boolean" ? v : (v === "true" || v === "on" || v === "1" ? true : (v === "false" || v === "off" || v === "0" ? false : fb));
+    const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+    const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = randInt(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+    const slugId = (p, s) => `${p}-${slugify(s) || "item"}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`.slice(0, 128);
+    const hasMath = (s) => /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<!\\)\$[^$]+\$)/.test(String(s || ""));
+    const wrapMath = (s) => { const t = String(s ?? "").trim(); return !t ? "" : hasMath(t) ? t : `$${t}$`; };
+    const fmtEq = (s) => { const t = String(s ?? "").trim(); if (!t || t.includes("?")) return t; const m = t.match(/^\$([^$]+)\$$/); return m ? `$${m[1].trim()} = ?$` : `${t} = ?`; };
+
+    const safeHttp = (val, max = 500, label = "URL") => {
+      const r = clampStr(val, max);
+      if (!r) return "";
+      let u;
+      try { u = new URL(r); } catch { throw new Error(`${label} must be a valid http:// or https:// URL.`); }
+      if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error(`${label} must start with http:// or https://.`);
+      return u.toString().slice(0, max);
+    };
+
+    function parseVideo(raw) {
+      const o = String(raw || "").trim();
+      if (!o) return { type: "none", embed: "", orig: "", label: "" };
+      let u;
+      try { u = new URL(o); } catch { return { type: "none", embed: "", orig: "", label: "" }; }
+      if (u.protocol !== "http:" && u.protocol !== "https:") return { type: "none", embed: "", orig: "", label: "" };
+      const h = u.hostname.toLowerCase().replace(/^www\./, ""), p = u.pathname;
+      if (h === "youtu.be") {
+        const id = p.replace(/^\/+/, "").split("/")[0];
+        if (/^[a-zA-Z0-9_-]{6,20}$/.test(id)) return { type: "iframe", embed: `https://www.youtube-nocookie.com/embed/${id}`, orig: o, label: "YouTube" };
+      }
+      if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(h)) {
+        const id = p === "/watch" ? (u.searchParams.get("v") || "") : (p.match(/^\/(?:shorts|embed|live)\/([^/?#]+)/)?.[1] || "");
+        if (/^[a-zA-Z0-9_-]{6,20}$/.test(id)) return { type: "iframe", embed: `https://www.youtube-nocookie.com/embed/${id}`, orig: o, label: "YouTube" };
+      }
+      if (h === "vimeo.com" || h === "player.vimeo.com") {
+        const m = p.match(/\/(?:video\/)?(\d{5,15})/);
+        if (m) return { type: "iframe", embed: `https://player.vimeo.com/video/${m[1]}`, orig: o, label: "Vimeo" };
+      }
+      if (h === "loom.com" || h.endsWith(".loom.com")) {
+        const m = p.match(/\/(?:share|embed)\/([a-zA-Z0-9]+)/);
+        if (m) return { type: "iframe", embed: `https://www.loom.com/embed/${m[1]}`, orig: o, label: "Loom" };
+      }
+      if (h === "drive.google.com") {
+        const m = p.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) return { type: "iframe", embed: `https://drive.google.com/file/d/${m[1]}/preview`, orig: o, label: "Google Drive" };
+      }
+      if (/\.(mp4|webm|ogg|m4v)(\?|#|$)/i.test(p)) return { type: "video", embed: o, orig: o, label: "Video file" };
+      return { type: "iframe", embed: o, orig: o, label: h || "External" };
+    }
+
+    function applyThemeColor(hex) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(String(hex || ""))) return;
+      lsSet(KEYS.m3Theme, hex);
+      const inp = document.getElementById("custom-seed-input");
+      if (inp) inp.value = hex;
+      document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.hex?.toLowerCase() === hex.toLowerCase()));
+      try { if (typeof window.ui === "function") window.ui("theme", hex); } catch {}
+    }
+
+    function applyMode(mode) {
+      const m = ["light", "dark", "auto"].includes(mode) ? mode : "light";
+      lsSet(KEYS.m3Mode, m);
+      try { if (typeof window.ui === "function") window.ui("mode", m); } catch {}
+      const effDark = m === "dark" || (m === "auto" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+      document.body.classList.toggle("dark", effDark);
+      document.body.classList.toggle("light", !effDark);
+      const iconName = effDark ? "light_mode" : "dark_mode";
+      const ti = document.getElementById("top-mode-icon");
+      const ri = document.getElementById("rail-mode-icon");
+      if (ti) ti.textContent = iconName;
+      if (ri) ri.textContent = iconName;
+      document.querySelectorAll('[data-action="set-mode"]').forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
+    }
+
+    function toast(msg, type = "info") {
+      const el = document.getElementById("snackbar");
+      const txt = document.getElementById("snack-text");
+      const ic = document.getElementById("snack-icon");
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      ic.textContent = type === "ok" ? "check_circle" : type === "error" ? "error" : "info";
+      el.classList.remove("primary", "error");
+      if (type === "ok") el.classList.add("primary");
+      if (type === "error") el.classList.add("error");
+      try { window.ui("#snackbar", 3400); } catch { el.classList.add("active"); setTimeout(() => el.classList.remove("active"), 3400); }
+    }
+
+    function friendlyErr(err, fb = "Operation failed.") {
+      const raw = err?.message || String(err || fb);
+      try {
+        const p = JSON.parse(raw);
+        if (p && typeof p.error === "string") {
+          const ctx = [p.operationType, p.path].filter(Boolean).join(" ");
+          return ctx ? `${p.error} (${ctx})` : p.error;
+        }
+      } catch {}
+      return raw.length > 220 ? `${raw.slice(0, 217)}...` : raw;
+    }
+
+    function openDlg(id) {
+      const d = document.getElementById(id);
+      if (!d) return;
+      try { if (typeof window.ui === "function") window.ui(`#${id}`); else d.showModal?.(); } catch { d.classList.add("active"); }
+    }
+    function closeDlg(id) {
+      const d = document.getElementById(id);
+      if (!d) return;
+      try { if (typeof window.ui === "function" && d.classList.contains("active")) window.ui(`#${id}`); else d.close?.(); } catch {}
+      d.classList.remove("active");
+    }
+
+    function renderMath(el = document.body, attempt = 0) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === "function") {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: KATEX_DELIMS,
+            throwOnError: false,
+            errorColor: "#b3261e",
+            strict: false,
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "select"],
+          });
+        } catch {}
+        return;
+      }
+      if (attempt < 10) setTimeout(() => renderMath(el, attempt + 1), 120);
+    }
+
+    function previewMathHtml(raw, multiline = false) {
+      const text = String(raw ?? "").trim();
+      if (!text) return { html: `<span class="hint-text">Live KaTeX preview appears here as you type.</span>`, errors: [] };
+      const errors = [];
+      const hasK = typeof window.katex?.renderToString === "function";
+      const seg = (expr, display) => {
+        if (!hasK) return `<span class="num">${esc(expr)}</span>`;
+        try { return window.katex.renderToString(expr.trim(), { displayMode: display, throwOnError: true, strict: false, trust: false }); }
+        catch (e) { errors.push(String(e.message || e).replace(/^KaTeX parse error:\s*/i, "")); return `<span class="math-err">${esc(expr)}</span>`; }
+      };
+      const lineHtml = (line) => {
+        const re = /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<!\\)\$(?!\s)(?:\\.|[^$\\])+?(?<!\s|\\)\$)/g;
+        let out = "", last = 0, m;
+        while ((m = re.exec(line)) !== null) {
+          if (m.index > last) out += esc(line.slice(last, m.index));
+          const t = m[0];
+          if (t.startsWith("$$") || t.startsWith("\\[")) out += seg(t.slice(2, -2), true);
+          else if (t.startsWith("\\(")) out += seg(t.slice(2, -2), false);
+          else out += seg(t.slice(1, -1), false);
+          last = m.index + t.length;
+        }
+        if (last < line.length) out += esc(line.slice(last));
+        return out;
+      };
+      if (multiline) {
+        const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+        return { html: lines.map((l, i) => `<div><strong>${i + 1}.</strong> ${lineHtml(l)}</div>`).join(""), errors };
+      }
+      return { html: lineHtml(text), errors };
+    }
+
+    function insertLatex(inputEl, snippet, offset = null) {
+      if (!inputEl) return;
+      const val = inputEl.value || "";
+      const start = inputEl.selectionStart ?? val.length;
+      const end = inputEl.selectionEnd ?? val.length;
+      const before = val.slice(0, start);
+      const dd = (before.match(/(?<!\\)\$\$/g) || []).length % 2 === 1;
+      const d = (before.replace(/(?<!\\)\$\$/g, "").match(/(?<!\\)\$/g) || []).length % 2 === 1;
+      const inMath = dd || d || before.lastIndexOf("\\(") > before.lastIndexOf("\\)") || before.lastIndexOf("\\[") > before.lastIndexOf("\\]");
+      const wrap = !inMath && snippet !== " \\\\\n";
+      const ins = wrap ? `$${snippet}$` : snippet;
+      inputEl.value = val.slice(0, start) + ins + val.slice(end);
+      let pos = start + ins.length;
+      if (typeof offset === "number") pos = start + (wrap ? 1 : 0) + offset;
+      else { const bi = snippet.indexOf("{}"); if (bi !== -1) pos = start + (wrap ? 1 : 0) + bi + 1; }
+      inputEl.focus();
+      try { inputEl.setSelectionRange(pos, pos); } catch {}
+      inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function toolbarMarkup(targetId) {
+      return `<div class="math-toolbar" role="toolbar" aria-label="Math toolbar">${MATH_GROUPS.map((g) => `<span class="math-group"><span class="math-group-label">${esc(g.label)}</span>${g.items.map(([lbl, title, snip, off]) => `<button type="button" class="math-tool" data-action="insert-math" data-target="${esc(targetId)}" data-snippet="${esc(snip)}" ${off !== undefined ? `data-offset="${off}"` : ""} title="${esc(title)}">${esc(lbl)}</button>`).join("")}</span>`).join("")}</div>`;
+    }
+
+    function emptyProgress() {
+      return { totalAttempts: 0, totalCorrect: 0, streak: 0, bestStreak: 0, dailyDate: new Date().toISOString().slice(0, 10), dailyCorrect: 0, masteredTricks: [], recentAttempts: [], answers: {} };
+    }
+    function loadProgress() {
+      try {
+        const p = JSON.parse(lsGet(KEYS.progress) || "null");
+        if (!p) return emptyProgress();
+        const today = new Date().toISOString().slice(0, 10);
+        return {
+          totalAttempts: Math.max(0, Number(p.totalAttempts) || 0),
+          totalCorrect: Math.max(0, Number(p.totalCorrect) || 0),
+          streak: Math.max(0, Number(p.streak) || 0),
+          bestStreak: Math.max(0, Number(p.bestStreak) || 0),
+          dailyDate: today,
+          dailyCorrect: p.dailyDate === today ? Math.max(0, Number(p.dailyCorrect) || 0) : 0,
+          masteredTricks: Array.isArray(p.masteredTricks) ? p.masteredTricks.slice(0, 100) : [],
+          recentAttempts: Array.isArray(p.recentAttempts) ? p.recentAttempts.slice(0, 50) : [],
+          answers: p.answers && typeof p.answers === "object" ? p.answers : {},
+        };
+      } catch { return emptyProgress(); }
+    }
+    function saveProgress() {
+      if (state.settings.enableLocalStorage === false) return;
+      const p = state.local;
+      lsSet(KEYS.progress, JSON.stringify({ ...p, masteredTricks: p.masteredTricks.slice(0, 100), recentAttempts: p.recentAttempts.slice(0, 50), answers: Object.fromEntries(Object.entries(p.answers).slice(-120)) }));
+    }
+
+    const defSubjects = CATALOG_DATA?.subjects || [];
+    const defTricks = CATALOG_DATA?.tricks || [];
+    const defQuestions = CATALOG_DATA?.questions || [];
+    const defSettings = CATALOG_DATA?.settings || {};
+
+    function sanitizeSubject(inp, id) {
+      const cid = clampStr(id || inp.id, 128);
+      if (!isId(cid)) throw new Error("Subject ID must use letters, numbers, hyphens, or underscores.");
+      const label = clampStr(inp.label, 80), kicker = clampStr(inp.kicker, 120), copy = clampStr(inp.copy, 500);
+      if (!label || !kicker || !copy) throw new Error("Label, kicker, and description are required.");
+      return { id: cid, label, kicker, copy, sortOrder: Math.max(0, Math.min(1000, Number(inp.sortOrder) || 0)) };
+    }
+    function sanitizeTrick(inp, id) {
+      const cid = clampStr(id || inp.id, 128);
+      if (!isId(cid)) throw new Error("Invalid trick ID.");
+      const subjectId = isId(clampStr(inp.subjectId, 128)) ? clampStr(inp.subjectId, 128) : "addition";
+      const title = clampStr(inp.title, 120), description = clampStr(inp.description, 1000);
+      if (!title || !description) throw new Error("Title and description are required.");
+      const steps = (Array.isArray(inp.steps) ? inp.steps : String(inp.steps || "").split("\n")).map((s) => clampStr(s, 400)).filter(Boolean).slice(0, 12);
+      return { id: cid, subjectId, title, label: clampStr(inp.label || "Shortcut", 60), duration: clampStr(inp.duration || "4 min", 40), tint: VALID_TINTS.includes(inp.tint) ? inp.tint : "saffron", description, formula: clampStr(inp.formula || "", 300), videoUrl: safeHttp(inp.videoUrl || "", 1000, "Video URL"), steps, sortOrder: Math.max(0, Math.min(1000, Number(inp.sortOrder) || 0)) };
+    }
+    function sanitizeQuestion(inp, id) {
+      const cid = clampStr(id || inp.id, 128), trickId = clampStr(inp.trickId, 128);
+      if (!isId(cid) || !isId(trickId)) throw new Error("Select a valid trick.");
+      const choices = [...new Set((Array.isArray(inp.choices) ? inp.choices : []).map((c) => clampStr(c, 200)).filter(Boolean))].slice(0, 6);
+      if (choices.length < 2) throw new Error("Add at least two distinct choices.");
+      const answer = clampStr(inp.answer, 200);
+      if (!choices.includes(answer)) throw new Error("Mark one of the choices as correct.");
+      const prompt = clampStr(inp.prompt, 300);
+      if (!prompt) throw new Error("Prompt is required.");
+      return { id: cid, trickId, prompt, equation: clampStr(inp.equation || "", 200), choices, answer, explanation: clampStr(inp.explanation || "", 500), difficulty: VALID_DIFFS.includes(inp.difficulty) ? inp.difficulty : "warm-up", sortOrder: Math.max(0, Math.min(1000, Number(inp.sortOrder) || 0)) };
+    }
+    function sanitizeSettings(inp) {
+      const d = defSettings;
+      const fs = clampStr(inp.featuredSubject, 128);
+      return {
+        announcement: clampStr(inp.announcement ?? "", 240),
+        announcementTone: VALID_TONES.includes(inp.announcementTone) ? inp.announcementTone : d.announcementTone,
+        announcementLink: safeHttp(inp.announcementLink || "", 500, "Announcement link"),
+        announcementLinkLabel: clampStr(inp.announcementLinkLabel ?? d.announcementLinkLabel, 50) || d.announcementLinkLabel,
+        siteTitle: clampStr(inp.siteTitle || d.siteTitle, 80),
+        brandTagline: clampStr(inp.brandTagline ?? d.brandTagline, 140),
+        heroEyebrow: clampStr(inp.heroEyebrow ?? d.heroEyebrow, 120),
+        heroHeadline: clampStr(inp.heroHeadline || d.heroHeadline, 80),
+        heroSubtitle: clampStr(inp.heroSubtitle || d.heroSubtitle, 400),
+        ctaLabel: clampStr(inp.ctaLabel || d.ctaLabel, 40),
+        routineTitle: clampStr(inp.routineTitle || d.routineTitle, 100),
+        routineText: clampStr(inp.routineText || d.routineText, 300),
+        footerText: clampStr(inp.footerText ?? d.footerText, 120),
+        featuredSubject: isId(fs) ? fs : d.featuredSubject,
+        themePreset: VALID_THEME_IDS.includes(inp.themePreset) ? inp.themePreset : d.themePreset,
+        showGrainTexture: toBool(inp.showGrainTexture, d.showGrainTexture),
+        compactMode: toBool(inp.compactMode, d.compactMode),
+        defaultSidebarCollapsed: toBool(inp.defaultSidebarCollapsed, d.defaultSidebarCollapsed),
+        enableTutorial: toBool(inp.enableTutorial, d.enableTutorial),
+        enableVideoSection: toBool(inp.enableVideoSection, d.enableVideoSection),
+        enablePuzzleRoom: toBool(inp.enablePuzzleRoom, d.enablePuzzleRoom),
+        enableHintHelper: toBool(inp.enableHintHelper, d.enableHintHelper),
+        enableLocalStorage: toBool(inp.enableLocalStorage, d.enableLocalStorage),
+        enableHistoryTab: toBool(inp.enableHistoryTab, d.enableHistoryTab),
+        enableMasteryBadges: toBool(inp.enableMasteryBadges, d.enableMasteryBadges),
+        showStreakWidget: toBool(inp.showStreakWidget, d.showStreakWidget),
+        showWarmupCard: toBool(inp.showWarmupCard, d.showWarmupCard),
+        showFeatureRow: toBool(inp.showFeatureRow, d.showFeatureRow),
+        autoExpandFirstTrick: toBool(inp.autoExpandFirstTrick, d.autoExpandFirstTrick),
+        showRoutineByDefault: toBool(inp.showRoutineByDefault, d.showRoutineByDefault),
+        shuffleChoices: toBool(inp.shuffleChoices, d.shuffleChoices),
+        dailyGoal: clampInt(inp.dailyGoal, 1, 200, d.dailyGoal),
+        defaultDifficulty: VALID_DEF_DIFFS.includes(inp.defaultDifficulty) ? inp.defaultDifficulty : d.defaultDifficulty,
+        hintRotationSeconds: clampInt(inp.hintRotationSeconds, 0, 300, d.hintRotationSeconds),
+        maintenanceMode: toBool(inp.maintenanceMode, d.maintenanceMode),
+        maintenanceMessage: clampStr(inp.maintenanceMessage || d.maintenanceMessage, 300),
+        allowGuestPractice: toBool(inp.allowGuestPractice, d.allowGuestPractice),
+        allowGoogleSignIn: toBool(inp.allowGoogleSignIn, d.allowGoogleSignIn),
+        githubUrl: safeHttp(inp.githubUrl || "", 500, "GitHub URL"),
+        supportEmail: clampStr(inp.supportEmail || "", 254),
+      };
+    }
+
+    const fb = { ready: false, available: false, app: null, auth: null, db: null, fs: null, au: null, provider: null };
+    async function initFb() {
+      if (fb.ready) return fb;
+      fb.ready = true;
+      try {
+        const res = await fetch("./firebase-applet-config.json");
+        if (!res.ok) return fb;
+        const cfg = await res.json();
+        const [appMod, auMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js"),
+        ]);
+        fb.app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+        fb.auth = auMod.getAuth(fb.app);
+        fb.db = fsMod.getFirestore(fb.app, cfg.firestoreDatabaseId);
+        fb.au = auMod;
+        fb.fs = fsMod;
+        fb.provider = new auMod.GoogleAuthProvider();
+        fb.provider.setCustomParameters({ prompt: "select_account" });
+        fb.available = true;
+        try { await fsMod.getDocFromServer(fsMod.doc(fb.db, "test", "connection")); } catch {}
+      } catch {}
+      return fb;
+    }
+
+    function fbErr(err, op, path) {
+      const u = fb.auth?.currentUser;
+      const info = { error: err?.message || String(err), authInfo: { userId: u?.uid ?? null, email: u?.email ?? null, emailVerified: u?.emailVerified ?? null }, operationType: op, path };
+      console.error("Firestore Error:", JSON.stringify(info));
+      throw new Error(JSON.stringify(info));
+    }
+
+    async function fbCheckAdmin(user) {
+      if (!user || !user.emailVerified) return false;
+      if (user.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL) return true;
+      if (!fb.available) return false;
+      try { return (await fb.fs.getDoc(fb.fs.doc(fb.db, "admins", user.uid))).exists(); }
+      catch (e) { fbErr(e, "get", `admins/${user.uid}`); }
+    }
+
+    async function fbEnsureProfile(user) {
+      if (!user || !user.emailVerified || !fb.available) return null;
+      const { doc, getDoc, writeBatch, serverTimestamp } = fb.fs;
+      const uRef = doc(fb.db, "users", user.uid), pRef = doc(fb.db, "users", user.uid, "private", "info");
+      const displayName = clampStr(user.displayName || user.email?.split("@")[0] || "Learner", 100);
+      const photoURL = clampStr(user.photoURL || "", 500), email = clampStr(user.email || "", 254);
+      try {
+        const snap = await getDoc(uRef), batch = writeBatch(fb.db);
+        if (!snap.exists()) {
+          const fresh = { uid: user.uid, displayName, photoURL, totalAttempts: 0, totalCorrect: 0, streak: 0, bestStreak: 0, masteredTricks: [], lastActiveAt: serverTimestamp(), createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
+          batch.set(uRef, fresh);
+          batch.set(pRef, { uid: user.uid, email, updatedAt: serverTimestamp() });
+          await batch.commit();
+          return { uid: user.uid, displayName, photoURL, totalAttempts: 0, totalCorrect: 0, streak: 0, bestStreak: 0, masteredTricks: [] };
+        }
+        const ex = snap.data();
+        if (ex.displayName !== displayName || ex.photoURL !== photoURL) batch.update(uRef, { displayName, photoURL, lastActiveAt: serverTimestamp(), updatedAt: serverTimestamp() });
+        batch.set(pRef, { uid: user.uid, email, updatedAt: serverTimestamp() }, { merge: true });
+        await batch.commit();
+        return { ...ex, displayName, photoURL };
+      } catch (e) { console.warn("Profile sync skipped:", e?.message || e); return null; }
+    }
+
+    async function fbLoadCatalog() {
+      if (!fb.available) return null;
+      const { collection, doc, getDoc, getDocs, query, limit } = fb.fs;
+      try {
+        const [ss, ts, qs, st] = await Promise.all([
+          getDocs(query(collection(fb.db, "subjects"), limit(100))),
+          getDocs(query(collection(fb.db, "tricks"), limit(200))),
+          getDocs(query(collection(fb.db, "quiz_questions"), limit(500))),
+          getDoc(doc(fb.db, "settings", "site")),
+        ]);
+        return {
+          subjects: ss.empty ? null : ss.docs.map((d) => ({ id: d.id, ...d.data() })),
+          tricks: ts.empty ? null : ts.docs.map((d) => ({ id: d.id, ...d.data() })),
+          questions: qs.empty ? null : qs.docs.map((d) => ({ id: d.id, ...d.data() })),
+          settings: st.exists() ? st.data() : null,
+        };
+      } catch { return null; }
+    }
+
+    async function fbRecordAttempt(user, profile, att) {
+      if (!fb.available || !user?.emailVerified) return null;
+      const { collection, doc, writeBatch, serverTimestamp, increment, arrayUnion } = fb.fs;
+      const aRef = doc(collection(fb.db, "practice_attempts")), uRef = doc(fb.db, "users", user.uid);
+      const nextA = (profile?.totalAttempts || 0) + 1;
+      const nextC = (profile?.totalCorrect || 0) + (att.isCorrect ? 1 : 0);
+      const nextS = att.isCorrect ? (profile?.streak || 0) + 1 : 0;
+      const nextB = Math.max(profile?.bestStreak || 0, nextS);
+      const ms = new Set(Array.isArray(profile?.masteredTricks) ? profile.masteredTricks : []);
+      if (att.isCorrect && isId(att.trickId)) ms.add(att.trickId);
+      try {
+        const batch = writeBatch(fb.db);
+        batch.set(aRef, { userId: user.uid, questionId: clampStr(att.questionId || "unknown", 160), trickId: isId(att.trickId) ? att.trickId : "add-left-right", subjectId: isId(att.subjectId) ? att.subjectId : "addition", equation: clampStr(att.equation || "", 200), selectedChoice: clampStr(att.selectedChoice || "", 200), isCorrect: Boolean(att.isCorrect), isGenerated: Boolean(att.isGenerated), createdAt: serverTimestamp() });
+        batch.update(uRef, { totalAttempts: increment(1), ...(att.isCorrect ? { totalCorrect: increment(1) } : {}), streak: nextS, bestStreak: nextB, ...(att.isCorrect && isId(att.trickId) && ms.size <= 100 ? { masteredTricks: arrayUnion(att.trickId) } : {}), lastActiveAt: serverTimestamp(), updatedAt: serverTimestamp() });
+        await batch.commit();
+        return { ...(profile || {}), totalAttempts: nextA, totalCorrect: nextC, streak: nextS, bestStreak: nextB, masteredTricks: [...ms].slice(0, 100) };
+      } catch (e) { console.warn("Cloud attempt sync skipped:", e?.message || e); return null; }
+    }
+
+    async function fbSeedDefaults(user) {
+      const { doc, setDoc, writeBatch, serverTimestamp } = fb.fs;
+      let stage = "seed_default_content/subjects";
+      try {
+        const sb = writeBatch(fb.db);
+        for (const s of defSubjects) { const c = sanitizeSubject(s, s.id); sb.set(doc(fb.db, "subjects", c.id), { ...c, updatedAt: serverTimestamp() }); }
+        await sb.commit();
+        stage = "seed_default_content/settings/site";
+        await setDoc(doc(fb.db, "settings", "site"), { ...sanitizeSettings(defSettings), updatedAt: serverTimestamp(), updatedBy: user.uid });
+        for (let i = 0; i < defTricks.length; i += 5) {
+          const sl = defTricks.slice(i, i + 5);
+          stage = `seed_default_content/tricks/${sl[0].id}`;
+          const b = writeBatch(fb.db);
+          for (const t of sl) { const c = sanitizeTrick(t, t.id); b.set(doc(fb.db, "tricks", c.id), { ...c, updatedAt: serverTimestamp() }); }
+          await b.commit();
+        }
+        for (let i = 0; i < defQuestions.length; i += 5) {
+          const sl = defQuestions.slice(i, i + 5);
+          stage = `seed_default_content/quiz_questions/${sl[0].id}`;
+          const b = writeBatch(fb.db);
+          for (const q of sl) { const c = sanitizeQuestion(q, q.id); b.set(doc(fb.db, "quiz_questions", c.id), { ...c, updatedAt: serverTimestamp() }); }
+          await b.commit();
+        }
+        return { subjects: defSubjects.length, tricks: defTricks.length, questions: defQuestions.length };
+      } catch (e) { fbErr(e, "write", stage); }
+    }
+
+    async function fbLoadAdminAll() {
+      const { collection, doc, getDoc, getDocs, query, limit } = fb.fs;
+      try {
+        const [ss, ts, qs, us, as, adm, st] = await Promise.all([
+          getDocs(query(collection(fb.db, "subjects"), limit(100))),
+          getDocs(query(collection(fb.db, "tricks"), limit(200))),
+          getDocs(query(collection(fb.db, "quiz_questions"), limit(500))),
+          getDocs(query(collection(fb.db, "users"), limit(100))),
+          getDocs(query(collection(fb.db, "practice_attempts"), limit(100))),
+          getDocs(query(collection(fb.db, "admins"), limit(50))),
+          getDoc(doc(fb.db, "settings", "site")),
+        ]);
+        const users = await Promise.all(us.docs.map(async (d) => {
+          const o = { id: d.id, ...d.data(), email: "" };
+          try { const pv = await getDoc(doc(fb.db, "users", d.id, "private", "info")); if (pv.exists()) o.email = pv.data().email || ""; } catch {}
+          return o;
+        }));
+        return {
+          subjects: ss.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0)),
+          tricks: ts.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0)),
+          questions: qs.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0)),
+          users,
+          attempts: as.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)),
+          admins: adm.docs.map((d) => ({ id: d.id, ...d.data() })),
+          settings: st.exists() ? { ...defSettings, ...st.data() } : { ...defSettings },
+        };
+      } catch (e) { fbErr(e, "list", "admin_dashboard"); }
+    }
+
+    const loadedLocal = loadProgress();
+    const state = {
+      route: "home",
+      subject: "addition",
+      subjects: {},
+      questions: {},
+      settings: { ...defSettings },
+      expanded: "add-left-right",
+      activeTrick: null,
+      activePanel: null,
+      routine: false,
+      hintLevel: 0,
+      nudgeIndex: Math.floor(Math.random() * 3),
+      answers: { ...(loadedLocal.answers || {}) },
+      local: loadedLocal,
+      trickQIdx: {},
+      puzzleQ: null,
+      round: 1,
+      shuffled: {},
+      authReady: false,
+      user: null,
+      profile: null,
+      isAdmin: false,
+      authBusy: false,
+      demoMode: new URLSearchParams(location.search).get("demo") === "1" || lsGet(KEYS.mode) === "demo",
+      attempts: [],
+      attemptsLoaded: false,
+      attemptsLoading: false,
+      tourStep: 0,
+      adminTab: "overview",
+      adminSection: "all",
+      adminFilterSub: "all",
+      adminBusy: false,
+      adminLoaded: false,
+      adminData: { subjects: [], tricks: [], questions: [], users: [], attempts: [], admins: [], settings: { ...defSettings } },
+      modal: null,
+      hintTimer: null,
+      catalogReady: false,
+    };
+
+    function hydrate(sList, tList, qList, nextSet = null) {
+      const ns = {};
+      for (const s of [...sList].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))) {
+        ns[s.id] = { ...s, tricks: [] };
+      }
+      for (const t of [...tList].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))) {
+        if (ns[t.subjectId]) ns[t.subjectId].tricks.push({ ...t, steps: Array.isArray(t.steps) ? t.steps : [] });
+      }
+      const nq = {};
+      for (const q of [...qList].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))) {
+        if (!nq[q.trickId]) nq[q.trickId] = [];
+        nq[q.trickId].push({ ...q, choices: Array.isArray(q.choices) ? q.choices : [] });
+      }
+      state.subjects = ns;
+      state.questions = nq;
+      if (nextSet) {
+        state.settings = { ...defSettings, ...nextSet };
+        if (state.settings.showRoutineByDefault) state.routine = true;
+        document.body.classList.toggle("compact-mode", Boolean(state.settings.compactMode));
+        const hb = document.getElementById("header-brand");
+        if (hb) hb.textContent = state.settings.siteTitle || "Trick-Ninza";
+        document.title = `${state.settings.siteTitle || "Math Trick Ninza"} | Friendly Mental Math Practice`;
+        if (!lsGet(KEYS.m3Theme) && PRESET_TO_HEX[state.settings.themePreset]) applyThemeColor(PRESET_TO_HEX[state.settings.themePreset]);
+        if (state.hintTimer) clearInterval(state.hintTimer);
+        const secs = Number(state.settings.hintRotationSeconds ?? 60);
+        if (secs > 0) state.hintTimer = setInterval(rotateNudge, secs * 1000);
+      }
+      if (!state.subjects[state.subject]) state.subject = orderedSubs()[0]?.id || "addition";
+      const curTricks = state.subjects[state.subject]?.tricks || [];
+      if (!state.expanded || !curTricks.some((t) => t.id === state.expanded)) {
+        state.expanded = state.settings.autoExpandFirstTrick === false ? null : (curTricks[0]?.id || null);
+      }
+    }
+
+    const orderedSubs = () => Object.values(state.subjects).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    const curSub = () => state.subjects[state.subject] || orderedSubs()[0];
+    const trickById = (id) => Object.values(state.subjects).flatMap((s) => s.tricks).find((t) => t.id === id);
+    const qsForTrick = (id) => {
+      const l = state.questions[id] || [];
+      const d = state.settings.defaultDifficulty || "all";
+      if (d === "all") return l;
+      const f = l.filter((q) => q.difficulty === d);
+      return f.length ? f : l;
+    };
+    const subIcon = (id) => id === "addition" ? "add" : id === "subtraction" ? "remove" : id === "multiplication" ? "close" : id.includes("div") ? "percent" : id.includes("frac") ? "pie_chart" : "calculate";
+    const effProg = () => (state.user && state.profile) ? { ...state.profile, dailyCorrect: state.local.dailyCorrect || 0 } : state.local;
+    const fmtTime = (ts) => { if (!ts) return "Just now"; const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts); return Number.isNaN(d.getTime()) ? "Just now" : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
+
+    function makeGenQ(trickId, prompt, eq, ans, expl, dist) {
+      const fe = wrapMath(eq), fa = wrapMath(ans);
+      const opts = shuffle([...new Set([fa, ...dist.map(wrapMath)])]).slice(0, 4);
+      return { id: `gen-${trickId}-${Date.now()}-${randInt(0, 9999)}`, trickId, prompt, equation: fe, choices: opts, answer: fa, explanation: expl, difficulty: "fresh" };
+    }
+
+    function genQuestion(trickId) {
+      const ex = qsForTrick(trickId);
+      if (!/^(add|sub|mul)-/.test(trickId) && ex.length) {
+        const p = ex[randInt(0, ex.length - 1)];
+        return { ...p, id: `gen-${trickId}-${Date.now()}-${randInt(0, 9999)}`, choices: shuffle(p.choices) };
+      }
+      let pr = "Apply the shortcut.", eq = "", ans = 0, exp = "", off = [-1, 1, 2];
+      switch (trickId) {
+        case "add-left-right": case "add-partial-sums": { const a = randInt(200, 800), b = randInt(100, 400); ans = a + b; eq = `${a} + ${b}`; pr = "Add highest place values first."; exp = `$${a} + ${b} = ${ans}$.`; break; }
+        case "add-making-tens": { const p = [randInt(1, 9), randInt(1, 9)]; ans = 20; eq = `${p[0]} + ${10 - p[0]} + ${p[1]} + ${10 - p[1]}`; pr = "Group pairs that make $10$."; exp = "Two pairs of $10$ make $20$."; off = [-2, 2, 4]; break; }
+        case "add-compensation": { const a = randInt(200, 700), r = randInt(2, 9) * 100, adj = randInt(1, 9), b = r - adj; ans = a + b; eq = `${a} + ${b}`; pr = "Round, add, then adjust."; exp = `$${a} + ${r} - ${adj} = ${ans}$.`; break; }
+        case "add-dot-method": { const ds = Array.from({ length: 4 }, () => randInt(3, 9)); ans = ds.reduce((x, y) => x + y, 0); eq = ds.join(" + "); pr = "Keep ones, count tens."; exp = `Sum is $${ans}$.`; break; }
+        case "add-column-splitting": { const l1 = randInt(20, 80), r1 = randInt(10, 40), l2 = randInt(10, 80), r2 = randInt(10, 40), a = l1 * 100 + r1, b = l2 * 100 + r2; ans = a + b; eq = `${a} + ${b}`; pr = "Add two-digit blocks."; exp = `$${l1 + l2}$ and $${r1 + r2}$ give $${ans}$.`; break; }
+        case "add-double-adjust": { const s = randInt(30, 90), d = randInt(1, 5); ans = s * 2 + d; eq = `${s} + ${s + d}`; pr = "Double the smaller, add the gap."; exp = `$${s} \\times 2 + ${d} = ${ans}$.`; break; }
+        case "add-cast-nines": { const a = randInt(100, 700), b = randInt(100, 300); ans = a + b; eq = `${a} + ${b}`; pr = "Check with digit roots."; exp = `Digit roots confirm $${ans}$.`; break; }
+        case "add-fractions": { const w1 = randInt(1, 5), w2 = randInt(1, 4), sw = w1 + w2; return makeGenQ(trickId, "Add the mixed numbers.", `$${w1}\\dfrac{1}{4} + ${w2}\\dfrac{1}{4}$`, `$${sw}\\dfrac{1}{2}$`, `Two quarters make $\\dfrac{1}{2}$.`, [`$${sw}\\dfrac{1}{4}$`, `$${sw}\\dfrac{3}{4}$`, `$${sw + 1}\\dfrac{1}{2}$`]); }
+        case "add-balanced": { const a = randInt(40, 80), adj = randInt(1, 9), b = 30 + adj; ans = a + b; eq = `${a} + ${b}`; pr = "Balance to a tidy ten."; exp = `Result is $${ans}$.`; break; }
+        case "sub-base": { const b = randInt(1000, 8000); ans = 10000 - b; eq = `10000 - ${b}`; pr = "All from $9$, last from $10$."; exp = `$10000 - ${b} = ${ans}$.`; break; }
+        case "sub-equal-addition": { const b = randInt(21, 79), a = b + randInt(20, 60); ans = a - b; eq = `${a} - ${b}`; pr = "Add the same offset to both."; exp = `Difference stays $${ans}$.`; break; }
+        case "sub-left-right": case "sub-dot-chain": { const a = randInt(500, 900), b = randInt(100, 400); ans = a - b; eq = `${a} - ${b}`; pr = "Subtract calmly left to right."; exp = `$${a} - ${b} = ${ans}$.`; break; }
+        case "sub-nines-complement": { const b = randInt(12, 68), a = randInt(b + 10, 90); ans = a - b; eq = `${a} - ${b}`; pr = "Use $9$s complement."; exp = `$${a} - ${b} = ${ans}$.`; break; }
+        case "sub-column-split": { const t1 = randInt(40, 90), b1 = randInt(10, t1 - 10), t2 = randInt(20, 80), b2 = randInt(10, t2 - 1), a = t1 * 100 + t2, b = b1 * 100 + b2; ans = a - b; eq = `${a} - ${b}`; pr = "Subtract blocks separately."; exp = `$${t1 - b1}$ and $${t2 - b2}$ give $${ans}$.`; break; }
+        case "sub-near-benchmark": { const a = randInt(400, 900), r = randInt(2, 8) * 100, adj = randInt(1, 9), b = r - adj; ans = a - b; eq = `${a} - ${b}`; pr = "Round and add back."; exp = `$${a} - ${r} + ${adj} = ${ans}$.`; break; }
+        case "sub-reversing": { const t = randInt(4, 9), o = randInt(1, t - 1); ans = (t - o) * 9; eq = `${t}${o} - ${o}${t}`; pr = "Digit difference $\\times 9$."; exp = `$|${t}-${o}| \\times 9 = ${ans}$.`; break; }
+        case "sub-fractions": { const w = randInt(4, 8), o = randInt(1, w - 2), dw = w - o - 1; return makeGenQ(trickId, "Borrow one whole and subtract.", `$${w}\\dfrac{1}{4} - ${o}\\dfrac{3}{4}$`, `$${dw}\\dfrac{1}{2}$`, `Borrow to get $${w - 1}\\dfrac{5}{4}$.`, [`$${dw + 1}\\dfrac{1}{2}$`, `$${dw}\\dfrac{1}{4}$`, `$${dw + 1}\\dfrac{1}{4}$`]); }
+        case "sub-add-up": { const b = randInt(40, 300), d = randInt(20, 100); ans = d; eq = `${b + d} - ${b}`; pr = "Count up in jumps."; exp = `Jump sum is $${d}$.`; break; }
+        case "mul-by-11": { const n = randInt(12, 89); ans = n * 11; eq = `${n} \\times 11`; pr = "Sandwich the digit sum."; exp = `$${n} \\times 11 = ${ans}$.`; off = [-11, -10, 10]; break; }
+        case "mul-square-5": { const t = randInt(1, 9), n = t * 10 + 5; ans = n * n; eq = `${n}^{2}`; pr = "Multiply front by next, attach $25$."; exp = `$${t}\\times${t + 1}=${t * (t + 1)}$, attach $25 \\to ${ans}$.`; off = [-100, 100, 200]; break; }
+        case "mul-by-9": { const m = Math.random() > 0.5 ? 99 : 9, n = randInt(12, m === 99 ? 60 : 95); ans = n * m; eq = `${n} \\times ${m}`; pr = `Multiply by $${m + 1}$, subtract $${n}$.`; exp = `$${n * (m + 1)} - ${n} = ${ans}$.`; off = [-m, -1, m]; break; }
+        case "mul-by-5-25": { if (Math.random() > 0.5) { const n = randInt(4, 24) * 4; ans = n * 25; eq = `${n} \\times 25`; pr = "Divide by $4$, times $100$."; exp = `$${n / 4} \\times 100 = ${ans}$.`; off = [-100, 100, 200]; } else { const n = randInt(11, 49) * 2; ans = n * 5; eq = `${n} \\times 5`; pr = "Halve, then times $10$."; exp = `$${n / 2} \\times 10 = ${ans}$.`; off = [-10, 10, 20]; } break; }
+        case "mul-break-apart": { const a = randInt(12, 29), b = randInt(11, 19); ans = a * b; eq = `${a} \\times ${b}`; pr = "Split tens and ones."; exp = `$${a * 10} + ${a * (b - 10)} = ${ans}$.`; off = [-10, 10, 12]; break; }
+        case "mul-doubling-halving": { const ev = randInt(4, 14) * 2, o5 = randInt(2, 9) * 5 + 5; ans = ev * o5; eq = `${ev} \\times ${o5}`; pr = "Halve even, double other."; exp = `$${ev / 2} \\times ${o5 * 2} = ${ans}$.`; off = [-20, 10, 20]; break; }
+        case "mul-near-100": { const d1 = randInt(2, 9), d2 = randInt(2, 9), a = 100 - d1, b = 100 - d2; ans = a * b; eq = `${a} \\times ${b}`; pr = "Use deficits from $100$."; exp = `$${a - d2}$ and $${String(d1 * d2).padStart(2, "0")} \\to ${ans}$.`; off = [-100, 10, 100]; break; }
+        case "mul-difference-squares": { const mid = randInt(2, 7) * 10, d = randInt(1, 4); ans = mid * mid - d * d; eq = `${mid - d} \\times ${mid + d}`; pr = `Use $${mid}^{2} - ${d}^{2}$.`; exp = `$${mid * mid} - ${d * d} = ${ans}$.`; off = [-2, d * d, 10]; break; }
+        case "mul-by-4-8": { const m = Math.random() > 0.5 ? 8 : 4, n = randInt(12, 48); ans = n * m; eq = `${n} \\times ${m}`; pr = m === 8 ? "Double three times." : "Double twice."; exp = `Result is $${ans}$.`; off = [-4, 4, 8]; break; }
+        default: { const a = randInt(12, 34), b = randInt(11, 29); ans = a * b; eq = `${a} \\times ${b}`; pr = "Crosswise or break apart."; exp = `$${a} \\times ${b} = ${ans}$.`; off = [-10, 10, 20]; }
+      }
+      return makeGenQ(trickId, pr, eq, String(ans), exp, off.map((x) => String(ans + x)));
+    }
+
+    const randomPuzzle = (excl = "") => {
+      const pool = Object.values(state.subjects).flatMap((s) => s.tricks);
+      const filt = pool.filter((t) => t.id !== excl);
+      const pick = filt[randInt(0, filt.length - 1)] || pool[0];
+      return genQuestion(pick ? pick.id : "add-left-right");
+    };
+
+    function videoMarkup(rawUrl, title) {
+      const v = parseVideo(rawUrl);
+      if (v.type === "none") return `<article class="round fill center-align padding"><i class="large">smart_display</i><p>No video linked yet</p><p class="hint-text">Admins can attach YouTube, Vimeo, Loom, Google Drive, MP4, or embed links.</p></article>`;
+      if (v.type === "video") return `<figure><video class="video-el" controls playsinline preload="metadata" src="${esc(v.embed)}" aria-label="${esc(title)}"></video><figcaption class="meta-line small-margin"><span>${esc(v.label)}</span><span>·</span><a class="link" href="${esc(v.orig)}" target="_blank" rel="noopener noreferrer">Open source</a></figcaption></figure>`;
+      return `<figure><section class="video-frame"><iframe src="${esc(v.embed)}" title="${esc(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></section><figcaption class="meta-line small-margin"><span>${esc(v.label)}</span><span>·</span><a class="link" href="${esc(v.orig)}" target="_blank" rel="noopener noreferrer">Open in new tab</a></figcaption></figure>`;
+    }
+
+    function eqStack(sub = "addition") {
+      if (sub === "multiplication") return `<section class="eq-stack"><article class="eq-box"><p class="hint-text">Horizontal</p>$35 \\times 11 = 385$</article><i class="eq-arrow" aria-hidden="true">arrow_forward</i><article class="eq-box"><p class="hint-text">Sandwich it</p>$3\\ \\_\\ 5$<br>$3 + 5 = 8$<br>$385$</article></section>`;
+      if (sub === "subtraction") return `<section class="eq-stack"><article class="eq-box"><p class="hint-text">Horizontal</p>$18 - 7 = 11$</article><i class="eq-arrow" aria-hidden="true">arrow_forward</i><article class="eq-box"><p class="hint-text">Stack it</p>$18$<br>$-7$<br>$11$</article></section>`;
+      if (sub !== "addition") return `<article class="eq-box">${esc(state.subjects[sub]?.tricks[0]?.formula || "Step 1 \\to Step 2 \\to Solved")}</article>`;
+      return `<section class="eq-stack"><article class="eq-box"><p class="hint-text">Horizontal</p>$18 + 7 = 25$</article><i class="eq-arrow" aria-hidden="true">arrow_forward</i><article class="eq-box"><p class="hint-text">Stack it</p>$18$<br>$+7$<br>$25$</article></section>`;
+    }
+
+    function quizMarkup(item, nextLabel = "Another question", isPuzzle = false, previewAns = undefined) {
+      const isPrev = previewAns !== undefined || (state.modal?.type === "preview");
+      const picked = isPrev ? state.modal?.picked : state.answers[item.id];
+      const hasPicked = picked !== undefined;
+      const guestBlocked = !isPrev && state.settings.allowGuestPractice === false && !state.user;
+      if (!isPrev && state.settings.shuffleChoices && !state.shuffled[item.id]) state.shuffled[item.id] = shuffle(item.choices);
+      const opts = (!isPrev && state.settings.shuffleChoices && state.shuffled[item.id]) ? state.shuffled[item.id] : item.choices;
+      return `<article class="round fill padding" data-quiz="${esc(item.id)}">
+        <p class="meta-line"><span>${esc(item.difficulty)}</span><span>·</span><span>${guestBlocked ? "Sign in required to answer" : "Try it mentally first"}</span></p>
+        <p class="small-margin">${esc(item.prompt)}</p>
+        <section class="eq-box num"><strong>${esc(fmtEq(item.equation))}</strong></section>
+        <section class="choice-grid">${opts.map((c) => {
+          const cls = hasPicked ? (c === item.answer ? "is-correct" : c === picked ? "is-wrong" : "") : "";
+          return `<button type="button" class="choice-btn ${cls}" data-action="${isPrev ? "preview-answer" : "answer"}" data-q="${esc(item.id)}" data-choice="${esc(c)}" ${hasPicked ? "disabled" : ""}>${esc(c)}</button>`;
+        }).join("")}</section>
+        ${guestBlocked ? `<p class="hint-text">Sign in with Google above to submit answers.</p>` : ""}
+        ${hasPicked ? `<p class="small-margin">${picked === item.answer ? `<i>check_circle</i> Nice! ${esc(item.explanation || "")}` : `<i>refresh</i> Almost — review the trick step and try again.`}</p>` : ""}
+        <nav class="small-margin">
+          ${isPrev ? `<button class="border round" data-action="preview-reset"><i>refresh</i><span>Reset</span></button>` : `<button class="border round" data-action="${isPuzzle ? "next-puzzle" : "next-trick-q"}"><i>refresh</i><span>${esc(nextLabel)}</span></button>`}
+        </nav>
+      </article>`;
+    }
+
+    function announceMarkup() {
+      const s = state.settings;
+      if (!s.announcement) return "";
+      const tone = VALID_TONES.includes(s.announcementTone) ? s.announcementTone : "info";
+      const link = s.announcementLink && /^https?:\/\//i.test(s.announcementLink) ? `<a class="link" href="${esc(s.announcementLink)}" target="_blank" rel="noopener noreferrer">${esc(s.announcementLinkLabel || "Learn more")}</a>` : "";
+      return `<aside class="announce-bar tone-${tone}" role="status"><i>campaign</i><span>${esc(s.announcement)}</span>${link}</aside>`;
+    }
+
+    function footerMarkup() {
+      return `<footer class="app-footer"><span>${esc(state.settings.footerText || "Made for curious minds")}</span><nav><a class="link" data-action="open-tour">Tour</a><a class="link" data-action="open-info">About</a></nav></footer>`;
+    }
+
+    function renderHome() {
+      const subs = orderedSubs();
+      const featId = state.subjects[state.settings.featuredSubject] ? state.settings.featuredSubject : (subs[0]?.id || "addition");
+      const prog = effProg();
+      const goal = Number(state.settings.dailyGoal || 5);
+      const done = state.local.dailyCorrect || 0;
+      const pct = Math.min(100, Math.round((done / Math.max(1, goal)) * 100));
+      const parts = String(state.settings.heroHeadline || "Think in shortcuts.").trim().split(/\s+/);
+      const lastW = parts.length > 1 ? parts.pop() : "";
+      const headline = `${esc(parts.join(" "))}${lastW ? ` <span>${esc(lastW)}</span>` : ""}`;
+
+      return `${announceMarkup()}
+      <section class="grid large-space">
+        <article class="s12 l7 round no-elevate transparent no-padding">
+          <p class="meta-line"><span>${esc(state.settings.heroEyebrow || "Friendly pocket practice space")}</span></p>
+          <h1 class="hero-title">${headline}</h1>
+          <p class="large-text">${esc(state.settings.heroSubtitle || "")}</p>
+          <nav class="wrap medium-margin" style="gap:0.75rem;">
+            <nav class="group split">
+              <button class="left-round primary" data-nav="learn" data-subject="${esc(featId)}"><i>play_arrow</i><span>${esc(state.settings.ctaLabel || "Get started")}</span></button>
+              <button class="right-round primary" aria-label="Choose topic">
+                <i>keyboard_arrow_down</i>
+                <menu>${subs.map((s) => `<li data-nav="learn" data-subject="${esc(s.id)}"><i>${subIcon(s.id)}</i><span>${esc(s.label)}</span></li>`).join("")}</menu>
+              </button>
+            </nav>
+            <button class="border round" data-action="toggle-routine"><i>schedule</i><span>${state.routine ? "Hide routine" : "10-min routine"}</span></button>
+            <button class="transparent round" data-action="open-tour"><i>help</i><span>Tour</span></button>
+          </nav>
+          ${state.routine ? `<article class="round card-surface padding medium-margin"><strong>${esc(state.settings.routineTitle || "A tiny routine that sticks")}</strong><p class="hint-text no-margin">${esc(state.settings.routineText || "")}</p></article>` : ""}
+          <section class="medium-margin">
+            <p class="meta-line"><span class="num">Daily goal ${done}/${goal}</span><span>·</span><span>Streak ${prog.streak || 0}</span><span>·</span><span>${state.user ? "Cloud + local" : "Saved locally"}</span></p>
+            <progress class="wavy" value="${pct}" max="100"></progress>
+          </section>
+        </article>
+        ${state.settings.showWarmupCard !== false ? `<article class="s12 l5 round card-clean padding">
+          <p class="meta-line"><span>Today's warm-up</span><span>·</span><span>less memorizing</span></p>
+          <h5>One small shift</h5>
+          <p class="hint-text">Place numbers where your eyes do less work.</p>
+          ${eqStack("addition")}
+          <nav class="medium-margin">
+            <button class="round secondary max" data-nav="learn" data-subject="${state.subjects.multiplication ? "multiplication" : esc(featId)}">
+              <span>Try ${esc(state.subjects.multiplication ? "multiplication" : (state.subjects[featId]?.label || "math").toLowerCase())} tricks</span>
+              <i>chevron_right</i>
+            </button>
+          </nav>
+        </article>` : ""}
+      </section>
+      <section class="large-margin">
+        <p class="meta-line"><span>Topics</span><span>·</span><span class="num">${subs.length} active</span></p>
+        <section class="grid small-margin">${subs.map((s) => `<article class="s12 m6 l4 round card-clean padding">
+          <nav class="no-padding">
+            <span class="trick-badge"><i>${subIcon(s.id)}</i></span>
+            <h6 class="no-margin max">${esc(s.label)}</h6>
+            <span class="hint-text num">${s.tricks.length}</span>
+          </nav>
+          <p class="hint-text small-margin">${esc(s.copy)}</p>
+          <button class="border round small-margin" data-nav="learn" data-subject="${esc(s.id)}">Open topic <i>arrow_forward</i></button>
+        </article>`).join("")}</section>
+      </section>
+      ${state.settings.showFeatureRow !== false ? `<section class="grid large-margin">
+        <article class="s12 m4 round card-surface padding"><h6>Understand first</h6><p class="hint-text no-margin">Every shortcut starts with why it works, rendered cleanly in KaTeX.</p></article>
+        <article class="s12 m4 round card-surface padding"><h6>Practice anytime</h6><p class="hint-text no-margin">Step-by-step guides, embedded videos, and auto-generated puzzles.</p></article>
+        <article class="s12 m4 round card-surface padding"><h6>Save your streaks</h6><p class="hint-text no-margin">Stored locally automatically, with optional Google cloud sync.</p></article>
+      </section>` : ""}
+      ${footerMarkup()}`;
+    }
+
+    function renderTrickCard(t) {
+      const open = state.expanded === t.id;
+      const prog = effProg();
+      const mastered = state.settings.enableMasteryBadges !== false && Array.isArray(prog.masteredTricks) && prog.masteredTricks.includes(t.id);
+      const hasVid = Boolean(t.videoUrl && state.settings.enableVideoSection !== false);
+      const panelOpen = open && state.activeTrick === t.id && state.activePanel;
+      let panelBody = "";
+      if (panelOpen) {
+        if (state.activePanel === "learn") {
+          panelBody = t.steps.length ? t.steps.map((st, i) => `<section class="step-item"><span class="step-num num">${i + 1}</span><p class="no-margin">${esc(st)}</p></section>`).join("") : `<p class="hint-text">No steps added yet.</p>`;
+        } else if (state.activePanel === "video") {
+          panelBody = videoMarkup(t.videoUrl, t.title);
+        } else {
+          const qs = qsForTrick(t.id);
+          const idx = state.trickQIdx[t.id] || 0;
+          panelBody = qs[idx] ? quizMarkup(qs[idx]) : `<p class="hint-text">No quiz questions added for this trick yet.</p>`;
+        }
+      }
+      return `<article class="round card-clean padding trick-card small-margin">
+        <button type="button" class="trick-head" data-action="expand" data-trick="${esc(t.id)}" aria-expanded="${open}">
+          <span class="trick-badge ${mastered ? "is-mastered" : ""}"><i>${mastered ? "check" : t.tint === "coral" ? "bolt" : t.tint === "blue" ? "north_east" : "add"}</i></span>
+          <span class="trick-head-copy">
+            <span class="trick-title" style="display:block;">${esc(t.title)}</span>
+            <span class="meta-line"><span>${esc(t.label)}</span><span>·</span><span>${esc(t.duration)}</span>${hasVid ? `<span>·</span><span>Video</span>` : ""}${mastered ? `<span>·</span><strong>Mastered</strong>` : ""}</span>
+          </span>
+          <i>${open ? "expand_less" : "expand_more"}</i>
+        </button>
+        ${open ? `<section class="small-margin">
+          <p>${esc(t.description)}</p>
+          ${t.formula ? `<section class="formula-box">${esc(t.formula)}</section>` : ""}
+          <nav class="wrap" style="gap:0.5rem;">
+            <nav class="group">
+              <button class="left-round ${panelOpen && state.activePanel === "learn" ? "primary" : "border"}" data-action="open-panel" data-trick="${esc(t.id)}" data-panel="learn"><i>menu_book</i><span>Steps</span></button>
+              ${state.settings.enableVideoSection !== false ? `<button class="no-round ${panelOpen && state.activePanel === "video" ? "primary" : "border"}" data-action="open-panel" data-trick="${esc(t.id)}" data-panel="video"><i>play_arrow</i><span>Video</span></button>` : ""}
+              <button class="right-round ${panelOpen && state.activePanel === "quiz" ? "primary" : "border"}" data-action="open-panel" data-trick="${esc(t.id)}" data-panel="quiz"><i>quiz</i><span>Quiz</span></button>
+            </nav>
+          </nav>
+          ${panelOpen ? `<section class="medium-margin"><hr class="divider-line"/><nav class="no-padding small-margin"><strong class="max">${state.activePanel === "learn" ? "Step-by-step" : state.activePanel === "video" ? "Video overview" : "Quick quiz"}</strong><button class="circle transparent" data-action="close-panel" aria-label="Close panel"><i>close</i></button></nav>${panelBody}</section>` : ""}
+        </section>` : ""}
+      </article>`;
+    }
+
+    function renderLearn() {
+      const sub = curSub();
+      if (!sub) return `<article class="round padding"><p>Topic not found.</p></article>`;
+      const subs = orderedSubs();
+      const prog = effProg();
+      const mSet = new Set(Array.isArray(prog.masteredTricks) ? prog.masteredTricks : []);
+      const mHere = sub.tricks.filter((t) => mSet.has(t.id)).length;
+      const pct = sub.tricks.length ? Math.round((mHere / sub.tricks.length) * 100) : 0;
+      const nudges = NUDGES[state.subject] || NUDGES.addition;
+      const nudge = nudges[state.nudgeIndex % nudges.length];
+
+      return `${announceMarkup()}
+      <section class="grid">
+        <section class="s12 l8">
+          <p class="meta-line"><span>${esc(sub.kicker)}</span><span>·</span><span class="num">${sub.tricks.length} tricks</span></p>
+          <h1 class="section-title">Pick a move. <span style="color:var(--primary)">Make it yours.</span></h1>
+          <p class="hint-text">${esc(sub.copy)}</p>
+          <nav class="scroll-row small-margin" aria-label="Topics">
+            <nav class="group">${subs.map((s, i) => {
+              const shape = i === 0 ? "left-round" : i === subs.length - 1 ? "right-round" : "no-round";
+              return `<button class="${subs.length === 1 ? "round" : shape} ${s.id === sub.id ? "primary" : "border"}" data-action="switch-subject" data-subject="${esc(s.id)}"><i>${subIcon(s.id)}</i><span>${esc(s.label)}</span></button>`;
+            }).join("")}</nav>
+          </nav>
+          <section class="small-margin">${sub.tricks.length ? sub.tricks.map(renderTrickCard).join("") : `<article class="round card-clean padding"><p class="hint-text">No tricks in this topic yet. Admins can add them in Admin Console.</p></article>`}</section>
+          <article class="round card-surface padding medium-margin">
+            <p class="meta-line"><span>See the shape of it</span></p>
+            <h6>${sub.id === "multiplication" ? "Products hide clean patterns." : "Numbers can change outfits."}</h6>
+            ${eqStack(sub.id)}
+          </article>
+        </section>
+        <aside class="s12 l4">
+          ${state.settings.enableHintHelper !== false ? `<article class="round card-clean padding" id="hint-card">
+            <nav class="no-padding"><span class="trick-badge"><i>tips_and_updates</i></span><span class="max"><strong>Need a nudge?</strong><br><span class="hint-text">Hints, not answers.</span></span></nav>
+            <p class="meta-line small-margin"><span id="hint-lbl">${esc(nudge.label)}</span></p>
+            <section class="eq-box" id="hint-eq">${esc(nudge.equation)}</section>
+            ${state.hintLevel ? `<p class="small-margin" id="hint-copy">${esc(nudge.hints[state.hintLevel - 1])}</p>` : ""}
+            <button class="border round max small-margin" data-action="hint">${state.hintLevel === nudge.hints.length ? "Start hints again" : state.hintLevel === 0 ? "Show a hint" : "One more hint"}</button>
+          </article>` : ""}
+          ${state.settings.enableMasteryBadges !== false ? `<article class="round card-surface padding small-margin">
+            <p class="meta-line"><span>Topic mastery</span><span>·</span><span class="num">${mHere}/${sub.tricks.length}</span></p>
+            <h6>${pct}% mastered</h6>
+            <progress class="wavy" value="${pct}" max="100"></progress>
+            <button class="round primary max small-margin" data-action="continue-first"><i>arrow_forward</i><span>Continue practice</span></button>
+          </article>` : ""}
+        </aside>
+      </section>
+      ${footerMarkup()}`;
+    }
+
+    function renderPuzzles() {
+      if (!state.puzzleQ) state.puzzleQ = randomPuzzle();
+      const item = state.puzzleQ;
+      const trick = trickById(item.trickId);
+      return `${announceMarkup()}
+      <section class="grid">
+        <article class="s12 l8 no-padding transparent no-elevate">
+          <p class="meta-line"><span>Random puzzle room</span><span>·</span><span class="num">Round ${state.round}</span><span>·</span><span>${esc(item.difficulty)}</span></p>
+          <h1 class="section-title">Keep your <span style="color:var(--primary)">thinking nimble.</span></h1>
+          <p class="hint-text">Fresh generated problems across all active topics with instant KaTeX feedback.</p>
+          <article class="round card-clean padding small-margin">
+            <p class="meta-line"><span>From the trick shelf</span><span>·</span><span>${esc(trick?.title || "Mental math")}</span></p>
+            ${quizMarkup(item, "Another random puzzle", true)}
+          </article>
+        </article>
+        <aside class="s12 l4">
+          <article class="round card-surface padding">
+            <p class="meta-line"><span>Session streak</span></p>
+            <h3 class="num no-margin">${effProg().streak || 0}</h3>
+            <p class="hint-text">Best: <span class="num">${effProg().bestStreak || 0}</span></p>
+            <progress class="wavy" value="${Math.min(100, Math.round(((state.local.dailyCorrect || 0) / Math.max(1, Number(state.settings.dailyGoal || 5))) * 100))}" max="100"></progress>
+            <p class="hint-text small-margin">Today: <span class="num">${state.local.dailyCorrect || 0}/${state.settings.dailyGoal || 5}</span></p>
+          </article>
+        </aside>
+      </section>
+      ${footerMarkup()}`;
+    }
+
+    function renderHistory() {
+      const p = effProg();
+      const total = p.totalAttempts || 0, correct = p.totalCorrect || 0;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+      const mCount = Array.isArray(p.masteredTricks) ? p.masteredTricks.length : 0;
+      const tCount = Object.values(state.subjects).reduce((s, x) => s + x.tricks.length, 0) || 1;
+      const rows = (state.user && state.attempts.length) ? state.attempts : (state.local.recentAttempts || []);
+      return `${announceMarkup()}
+      <section class="no-padding">
+        <nav class="wrap no-padding" style="gap:0.75rem;justify-content:space-between;">
+          <section>
+            <p class="meta-line"><span>Practice history</span><span>·</span><span>${state.user ? "Cloud + local" : "Saved locally"}</span></p>
+            <h1 class="section-title">Your learning <span style="color:var(--primary)">logbook.</span></h1>
+          </section>
+          <nav style="gap:0.5rem;">
+            ${state.user ? `<button class="border round" data-action="refresh-history"><i>refresh</i><span>Refresh</span></button>` : ""}
+            ${state.local.totalAttempts > 0 ? `<button class="border round" data-action="ask-clear-local"><i>delete_sweep</i><span>Clear local</span></button>` : ""}
+          </nav>
+        </nav>
+        <section class="grid small-margin">
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Streak</p><h4 class="num no-margin">${p.streak || 0}</h4><p class="hint-text no-margin">Best: ${p.bestStreak || 0}</p></article>
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Accuracy</p><h4 class="num no-margin">${acc}%</h4><p class="hint-text no-margin">${correct}/${total} right</p></article>
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Today</p><h4 class="num no-margin">${state.local.dailyCorrect || 0}/${state.settings.dailyGoal || 5}</h4><progress class="wavy small-margin" value="${Math.min(100, Math.round(((state.local.dailyCorrect || 0) / Math.max(1, Number(state.settings.dailyGoal || 5))) * 100))}" max="100"></progress></article>
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Mastered</p><h4 class="num no-margin">${mCount}/${tCount}</h4><progress class="wavy small-margin" value="${Math.round((mCount / tCount) * 100)}" max="100"></progress></article>
+        </section>
+        <article class="round card-clean padding medium-margin">
+          ${state.attemptsLoading ? `<section class="center-align padding"><progress class="circle wavy"></progress></section>` : !rows.length ? `<p class="hint-text">No practice attempts yet. Solve any quiz or puzzle to start your logbook!</p>` : `<section class="table-scroll"><table class="stripes"><thead><tr><th>Equation</th><th>Subject</th><th>Answer</th><th>Result</th><th>When</th></tr></thead><tbody>${rows.map((a) => `<tr><td class="num"><strong>${esc(a.equation || a.trickId)}</strong></td><td>${esc(state.subjects[a.subjectId]?.label || a.subjectId)}</td><td class="num">${esc(a.selectedChoice)}</td><td>${a.isCorrect ? "Correct" : "Retry"}</td><td class="hint-text">${esc(fmtTime(a.createdAt))}</td></tr>`).join("")}</tbody></table></section>`}
+        </article>
+      </section>
+      ${footerMarkup()}`;
+    }
+
+    function renderAdmin() {
+      if (!state.authReady) return `<section class="loading-center"><progress class="circle wavy"></progress><p class="hint-text">Checking access...</p></section>`;
+      if (!fb.available) return `<article class="round card-clean padding center-align"><h5>Cloud not configured</h5><p class="hint-text">Admin console requires Firebase configuration (<code>firebase-applet-config.json</code>).</p><button class="round primary" data-nav="home">Back home</button></article>`;
+      if (!state.user) return `<article class="round card-clean padding center-align" style="max-width:30rem;margin:3rem auto;"><i>admin_panel_settings</i><h5>Admin sign-in required</h5><p class="hint-text">Sign in with your authorized Google account to manage subjects, tricks, videos, quizzes, and site settings.</p><button class="round primary" data-action="sign-in"><i>login</i><span>Sign in with Google</span></button></article>`;
+      if (!state.isAdmin) return `<article class="round card-clean padding center-align" style="max-width:30rem;margin:3rem auto;"><i>lock</i><h5>Access restricted</h5><p class="hint-text">${esc(state.user.email || "This account")} does not have admin permission.</p><button class="border round" data-nav="home">Back to app</button></article>`;
+      if (!state.adminLoaded) return `<section class="loading-center"><progress class="circle wavy"></progress><p class="hint-text">Loading Admin Console...</p></section>`;
+
+      const d = state.adminData;
+      const tabs = [["overview", "dashboard", "Overview"], ["subjects", "category", "Topics"], ["tricks", "menu_book", "Tricks"], ["questions", "quiz", "Quizzes"], ["learners", "group", "Learners"], ["settings", "tune", "Settings"]];
+      let body = "";
+      if (state.adminTab === "overview") {
+        body = `<section class="grid">
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Topics</p><h4 class="num no-margin">${d.subjects.length}</h4></article>
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Tricks</p><h4 class="num no-margin">${d.tricks.length}</h4></article>
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Quizzes</p><h4 class="num no-margin">${d.questions.length}</h4></article>
+          <article class="s6 l3 round card-surface padding"><p class="hint-text no-margin">Learners</p><h4 class="num no-margin">${d.users.length}</h4></article>
+        </section>
+        <article class="round card-clean padding medium-margin">
+          <h6>Quick actions</h6>
+          <nav class="wrap" style="gap:0.6rem;">
+            <button class="round primary" data-action="seed-default" ${state.adminBusy ? "disabled" : ""}><i>cloud_upload</i><span>Seed / Sync defaults</span></button>
+            <button class="border round" data-action="enter-demo"><i>visibility</i><span>Demo user mode</span></button>
+            <button class="border round" data-action="export-backup"><i>download</i><span>Export JSON backup</span></button>
+            <button class="border round" data-action="refresh-admin"><i>refresh</i><span>Refresh</span></button>
+          </nav>
+          ${state.adminBusy ? `<progress class="wavy small-margin"></progress>` : ""}
+        </article>`;
+      } else if (state.adminTab === "subjects") {
+        body = `<nav class="no-padding small-margin"><strong class="max">${d.subjects.length} topics</strong><button class="round primary" data-action="new-subject"><i>add</i><span>Add topic</span></button></nav>
+        <section class="grid">${d.subjects.map((s) => `<article class="s12 m6 round card-clean padding"><nav class="no-padding"><strong class="max">${esc(s.label)}</strong><button class="circle transparent" data-action="edit-subject" data-id="${esc(s.id)}"><i>edit</i></button><button class="circle transparent" data-action="del-subject" data-id="${esc(s.id)}"><i>delete</i></button></nav><p class="meta-line"><span>${esc(s.id)}</span><span>·</span><span>${esc(s.kicker)}</span></p><p class="hint-text no-margin">${esc(s.copy)}</p></article>`).join("")}</section>`;
+      } else if (state.adminTab === "tricks") {
+        const filt = state.adminFilterSub === "all" ? d.tricks : d.tricks.filter((t) => t.subjectId === state.adminFilterSub);
+        body = `<nav class="wrap no-padding small-margin" style="gap:0.5rem;">
+          <nav class="scroll-row max"><nav class="group"><button class="left-round ${state.adminFilterSub === "all" ? "primary" : "border"}" data-action="filter-sub" data-sub="all">All</button>${d.subjects.map((s, i) => `<button class="${i === d.subjects.length - 1 ? "right-round" : "no-round"} ${state.adminFilterSub === s.id ? "primary" : "border"}" data-action="filter-sub" data-sub="${esc(s.id)}">${esc(s.label)}</button>`).join("")}</nav></nav>
+          <button class="round primary" data-action="new-trick"><i>add</i><span>Add trick</span></button>
+        </nav>
+        <section class="table-scroll"><table class="stripes"><thead><tr><th>Title</th><th>Topic</th><th>Formula</th><th>Actions</th></tr></thead><tbody>${filt.map((t) => `<tr><td><strong>${esc(t.title)}</strong><br><span class="hint-text">${esc(t.label)} · ${esc(t.duration)}${t.videoUrl ? " · Video" : ""}</span></td><td>${esc(d.subjects.find((s) => s.id === t.subjectId)?.label || t.subjectId)}</td><td>${esc(t.formula || "")}</td><td class="single-line"><button class="circle transparent" data-action="preview-trick" data-id="${esc(t.id)}" title="Preview as learner"><i>visibility</i></button><button class="circle transparent" data-action="edit-trick" data-id="${esc(t.id)}" title="Edit"><i>edit</i></button><button class="circle transparent" data-action="del-trick" data-id="${esc(t.id)}" title="Delete"><i>delete</i></button></td></tr>`).join("")}</tbody></table></section>`;
+      } else if (state.adminTab === "questions") {
+        body = `<nav class="no-padding small-margin"><strong class="max">${d.questions.length} quiz questions</strong><button class="round primary" data-action="new-question"><i>add</i><span>Add question</span></button></nav>
+        <section class="table-scroll"><table class="stripes"><thead><tr><th>Equation</th><th>Prompt</th><th>Answer</th><th>Actions</th></tr></thead><tbody>${d.questions.map((q) => `<tr><td class="num"><strong>${esc(q.equation)}</strong></td><td>${esc(q.prompt)}<br><span class="hint-text">${esc(q.trickId)} · ${esc(q.difficulty)}</span></td><td class="num">${esc(q.answer)}</td><td class="single-line"><button class="circle transparent" data-action="preview-q" data-id="${esc(q.id)}" title="Preview"><i>visibility</i></button><button class="circle transparent" data-action="edit-q" data-id="${esc(q.id)}" title="Edit"><i>edit</i></button><button class="circle transparent" data-action="del-q" data-id="${esc(q.id)}" title="Delete"><i>delete</i></button></td></tr>`).join("")}</tbody></table></section>`;
+      } else if (state.adminTab === "learners") {
+        body = `<article class="round card-clean padding small-margin">
+          <h6>Learners (${d.users.length})</h6>
+          <section class="table-scroll"><table class="stripes"><thead><tr><th>Name</th><th>Email</th><th>Attempts</th><th>Streak</th></tr></thead><tbody>${d.users.map((u) => `<tr><td>${esc(u.displayName || "Learner")}</td><td class="hint-text">${esc(u.email || "—")}</td><td class="num">${u.totalCorrect || 0}/${u.totalAttempts || 0}</td><td class="num">${u.streak || 0} (best ${u.bestStreak || 0})</td></tr>`).join("")}</tbody></table></section>
+        </article>
+        <article class="round card-clean padding small-margin">
+          <h6>Admins (${d.admins.length + 1})</h6>
+          <p class="hint-text">Owner: ${esc(BOOTSTRAPPED_ADMIN_EMAIL)}</p>
+          ${d.admins.map((a) => `<nav class="no-padding"><span class="max">${esc(a.displayName || a.email)} · <span class="hint-text">${esc(a.email)}</span></span><button class="border round" data-action="revoke-admin" data-id="${esc(a.id)}">Revoke</button></nav>`).join("")}
+          <form id="add-admin-form" class="small-margin"><section class="grid">
+            <div class="s12 m4 field border label round"><input name="uid" required /><label>Firebase Auth UID</label></div>
+            <div class="s12 m4 field border label round"><input name="email" type="email" required /><label>Email</label></div>
+            <div class="s12 m4 field border label round"><input name="displayName" /><label>Display name</label></div>
+          </section><button class="round primary" type="submit">Add admin</button></form>
+        </article>
+        <article class="round card-clean padding small-margin">
+          <h6>Recent attempts (${d.attempts.length})</h6>
+          <section class="table-scroll"><table class="stripes"><thead><tr><th>Equation</th><th>Answer</th><th>Result</th><th></th></tr></thead><tbody>${d.attempts.slice(0, 30).map((a) => `<tr><td class="num">${esc(a.equation || a.trickId)}</td><td class="num">${esc(a.selectedChoice)}</td><td>${a.isCorrect ? "Correct" : "Retry"}</td><td><button class="circle transparent" data-action="del-attempt" data-id="${esc(a.id)}"><i>delete</i></button></td></tr>`).join("")}</tbody></table></section>
+        </article>`;
+      } else if (state.adminTab === "settings") {
+        const s = { ...defSettings, ...(d.settings || {}) };
+        const sec = state.adminSection;
+        const show = (k) => sec === "all" || sec === k;
+        const toggle = (name, label) => `<label class="switch row middle-align" style="justify-content:space-between;padding:0.35rem 0;"><span>${esc(label)}</span><input type="checkbox" name="${name}" ${s[name] ? "checked" : ""} /><span></span></label>`;
+        body = `<nav class="scroll-row small-margin"><nav class="group">${[["all","All"],["appearance","Appearance"],["brand","Branding"],["features","Features"],["quiz","Quiz & Goals"],["access","Access & Links"]].map(([id,lbl],i,a)=>`<button class="${i===0?"left-round":i===a.length-1?"right-round":"no-round"} ${sec===id?"primary":"border"}" data-action="settings-sec" data-sec="${id}">${lbl}</button>`).join("")}</nav></nav>
+        <form id="settings-form">
+          ${show("appearance") ? `<article class="round card-clean padding small-margin"><h6>Appearance</h6>
+            <section class="grid">
+              <div class="s12 m6 field border label round"><select name="themePreset">${VALID_THEME_IDS.map((t)=>`<option value="${t}" ${s.themePreset===t?"selected":""}>${t}</option>`).join("")}</select><label>Default theme preset</label></div>
+              <div class="s12 m6">${toggle("showGrainTexture","Grain texture")}${toggle("compactMode","Compact layout")}${toggle("defaultSidebarCollapsed","Collapse sidebar by default")}</div>
+            </section>
+          </article>` : ""}
+          ${show("brand") ? `<article class="round card-clean padding small-margin"><h6>Branding & announcement</h6>
+            <section class="grid">
+              <div class="s12 m6 field border label round"><input name="siteTitle" value="${esc(s.siteTitle)}" /><label>Site title</label></div>
+              <div class="s12 m6 field border label round"><input name="brandTagline" value="${esc(s.brandTagline)}" /><label>Tagline</label></div>
+              <div class="s12 m6 field border label round"><input name="heroEyebrow" value="${esc(s.heroEyebrow)}" /><label>Hero eyebrow</label></div>
+              <div class="s12 m6 field border label round"><input name="heroHeadline" value="${esc(s.heroHeadline)}" /><label>Hero headline</label></div>
+              <div class="s12 field border label round textarea"><textarea name="heroSubtitle">${esc(s.heroSubtitle)}</textarea><label>Hero subtitle</label></div>
+              <div class="s12 m6 field border label round"><input name="ctaLabel" value="${esc(s.ctaLabel)}" /><label>CTA button label</label></div>
+              <div class="s12 m6 field border label round"><input name="footerText" value="${esc(s.footerText)}" /><label>Footer text</label></div>
+              <div class="s12 m6 field border label round"><input name="routineTitle" value="${esc(s.routineTitle)}" /><label>Routine title</label></div>
+              <div class="s12 m6 field border label round"><input name="routineText" value="${esc(s.routineText)}" /><label>Routine text</label></div>
+              <div class="s12 m6 field border label round"><input name="announcement" value="${esc(s.announcement)}" /><label>Announcement banner</label></div>
+              <div class="s12 m6 field border label round"><select name="announcementTone">${VALID_TONES.map((t)=>`<option value="${t}" ${s.announcementTone===t?"selected":""}>${t}</option>`).join("")}</select><label>Announcement tone</label></div>
+              <div class="s12 m6 field border label round"><input name="announcementLink" value="${esc(s.announcementLink)}" /><label>Announcement link</label></div>
+              <div class="s12 m6 field border label round"><input name="announcementLinkLabel" value="${esc(s.announcementLinkLabel)}" /><label>Announcement link label</label></div>
+              <div class="s12 m6 field border label round"><select name="featuredSubject">${d.subjects.map((sub)=>`<option value="${esc(sub.id)}" ${s.featuredSubject===sub.id?"selected":""}>${esc(sub.label)}</option>`).join("")}</select><label>Featured topic</label></div>
+            </section>
+          </article>` : ""}
+          ${show("features") ? `<article class="round card-clean padding small-margin"><h6>Features & modules</h6><section class="grid"><div class="s12 m6">${toggle("enableTutorial","Guided tour")}${toggle("enableVideoSection","Video section")}${toggle("enablePuzzleRoom","Puzzle room")}${toggle("enableHintHelper","Hint helper")}${toggle("enableLocalStorage","Local storage saving")}${toggle("enableHistoryTab","History tab")}</div><div class="s12 m6">${toggle("enableMasteryBadges","Mastery badges")}${toggle("showStreakWidget","Streak widget")}${toggle("showWarmupCard","Home warm-up card")}${toggle("showFeatureRow","Home feature row")}${toggle("autoExpandFirstTrick","Auto-expand first trick")}${toggle("showRoutineByDefault","Show routine by default")}</div></section></article>` : ""}
+          ${show("quiz") ? `<article class="round card-clean padding small-margin"><h6>Quiz & goals</h6><section class="grid">
+            <div class="s12 m4 field border label round"><input name="dailyGoal" type="number" min="1" max="200" value="${Number(s.dailyGoal||5)}" /><label>Daily goal</label></div>
+            <div class="s12 m4 field border label round"><select name="defaultDifficulty">${VALID_DEF_DIFFS.map((df)=>`<option value="${df}" ${s.defaultDifficulty===df?"selected":""}>${df}</option>`).join("")}</select><label>Default difficulty</label></div>
+            <div class="s12 m4 field border label round"><input name="hintRotationSeconds" type="number" min="0" max="300" value="${Number(s.hintRotationSeconds??60)}" /><label>Hint rotation (sec)</label></div>
+            <div class="s12">${toggle("shuffleChoices","Shuffle answer choices")}</div>
+          </section></article>` : ""}
+          ${show("access") ? `<article class="round card-clean padding small-margin"><h6>Access, maintenance & links</h6><section class="grid">
+            <div class="s12 m6">${toggle("allowGuestPractice","Allow guest practice")}${toggle("allowGoogleSignIn","Allow Google sign-in")}${toggle("maintenanceMode","Maintenance mode")}</div>
+            <div class="s12 m6 field border label round"><input name="maintenanceMessage" value="${esc(s.maintenanceMessage)}" /><label>Maintenance message</label></div>
+            <div class="s12 m6 field border label round"><input name="githubUrl" value="${esc(s.githubUrl)}" /><label>GitHub URL</label></div>
+            <div class="s12 m6 field border label round"><input name="supportEmail" type="email" value="${esc(s.supportEmail)}" /><label>Support email</label></div>
+          </section></article>` : ""}
+          <nav class="wrap medium-margin" style="gap:0.6rem;">
+            <button class="round primary" type="submit" ${state.adminBusy ? "disabled" : ""}><i>save</i><span>Save settings</span></button>
+            <button class="border round" type="button" data-action="reset-settings">Reset defaults</button>
+            <button class="transparent round" type="button" data-action="reset-tour-flag">Reset user tour</button>
+          </nav>
+        </form>`;
+      }
+
+      return `<section>
+        <nav class="wrap no-padding" style="justify-content:space-between;gap:0.5rem;">
+          <section><p class="meta-line"><span>Admin Console</span><span>·</span><span>${esc(state.user.email || "")}</span></p><h1 class="section-title">Manage Trick-Ninza</h1></section>
+          <button class="border round" data-action="enter-demo"><i>visibility</i><span>Demo user mode</span></button>
+        </nav>
+        <nav class="scroll-row small-margin"><nav class="group">${tabs.map(([id, ic, lbl], i) => `<button class="${i === 0 ? "left-round" : i === tabs.length - 1 ? "right-round" : "no-round"} ${state.adminTab === id ? "primary" : "border"}" data-action="admin-tab" data-tab="${id}"><i>${ic}</i><span>${lbl}</span></button>`).join("")}</nav></nav>
+        <section class="small-margin">${body}</section>
+      </section>`;
+    }
+
+    function renderMaintenance() {
+      return `<article class="round card-clean padding center-align" style="max-width:34rem;margin:4rem auto;">
+        <i class="large">construction</i>
+        <h1 class="section-title">${esc(state.settings.siteTitle || "Trick-Ninza")} is tuning up</h1>
+        <p>${esc(state.settings.maintenanceMessage || "Check back in a few minutes!")}</p>
+        <nav class="center-align" style="gap:0.5rem;">
+          ${state.settings.supportEmail ? `<a class="border round button" href="mailto:${esc(state.settings.supportEmail)}">Support</a>` : ""}
+          <button class="round primary" data-nav="admin">Admin sign-in</button>
+        </nav>
+      </article>`;
+    }
+
+    function renderHeaderAuth() {
+      const slot = document.getElementById("header-auth");
+      if (!slot) return;
+      if (!state.authReady) { slot.innerHTML = ""; return; }
+      if (!state.user) {
+        if (!fb.available || state.settings.allowGoogleSignIn === false) { slot.innerHTML = ""; return; }
+        slot.innerHTML = `<button class="border round single-line" data-action="sign-in" ${state.authBusy ? "disabled" : ""}><i>login</i><span class="m l">${state.authBusy ? "..." : "Sign in"}</span></button>`;
+        return;
+      }
+      const name = state.profile?.displayName || state.user.displayName || state.user.email?.split("@")[0] || "Learner";
+      const av = state.user.photoURL ? `<img class="avatar-btn" src="${esc(state.user.photoURL)}" alt="" referrerpolicy="no-referrer" />` : `<span class="avatar-btn">${esc(name.slice(0, 2).toUpperCase())}</span>`;
+      slot.innerHTML = `<button class="transparent circle" data-action="sign-out" title="Sign out (${esc(name)})" aria-label="Sign out">${av}</button>`;
+    }
+
+    function renderDemoBar() {
+      const slot = document.getElementById("demo-bar-slot");
+      if (!slot) return;
+      slot.innerHTML = (state.isAdmin && state.demoMode && state.route !== "admin")
+        ? `<aside class="demo-banner" role="region" aria-label="Demo mode"><span><strong>Demo User Mode</strong> · Viewing as learner</span><button class="round primary" data-nav="admin"><i>admin_panel_settings</i><span>Back to Admin</span></button></aside>`
+        : "";
+    }
+
+    function renderFab() {
+      const slot = document.getElementById("fab-slot");
+      if (!slot) return;
+      if (state.route === "puzzles") {
+        slot.innerHTML = `<button class="extend square round primary fab-sticky" data-action="next-puzzle"><i>shuffle</i><span>New puzzle</span></button>`;
+      } else if (state.route === "admin" && state.isAdmin && state.adminLoaded) {
+        slot.innerHTML = `<button class="extend square round primary fab-sticky" data-action="${state.adminTab === "subjects" ? "new-subject" : state.adminTab === "questions" ? "new-question" : "new-trick"}"><i>add</i><span>${state.adminTab === "subjects" ? "Topic" : state.adminTab === "questions" ? "Question" : "Trick"}</span></button>`;
+      } else {
+        slot.innerHTML = "";
+      }
+    }
+
+    function syncNavActive() {
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        if (el.closest("#nav-rail, #nav-bottom")) el.classList.toggle("active", el.dataset.nav === state.route);
+      });
+    }
+
+    function render() {
+      const main = document.getElementById("app-main");
+      if (!main) return;
+      renderHeaderAuth();
+      renderDemoBar();
+      renderFab();
+      syncNavActive();
+      const inMaint = state.settings.maintenanceMode && !state.isAdmin && state.route !== "admin";
+      if (inMaint) main.innerHTML = renderMaintenance();
+      else if (state.route === "home") main.innerHTML = renderHome();
+      else if (state.route === "learn") main.innerHTML = renderLearn();
+      else if (state.route === "puzzles") main.innerHTML = renderPuzzles();
+      else if (state.route === "history") main.innerHTML = renderHistory();
+      else if (state.route === "admin") main.innerHTML = renderAdmin();
+      renderMath(main);
+    }
+
+    function go(route, subject = null) {
+      if (subject && state.subjects[subject]) {
+        state.subject = subject;
+        state.expanded = state.subjects[subject].tricks[0]?.id || null;
+        state.activePanel = null;
+        state.activeTrick = null;
+      }
+      if (route === "admin") { state.demoMode = false; lsSet(KEYS.mode, "admin"); }
+      if (route === "puzzles" && state.settings.enablePuzzleRoom === false) route = "learn";
+      if (route === "history" && state.settings.enableHistoryTab === false) route = "learn";
+      state.route = route;
+      const hash = route === "learn" ? `#${state.subject}` : `#${route}`;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (route === "admin" && state.isAdmin && !state.adminLoaded) loadAdmin();
+      if (route === "history" && state.user && !state.attemptsLoaded) loadAttempts();
+    }
+
+    function applyHashRoute() {
+      const raw = decodeURIComponent(location.hash.replace(/^#/, "").trim());
+      if (!raw || raw === "home") { state.route = "home"; return; }
+      if (["puzzles", "history", "admin", "learn"].includes(raw)) { state.route = raw; return; }
+      if (raw.startsWith("subject/")) { state.subject = raw.slice(8); state.route = "learn"; return; }
+      state.subject = raw;
+      state.route = "learn";
+    }
+
+    async function loadAttempts() {
+      if (!fb.available || !state.user) return;
+      state.attemptsLoading = true;
+      render();
+      try {
+        const { collection, getDocs, query, where, limit } = fb.fs;
+        const snap = await getDocs(query(collection(fb.db, "practice_attempts"), where("userId", "==", state.user.uid), limit(30)));
+        state.attempts = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        state.attemptsLoaded = true;
+      } catch { toast("Could not load cloud history.", "error"); }
+      finally { state.attemptsLoading = false; render(); }
+    }
+
+    async function loadAdmin() {
+      if (!fb.available || !state.isAdmin) return;
+      try {
+        state.adminData = await fbLoadAdminAll();
+        state.adminLoaded = true;
+        hydrate(state.adminData.subjects.length ? state.adminData.subjects : defSubjects, state.adminData.tricks.length ? state.adminData.tricks : defTricks, state.adminData.questions.length ? state.adminData.questions : defQuestions, state.adminData.settings);
+      } catch (e) { toast(friendlyErr(e, "Failed to load admin data."), "error"); }
+      render();
+    }
+
+    function rotateNudge() {
+      const list = NUDGES[state.subject] || NUDGES.addition;
+      state.nudgeIndex = (state.nudgeIndex + 1) % list.length;
+      state.hintLevel = 0;
+      const lbl = document.getElementById("hint-lbl"), eq = document.getElementById("hint-eq"), cp = document.getElementById("hint-copy");
+      if (!lbl || !eq) return;
+      lbl.textContent = list[state.nudgeIndex].label;
+      eq.innerHTML = esc(list[state.nudgeIndex].equation);
+      cp?.remove();
+      renderMath(document.getElementById("hint-card"));
+    }
+
+    function updateModalPreviews(dlg) {
+      dlg.querySelectorAll("[data-preview-for]").forEach((box) => {
+        const inp = dlg.querySelector(`#${box.dataset.previewFor}`);
+        if (!inp) return;
+        const { html, errors } = previewMathHtml(inp.value, box.dataset.multiline === "1");
+        box.innerHTML = `${html}${errors.length ? `<p class="math-err">${esc(errors[0])}</p>` : ""}`;
+      });
+    }
+
+    function showModal(html, modalObj) {
+      const dlg = document.getElementById("modal-dialog");
+      state.modal = modalObj;
+      dlg.innerHTML = html;
+      updateModalPreviews(dlg);
+      renderMath(dlg);
+      openDlg("modal-dialog");
+    }
+
+    function openSubjectModal(ex = null) {
+      showModal(`<h5>${ex ? "Edit topic" : "New topic"}</h5><form id="subject-form">
+        <div class="field border label round"><input name="label" value="${esc(ex?.label || "")}" required /><label>Label</label></div>
+        <div class="field border label round"><input name="kicker" value="${esc(ex?.kicker || "")}" required /><label>Kicker</label></div>
+        <div class="field border label round textarea"><textarea name="copy" required>${esc(ex?.copy || "")}</textarea><label>Description</label></div>
+        <div class="field border label round"><input name="sortOrder" type="number" value="${ex?.sortOrder ?? state.adminData.subjects.length + 1}" /><label>Sort order</label></div>
+        <nav class="right-align"><button type="button" class="border round" data-action="close-dialog" data-dialog="modal-dialog">Cancel</button><button type="submit" class="round primary">Save</button></nav>
+      </form>`, { type: "subject", id: ex?.id || null });
+    }
+
+    function openTrickModal(ex = null) {
+      const subs = state.adminData.subjects.length ? state.adminData.subjects : orderedSubs();
+      showModal(`<h5>${ex ? "Edit trick" : "New trick"}</h5><form id="trick-form">
+        <section class="grid">
+          <div class="s12 m6 field border label round"><select name="subjectId">${subs.map((s)=>`<option value="${esc(s.id)}" ${(ex?.subjectId||state.adminFilterSub)===s.id?"selected":""}>${esc(s.label)}</option>`).join("")}</select><label>Topic</label></div>
+          <div class="s12 m6 field border label round"><select name="tint">${VALID_TINTS.map((t)=>`<option value="${t}" ${(ex?.tint||"saffron")===t?"selected":""}>${t}</option>`).join("")}</select><label>Tint</label></div>
+          <div class="s12 m8 field border label round"><input name="title" value="${esc(ex?.title||"")}" required /><label>Title</label></div>
+          <div class="s12 m4 field border label round"><input name="duration" value="${esc(ex?.duration||"4 min")}" /><label>Duration</label></div>
+          <div class="s12 m6 field border label round"><input name="label" value="${esc(ex?.label||"Shortcut")}" /><label>Short label</label></div>
+          <div class="s12 m6 field border label round"><input name="sortOrder" type="number" value="${ex?.sortOrder ?? 1}" /><label>Sort order</label></div>
+          <div class="s12 field border label round textarea"><textarea name="description" required>${esc(ex?.description||"")}</textarea><label>Description</label></div>
+          <div class="s12">
+            ${toolbarMarkup("trick-formula-inp")}
+            <div class="field border label round no-margin"><input id="trick-formula-inp" name="formula" value="${esc(ex?.formula||"")}" /><label>Formula / example (LaTeX)</label></div>
+            <section class="math-preview" data-preview-for="trick-formula-inp"></section>
+          </div>
+          <div class="s12">
+            ${toolbarMarkup("trick-steps-inp")}
+            <div class="field border label round textarea no-margin"><textarea id="trick-steps-inp" name="steps">${esc((ex?.steps||[]).join("\n"))}</textarea><label>Steps (one per line, LaTeX supported)</label></div>
+            <section class="math-preview" data-preview-for="trick-steps-inp" data-multiline="1"></section>
+            <details class="small-margin"><summary class="hint-text" style="cursor:pointer;">Math formatting cheat sheet</summary><p class="hint-text">Fractions: <code>$\\frac{3}{4}$</code> · Large: <code>$\\dfrac{7}{6}$</code> · Multiply: <code>$\\times$</code> · Divide: <code>$\\div$</code> · Power: <code>$x^{2}$</code> · Root: <code>$\\sqrt{16}$</code></p></details>
+          </div>
+          <div class="s12 field border label round"><input name="videoUrl" type="url" value="${esc(ex?.videoUrl||"")}" /><label>Video URL (YouTube, Vimeo, Loom, Drive, MP4)</label></div>
+        </section>
+        <nav class="right-align small-margin"><button type="button" class="border round" data-action="close-dialog" data-dialog="modal-dialog">Cancel</button><button type="submit" class="round primary">Save</button></nav>
+      </form>`, { type: "trick", id: ex?.id || null });
+    }
+
+    function openQuestionModal(ex = null) {
+      const tricks = state.adminData.tricks.length ? state.adminData.tricks : Object.values(state.subjects).flatMap((s) => s.tricks);
+      const choices = ex?.choices?.length ? [...ex.choices] : ["", "", ""];
+      state.modal = { type: "question", id: ex?.id || null, choices, answer: ex?.answer || "" };
+      const drawChoices = () => {
+        const box = document.getElementById("q-choices-box");
+        if (!box) return;
+        box.innerHTML = state.modal.choices.map((c, i) => `<nav class="no-padding" style="gap:0.4rem;margin-bottom:0.4rem;"><input type="radio" name="correctIdx" value="${i}" ${c && c === state.modal.answer ? "checked" : ""} aria-label="Mark choice ${i+1} correct" /><div class="field border round max no-margin"><input data-choice-idx="${i}" value="${esc(c)}" placeholder="Choice ${i+1}" /></div>${state.modal.choices.length > 2 ? `<button type="button" class="circle transparent" data-action="rm-choice" data-idx="${i}"><i>close</i></button>` : ""}</nav>`).join("");
+      };
+      showModal(`<h5>${ex ? "Edit quiz question" : "New quiz question"}</h5><form id="question-form">
+        <section class="grid">
+          <div class="s12 m6 field border label round"><select name="trickId">${tricks.map((t)=>`<option value="${esc(t.id)}" ${ex?.trickId===t.id?"selected":""}>${esc(t.title)}</option>`).join("")}</select><label>Trick</label></div>
+          <div class="s12 m6 field border label round"><select name="difficulty">${VALID_DIFFS.map((df)=>`<option value="${df}" ${(ex?.difficulty||"warm-up")===df?"selected":""}>${df}</option>`).join("")}</select><label>Difficulty</label></div>
+          <div class="s12 field border label round"><input name="prompt" value="${esc(ex?.prompt||"")}" required /><label>Prompt</label></div>
+          <div class="s12">${toolbarMarkup("q-eq-inp")}<div class="field border label round no-margin"><input id="q-eq-inp" name="equation" value="${esc(ex?.equation||"")}" /><label>Equation (LaTeX)</label></div><section class="math-preview" data-preview-for="q-eq-inp"></section></div>
+          <div class="s12"><p class="small bold">Choices (select the correct answer)</p><section id="q-choices-box"></section><button type="button" class="border round" data-action="add-choice"><i>add</i><span>Add choice</span></button></div>
+          <div class="s12 field border label round textarea"><textarea name="explanation">${esc(ex?.explanation||"")}</textarea><label>Explanation (LaTeX supported)</label></div>
+        </section>
+        <nav class="right-align small-margin"><button type="button" class="border round" data-action="close-dialog" data-dialog="modal-dialog">Cancel</button><button type="submit" class="round primary">Save</button></nav>
+      </form>`, state.modal);
+      drawChoices();
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      showModal(`<h5>${esc(title)}</h5><p>${esc(message)}</p><nav class="right-align"><button class="border round" data-action="close-dialog" data-dialog="modal-dialog">Cancel</button><button class="round error" data-action="confirm-go">Confirm</button></nav>`, { type: "confirm", onConfirm });
+    }
+
+    function openPreview(kind, item) {
+      const qs = kind === "trick" ? state.adminData.questions.filter((q) => q.trickId === item.id) : [item];
+      state.modal = { type: "preview", kind, item, qs, idx: 0, picked: undefined };
+      const q = qs[0];
+      showModal(`<h5>Learner preview: ${esc(kind === "trick" ? item.title : "Quiz")}</h5>
+        ${kind === "trick" ? `<p>${esc(item.description)}</p>${item.formula ? `<section class="formula-box">${esc(item.formula)}</section>` : ""}${item.videoUrl ? videoMarkup(item.videoUrl, item.title) : ""}` : ""}
+        <section id="preview-q-slot" class="small-margin">${q ? quizMarkup(q, "Next", false, state.modal.picked) : `<p class="hint-text">No quiz questions linked yet.</p>`}</section>
+        <nav class="right-align small-margin"><button class="round primary" data-action="close-dialog" data-dialog="modal-dialog">Done</button></nav>`, state.modal);
+    }
+
+    function drawTour() {
+      const st = TOUR_STEPS[state.tourStep] || TOUR_STEPS[0];
+      document.getElementById("tour-step-meta").textContent = `Step ${state.tourStep + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById("tour-title").textContent = st.title;
+      document.getElementById("tour-copy").textContent = st.copy;
+      document.getElementById("tour-progress").value = Math.round(((state.tourStep + 1) / TOUR_STEPS.length) * 100);
+      document.getElementById("tour-prev-btn").style.display = state.tourStep > 0 ? "" : "none";
+      document.getElementById("tour-next-btn").textContent = state.tourStep === TOUR_STEPS.length - 1 ? "Done" : "Next";
+    }
+
+    function populateThemeDialog() {
+      const box = document.getElementById("theme-swatches");
+      const curHex = (lsGet(KEYS.m3Theme) || "#6750A4").toLowerCase();
+      box.innerHTML = THEME_PRESETS.map((p) => `<button type="button" class="swatch-btn ${p.hex.toLowerCase() === curHex ? "active" : ""}" data-action="set-theme" data-hex="${p.hex}"><span class="swatch-dot" style="background:${p.hex}"></span><span>${p.label}</span></button>`).join("");
+    }
+
+    document.addEventListener("click", async (e) => {
+      const navEl = e.target.closest("[data-nav]");
+      if (navEl && !navEl.dataset.action) {
+        e.preventDefault();
+        go(navEl.dataset.nav, navEl.dataset.subject || null);
+        return;
+      }
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const a = btn.dataset.action;
+
+      if (a === "open-theme") { populateThemeDialog(); openDlg("theme-dialog"); return; }
+      if (a === "close-dialog") { closeDlg(btn.dataset.dialog); return; }
+      if (a === "set-theme") { applyThemeColor(btn.dataset.hex); return; }
+      if (a === "set-mode") { applyMode(btn.dataset.mode); return; }
+      if (a === "toggle-mode") { applyMode(document.body.classList.contains("dark") ? "light" : "dark"); return; }
+      if (a === "open-tour") { state.tourStep = 0; drawTour(); openDlg("tour-dialog"); return; }
+      if (a === "tour-prev") { state.tourStep = Math.max(0, state.tourStep - 1); drawTour(); return; }
+      if (a === "tour-next") { if (state.tourStep >= TOUR_STEPS.length - 1) { lsSet(KEYS.tour, "1"); closeDlg("tour-dialog"); } else { state.tourStep++; drawTour(); } return; }
+      if (a === "tour-end") { lsSet(KEYS.tour, "1"); closeDlg("tour-dialog"); return; }
+      if (a === "open-info") {
+        document.getElementById("info-title").textContent = state.settings.siteTitle || "Math Trick Ninza";
+        document.getElementById("info-copy").textContent = state.settings.heroSubtitle || "";
+        document.getElementById("info-support").textContent = state.settings.supportEmail ? `Support: ${state.settings.supportEmail}` : "";
+        const gh = document.getElementById("info-github");
+        gh.style.display = state.settings.githubUrl ? "" : "none";
+        if (state.settings.githubUrl) gh.href = state.settings.githubUrl;
+        openDlg("info-dialog"); return;
+      }
+      if (a === "toggle-routine") { state.routine = !state.routine; render(); return; }
+      if (a === "switch-subject") { go("learn", btn.dataset.subject); return; }
+      if (a === "expand") { state.expanded = state.expanded === btn.dataset.trick ? null : btn.dataset.trick; state.activeTrick = null; state.activePanel = null; render(); return; }
+      if (a === "open-panel") { state.expanded = btn.dataset.trick; state.activeTrick = btn.dataset.trick; state.activePanel = btn.dataset.panel; render(); return; }
+      if (a === "close-panel") { state.activePanel = null; state.activeTrick = null; render(); return; }
+      if (a === "continue-first") { const t = curSub()?.tricks[0]; if (t) { state.expanded = t.id; state.activeTrick = t.id; state.activePanel = "learn"; render(); } return; }
+      if (a === "hint") {
+        const list = NUDGES[state.subject] || NUDGES.addition;
+        const hints = list[state.nudgeIndex % list.length].hints;
+        state.hintLevel = state.hintLevel >= hints.length ? 0 : state.hintLevel + 1;
+        render(); return;
+      }
+      if (a === "next-puzzle") { state.puzzleQ = randomPuzzle(state.puzzleQ?.trickId); state.round++; render(); return; }
+      if (a === "next-trick-q") {
+        const t = trickById(state.activeTrick);
+        const qs = t ? qsForTrick(t.id) : [];
+        if (qs.length) {
+          const nxt = ((state.trickQIdx[t.id] || 0) + 1) % qs.length;
+          state.trickQIdx[t.id] = nxt;
+          delete state.answers[qs[nxt].id];
+          delete state.shuffled[qs[nxt].id];
+        }
+        render(); return;
+      }
+      if (a === "answer") {
+        if (state.settings.allowGuestPractice === false && !state.user) { toast("Sign in with Google to answer.", "error"); return; }
+        const qid = btn.dataset.q, ch = btn.dataset.choice;
+        if (state.answers[qid] !== undefined) return;
+        state.answers[qid] = ch;
+        const item = state.route === "puzzles" ? state.puzzleQ : qsForTrick(state.activeTrick).find((q) => q.id === qid);
+        if (item) {
+          const tr = trickById(item.trickId), ok = ch === item.answer, lp = state.local;
+          lp.totalAttempts++; if (ok) lp.totalCorrect++;
+          lp.streak = ok ? lp.streak + 1 : 0; lp.bestStreak = Math.max(lp.bestStreak, lp.streak);
+          const td = new Date().toISOString().slice(0, 10);
+          if (lp.dailyDate !== td) { lp.dailyDate = td; lp.dailyCorrect = 0; }
+          if (ok) lp.dailyCorrect++;
+          if (ok && !lp.masteredTricks.includes(item.trickId)) lp.masteredTricks.push(item.trickId);
+          lp.answers[qid] = ch;
+          lp.recentAttempts = [{ questionId: item.id, trickId: item.trickId, subjectId: tr?.subjectId || state.subject, equation: item.equation, selectedChoice: ch, isCorrect: ok, isGenerated: state.route === "puzzles", createdAt: new Date().toISOString() }, ...lp.recentAttempts].slice(0, 50);
+          saveProgress();
+          render();
+          if (state.user) {
+            const up = await fbRecordAttempt(state.user, state.profile, { questionId: item.id, trickId: item.trickId, subjectId: tr?.subjectId || state.subject, equation: item.equation, selectedChoice: ch, isCorrect: ok, isGenerated: state.route === "puzzles" });
+            if (up) { state.profile = up; state.attemptsLoaded = false; render(); }
+          }
+        }
+        return;
+      }
+      if (a === "ask-clear-local") { openConfirm("Clear local history?", "This removes your saved local progress and attempts on this device.", () => { state.local = emptyProgress(); state.answers = {}; lsDel(KEYS.progress); toast("Local history cleared."); render(); }); return; }
+      if (a === "refresh-history") { loadAttempts(); return; }
+      if (a === "sign-in") {
+        if (!fb.available) { toast("Firebase is not configured.", "error"); return; }
+        state.authBusy = true; render();
+        try { await fb.au.signInWithPopup(fb.auth, fb.provider); toast("Signed in with Google!", "ok"); }
+        catch (err) { if (!String(err?.code || err?.message).includes("popup-closed")) toast("Google sign-in failed.", "error"); }
+        finally { state.authBusy = false; render(); }
+        return;
+      }
+      if (a === "sign-out") { lsDel(KEYS.mode); await fb.au.signOut(fb.auth); toast("Signed out."); return; }
+      if (a === "enter-demo") { state.demoMode = true; lsSet(KEYS.mode, "demo"); go("home"); return; }
+      if (a === "admin-tab") { state.adminTab = btn.dataset.tab; render(); return; }
+      if (a === "settings-sec") { state.adminSection = btn.dataset.sec; render(); return; }
+      if (a === "filter-sub") { state.adminFilterSub = btn.dataset.sub; render(); return; }
+      if (a === "refresh-admin") { loadAdmin(); return; }
+      if (a === "export-backup") {
+        const blob = new Blob([JSON.stringify(state.adminData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob), link = document.createElement("a");
+        link.href = url; link.download = `trick-ninza-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+        toast("Backup exported.", "ok"); return;
+      }
+      if (a === "seed-default") {
+        state.adminBusy = true; render();
+        try { const c = await fbSeedDefaults(state.user); toast(`Synced ${c.subjects} topics, ${c.tricks} tricks, ${c.questions} quizzes.`, "ok"); await loadAdmin(); }
+        catch (err) { toast(`Seed failed: ${friendlyErr(err)}`, "error"); }
+        finally { state.adminBusy = false; render(); }
+        return;
+      }
+      if (a === "new-subject") { openSubjectModal(); return; }
+      if (a === "edit-subject") { openSubjectModal(state.adminData.subjects.find((x) => x.id === btn.dataset.id)); return; }
+      if (a === "del-subject") { openConfirm("Delete topic?", "This deletes the topic, its tricks, and linked quizzes.", async () => { const id = btn.dataset.id; const { collection, doc, getDocs, query, where, writeBatch } = fb.fs; const ts = await getDocs(query(collection(fb.db, "tricks"), where("subjectId", "==", id))); const b = writeBatch(fb.db); for (const t of ts.docs) { const qs = await getDocs(query(collection(fb.db, "quiz_questions"), where("trickId", "==", t.id))); qs.docs.forEach((q) => b.delete(q.ref)); b.delete(t.ref); } b.delete(doc(fb.db, "subjects", id)); await b.commit(); toast("Topic deleted.", "ok"); await loadAdmin(); }); return; }
+      if (a === "new-trick") { openTrickModal(); return; }
+      if (a === "edit-trick") { openTrickModal(state.adminData.tricks.find((x) => x.id === btn.dataset.id)); return; }
+      if (a === "preview-trick") { openPreview("trick", state.adminData.tricks.find((x) => x.id === btn.dataset.id)); return; }
+      if (a === "del-trick") { openConfirm("Delete trick?", "Deletes this trick and its linked quizzes.", async () => { const id = btn.dataset.id; const { collection, doc, getDocs, query, where, writeBatch } = fb.fs; const qs = await getDocs(query(collection(fb.db, "quiz_questions"), where("trickId", "==", id))); const b = writeBatch(fb.db); qs.docs.forEach((q) => b.delete(q.ref)); b.delete(doc(fb.db, "tricks", id)); await b.commit(); toast("Trick deleted.", "ok"); await loadAdmin(); }); return; }
+      if (a === "new-question") { openQuestionModal(); return; }
+      if (a === "edit-q") { openQuestionModal(state.adminData.questions.find((x) => x.id === btn.dataset.id)); return; }
+      if (a === "preview-q") { openPreview("question", state.adminData.questions.find((x) => x.id === btn.dataset.id)); return; }
+      if (a === "del-q") { openConfirm("Delete quiz question?", "This cannot be undone.", async () => { await fb.fs.deleteDoc(fb.fs.doc(fb.db, "quiz_questions", btn.dataset.id)); toast("Question deleted.", "ok"); await loadAdmin(); }); return; }
+      if (a === "del-attempt") { await fb.fs.deleteDoc(fb.fs.doc(fb.db, "practice_attempts", btn.dataset.id)); toast("Attempt deleted."); await loadAdmin(); return; }
+      if (a === "revoke-admin") { openConfirm("Revoke admin?", "This user will lose admin access.", async () => { await fb.fs.deleteDoc(fb.fs.doc(fb.db, "admins", btn.dataset.id)); toast("Admin revoked."); await loadAdmin(); }); return; }
+      if (a === "reset-settings") { openConfirm("Reset settings?", "Overwrite all settings with defaults?", async () => { await fb.fs.setDoc(fb.fs.doc(fb.db, "settings", "site"), { ...sanitizeSettings(defSettings), updatedAt: fb.fs.serverTimestamp(), updatedBy: state.user.uid }); toast("Settings reset.", "ok"); await loadAdmin(); }); return; }
+      if (a === "reset-tour-flag") { lsDel(KEYS.tour); toast("Tour reset for this device.", "ok"); return; }
+      if (a === "insert-math") { const inp = document.getElementById(btn.dataset.target); insertLatex(inp, btn.dataset.snippet, btn.dataset.offset !== undefined ? Number(btn.dataset.offset) : null); return; }
+      if (a === "add-choice" && state.modal?.type === "question") { if (state.modal.choices.length < 6) { state.modal.choices.push(""); const box = document.getElementById("q-choices-box"); if (box) { const i = state.modal.choices.length - 1; box.insertAdjacentHTML("beforeend", `<nav class="no-padding" style="gap:0.4rem;margin-bottom:0.4rem;"><input type="radio" name="correctIdx" value="${i}" /><div class="field border round max no-margin"><input data-choice-idx="${i}" placeholder="Choice ${i+1}" /></div><button type="button" class="circle transparent" data-action="rm-choice" data-idx="${i}"><i>close</i></button></nav>`); } } return; }
+      if (a === "rm-choice" && state.modal?.type === "question") { state.modal.choices.splice(Number(btn.dataset.idx), 1); btn.closest("nav")?.remove(); return; }
+      if (a === "preview-answer" && state.modal?.type === "preview") { state.modal.picked = btn.dataset.choice; const slot = document.getElementById("preview-q-slot"); if (slot) { slot.innerHTML = quizMarkup(state.modal.qs[state.modal.idx], "Next", false, state.modal.picked); renderMath(slot); } return; }
+      if (a === "preview-reset" && state.modal?.type === "preview") { state.modal.picked = undefined; const slot = document.getElementById("preview-q-slot"); if (slot) { slot.innerHTML = quizMarkup(state.modal.qs[state.modal.idx], "Next", false, state.modal.picked); renderMath(slot); } return; }
+      if (a === "confirm-go" && state.modal?.onConfirm) {
+        const fn = state.modal.onConfirm;
+        closeDlg("modal-dialog");
+        try { await fn(); } catch (err) { toast(friendlyErr(err), "error"); }
+        return;
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target.id === "custom-seed-input") { applyThemeColor(e.target.value); return; }
+      if (e.target.dataset?.choiceIdx !== undefined && state.modal?.type === "question") { state.modal.choices[Number(e.target.dataset.choiceIdx)] = e.target.value; return; }
+      const dlg = e.target.closest("#modal-dialog");
+      if (dlg && e.target.id) {
+        const pv = dlg.querySelector(`[data-preview-for="${e.target.id}"]`);
+        if (pv) {
+          const { html, errors } = previewMathHtml(e.target.value, pv.dataset.multiline === "1");
+          pv.innerHTML = `${html}${errors.length ? `<p class="math-err">${esc(errors[0])}</p>` : ""}`;
+        }
+      }
+    });
+
+    document.addEventListener("submit", async (e) => {
+      const f = e.target;
+      if (!["subject-form", "trick-form", "question-form", "settings-form", "add-admin-form"].includes(f.id)) return;
+      e.preventDefault();
+      const fd = new FormData(f);
+      try {
+        const { doc, setDoc, serverTimestamp } = fb.fs;
+        if (f.id === "subject-form") {
+          const id = state.modal?.id || slugId("sub", fd.get("label"));
+          const clean = sanitizeSubject({ id, label: fd.get("label"), kicker: fd.get("kicker"), copy: fd.get("copy"), sortOrder: fd.get("sortOrder") }, id);
+          await setDoc(doc(fb.db, "subjects", clean.id), { ...clean, updatedAt: serverTimestamp() });
+          closeDlg("modal-dialog"); toast("Topic saved.", "ok"); await loadAdmin();
+        } else if (f.id === "trick-form") {
+          const id = state.modal?.id || slugId("trk", fd.get("title"));
+          const clean = sanitizeTrick({ id, subjectId: fd.get("subjectId"), title: fd.get("title"), label: fd.get("label"), duration: fd.get("duration"), tint: fd.get("tint"), description: fd.get("description"), formula: fd.get("formula"), videoUrl: fd.get("videoUrl"), steps: fd.get("steps"), sortOrder: fd.get("sortOrder") }, id);
+          await setDoc(doc(fb.db, "tricks", clean.id), { ...clean, updatedAt: serverTimestamp() });
+          closeDlg("modal-dialog"); toast("Trick saved.", "ok"); await loadAdmin();
+        } else if (f.id === "question-form") {
+          const inputs = [...f.querySelectorAll("[data-choice-idx]")].map((el) => el.value);
+          const ci = Number(fd.get("correctIdx") ?? 0);
+          const id = state.modal?.id || slugId("q", fd.get("equation") || fd.get("prompt"));
+          const clean = sanitizeQuestion({ id, trickId: fd.get("trickId"), prompt: fd.get("prompt"), equation: fd.get("equation"), choices: inputs, answer: inputs[ci] || "", explanation: fd.get("explanation"), difficulty: fd.get("difficulty"), sortOrder: 1 }, id);
+          await setDoc(doc(fb.db, "quiz_questions", clean.id), { ...clean, updatedAt: serverTimestamp() });
+          closeDlg("modal-dialog"); toast("Quiz question saved.", "ok"); await loadAdmin();
+        } else if (f.id === "settings-form") {
+          state.adminBusy = true; render();
+          const cur = { ...defSettings, ...(state.adminData.settings || {}) };
+          const has = (n) => f.querySelector(`[name="${n}"]`) !== null;
+          const merged = { ...cur };
+          for (const k of Object.keys(defSettings)) {
+            if (!has(k)) continue;
+            if (typeof defSettings[k] === "boolean") merged[k] = fd.get(k) === "on";
+            else merged[k] = fd.get(k);
+          }
+          const clean = sanitizeSettings(merged);
+          await setDoc(doc(fb.db, "settings", "site"), { ...clean, updatedAt: serverTimestamp(), updatedBy: state.user.uid });
+          if (PRESET_TO_HEX[clean.themePreset]) applyThemeColor(PRESET_TO_HEX[clean.themePreset]);
+          toast("Settings saved to Firestore.", "ok");
+          state.adminBusy = false;
+          await loadAdmin();
+        } else if (f.id === "add-admin-form") {
+          const uid = clampStr(fd.get("uid"), 128), email = clampStr(fd.get("email"), 254), displayName = clampStr(fd.get("displayName"), 100);
+          if (!isId(uid)) throw new Error("Valid Firebase Auth UID required.");
+          await setDoc(doc(fb.db, "admins", uid), { uid, email, displayName, addedBy: state.user.uid, createdAt: serverTimestamp() });
+          toast("Administrator added.", "ok"); await loadAdmin();
+        }
+      } catch (err) {
+        state.adminBusy = false;
+        toast(friendlyErr(err), "error");
+        render();
+      }
+    });
+
+    window.addEventListener("hashchange", () => { applyHashRoute(); render(); });
+
+    (async function boot() {
+      const savedMode = lsGet(KEYS.m3Mode) || "light";
+      const savedTheme = lsGet(KEYS.m3Theme) || "#6750A4";
+      applyMode(savedMode);
+      applyThemeColor(savedTheme);
+      window.addEventListener("load", () => {
+        applyMode(lsGet(KEYS.m3Mode) || savedMode);
+        applyThemeColor(lsGet(KEYS.m3Theme) || savedTheme);
+      }, { once: true });
+
+      applyHashRoute();
+      hydrate(defSubjects, defTricks, defQuestions, defSettings);
+      render();
+
+      await initFb();
+      if (fb.available) {
+        fbLoadCatalog().then((cat) => {
+          if (cat) {
+            hydrate(cat.subjects || defSubjects, cat.tricks || defTricks, cat.questions || defQuestions, cat.settings || defSettings);
+            render();
+          }
+        });
+        fb.au.onAuthStateChanged(fb.auth, async (user) => {
+          state.user = user;
+          state.authReady = true;
+          if (!user) {
+            state.profile = null;
+            state.isAdmin = false;
+            state.adminLoaded = false;
+            render();
+            return;
+          }
+          const [prof, adm] = await Promise.all([fbEnsureProfile(user), fbCheckAdmin(user)]);
+          state.profile = prof;
+          state.isAdmin = adm;
+          if (adm && state.route === "home" && !state.demoMode && lsGet(KEYS.mode) === "admin") {
+            state.route = "admin";
+            history.replaceState(null, "", "#admin");
+          }
+          render();
+          if (state.route === "admin" && adm && !state.adminLoaded) loadAdmin();
+          if (state.route === "history") loadAttempts();
+        });
+      } else {
+        state.authReady = true;
+        render();
+      }
+
+      if (state.settings.enableTutorial !== false && !lsGet(KEYS.tour) && state.route !== "admin") {
+        setTimeout(() => { drawTour(); openDlg("tour-dialog"); }, 600);
+      }
+    })();
+  </script>
+</body>
 </html>

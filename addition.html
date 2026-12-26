@@ -1,34 +1,27 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<meta name="description" content="Practice addition mental-math tricks with step-by-step examples, quizzes, and fresh interactive puzzles." />
-		<title>Trick-Ninza | Addition Mental-Math Tricks</title>
-		<link rel="canonical" href="https://example.com/addition.html" />
-		<meta property="og:title" content="Trick-Ninza | Addition Mental-Math Tricks" />
-		<meta
-			property="og:description"
-			content="Practice addition mental-math tricks with step-by-step examples, quizzes, and fresh interactive puzzles."
-		/>
-		<meta property="og:type" content="website" />
-		<meta name="twitter:card" content="summary" />
-		<link rel="stylesheet" href="src/fonts.css" />
-		<link rel="stylesheet" href="src/material-symbols.css" />
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.css" integrity="sha384-pHXqrv3W6LFGpC4ffQEL90CJmTBI3rdcCWFOTfFiHrD3lMEY5zC3v4hYBhS2YGIi" crossorigin="anonymous" />
-		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.js" integrity="sha384-e3vlPAvhDRdkx+oYeJja1PD+npQ2/+zdMck4nH0/fqHOCK2iDt9S3/RYjeuZwKFJ" crossorigin="anonymous"></script>
-		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
-		<link rel="icon" href="public/favicon.png" />
-		<link rel="stylesheet" href="src/styles.css" />
-	</head>
-	<body data-page="addition" data-subject="addition">
-		<noscript
-			><h1>Addition Mental-Math Tricks</h1>
-			Learn addition mental-math tricks with friendly explanations, worked examples, and interactive practice questions on Trick-Ninza. Enable
-			JavaScript for the full lesson shelf.</noscript
-		>
-		<div id="app"></div>
-		<script src="src/addition.js"></script>
-		<script type="module" src="src/home.js"></script>
-	</body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Practice addition mental-math tricks with step-by-step examples, quizzes, and fresh interactive puzzles." />
+  <title>Trick-Ninza | Addition Mental-Math Tricks</title>
+  <link rel="icon" href="public/favicon.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/beer.min.css" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/beer.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
+</head>
+<body class="light">
+  <main class="responsive center-align" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+    <progress class="circle wavy large"></progress>
+    <p>Opening Addition tricks...</p>
+    <a class="round primary button" href="index.html#addition">Continue</a>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const sub = q.get("subject") || "addition";
+    const demo = q.get("demo") === "1" ? "?demo=1" : "";
+    location.replace(`index.html${demo}#${encodeURIComponent(sub)}`);
+  </script>
+</body>
 </html>
