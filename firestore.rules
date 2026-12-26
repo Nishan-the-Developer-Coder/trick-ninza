@@ -254,50 +254,62 @@ service cloud.firestore {
         data.createdAt == request.time;
     }
 
-    function isValidSettingsText(data) {
-      return isValidString(data.announcement, 0, 240) &&
-        isValidOptionalEnum(data, 'announcementTone', ['info', 'success', 'warning']) &&
-        isValidOptionalUrl(data, 'announcementLink', 500) &&
-        isValidOptionalString(data, 'announcementLinkLabel', 50) &&
-        isValidOptionalString(data, 'siteTitle', 80) &&
-        isValidOptionalString(data, 'brandTagline', 140) &&
-        isValidOptionalString(data, 'heroEyebrow', 120) &&
-        isValidOptionalString(data, 'heroHeadline', 80) &&
-        isValidString(data.heroSubtitle, 0, 400) &&
-        isValidOptionalString(data, 'ctaLabel', 40) &&
-        isValidOptionalString(data, 'routineTitle', 100) &&
-        isValidString(data.routineText, 0, 300) &&
-        isValidOptionalString(data, 'footerText', 120) &&
-        isValidId(data.featuredSubject) &&
-        isValidOptionalString(data, 'maintenanceMessage', 300) &&
-        isValidOptionalUrl(data, 'githubUrl', 500) &&
-        isValidOptionalString(data, 'supportEmail', 254);
+    function sOpt(val, maxLen) {
+      return val is string && val.size() <= maxLen;
     }
 
-    function isValidSettingsFlags(data) {
-      return isValidOptionalEnum(data, 'themePreset', ['ocean', 'forest', 'sunset', 'lavender', 'midnight']) &&
-        isValidOptionalBool(data, 'showGrainTexture') &&
-        isValidOptionalBool(data, 'compactMode') &&
-        isValidOptionalBool(data, 'defaultSidebarCollapsed') &&
-        isValidOptionalBool(data, 'enableTutorial') &&
-        isValidOptionalBool(data, 'enableVideoSection') &&
-        isValidOptionalBool(data, 'enablePuzzleRoom') &&
-        isValidOptionalBool(data, 'enableHintHelper') &&
-        isValidOptionalBool(data, 'enableLocalStorage') &&
-        isValidOptionalBool(data, 'enableHistoryTab') &&
-        isValidOptionalBool(data, 'enableMasteryBadges') &&
-        isValidOptionalBool(data, 'showStreakWidget') &&
-        isValidOptionalBool(data, 'showWarmupCard') &&
-        isValidOptionalBool(data, 'showFeatureRow') &&
-        isValidOptionalBool(data, 'autoExpandFirstTrick') &&
-        isValidOptionalBool(data, 'showRoutineByDefault') &&
-        isValidOptionalBool(data, 'shuffleChoices') &&
-        isValidOptionalInt(data, 'dailyGoal', 1, 200) &&
-        isValidOptionalEnum(data, 'defaultDifficulty', ['all', 'warm-up', 'stretch', 'challenge']) &&
-        isValidOptionalInt(data, 'hintRotationSeconds', 0, 300) &&
-        isValidOptionalBool(data, 'maintenanceMode') &&
-        isValidOptionalBool(data, 'allowGuestPractice') &&
-        isValidOptionalBool(data, 'allowGoogleSignIn');
+    function uOpt(val, maxLen) {
+      return val is string && val.size() <= maxLen && (val == '' || val.matches('^https?://.*'));
+    }
+
+    function iOpt(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidSettingsText(d) {
+      return sOpt(d.announcement, 240) &&
+        d.get('announcementTone', 'info') in ['info', 'success', 'warning'] &&
+        uOpt(d.get('announcementLink', ''), 500) &&
+        sOpt(d.get('announcementLinkLabel', ''), 50) &&
+        sOpt(d.get('siteTitle', ''), 80) &&
+        sOpt(d.get('brandTagline', ''), 140) &&
+        sOpt(d.get('heroEyebrow', ''), 120) &&
+        sOpt(d.get('heroHeadline', ''), 80) &&
+        sOpt(d.heroSubtitle, 400) &&
+        sOpt(d.get('ctaLabel', ''), 40) &&
+        sOpt(d.get('routineTitle', ''), 100) &&
+        sOpt(d.routineText, 300) &&
+        sOpt(d.get('footerText', ''), 120) &&
+        isValidId(d.featuredSubject) &&
+        sOpt(d.get('maintenanceMessage', ''), 300) &&
+        uOpt(d.get('githubUrl', ''), 500) &&
+        sOpt(d.get('supportEmail', ''), 254);
+    }
+
+    function isValidSettingsFlags(d) {
+      return d.get('themePreset', 'ocean') in ['ocean', 'forest', 'sunset', 'lavender', 'midnight'] &&
+        d.get('showGrainTexture', false) is bool &&
+        d.get('compactMode', false) is bool &&
+        d.get('defaultSidebarCollapsed', false) is bool &&
+        d.get('enableTutorial', false) is bool &&
+        d.get('enableVideoSection', false) is bool &&
+        d.get('enablePuzzleRoom', false) is bool &&
+        d.get('enableHintHelper', false) is bool &&
+        d.get('enableLocalStorage', false) is bool &&
+        d.get('enableHistoryTab', false) is bool &&
+        d.get('enableMasteryBadges', false) is bool &&
+        d.get('showStreakWidget', false) is bool &&
+        d.get('showWarmupCard', false) is bool &&
+        d.get('showFeatureRow', false) is bool &&
+        d.get('autoExpandFirstTrick', false) is bool &&
+        d.get('showRoutineByDefault', false) is bool &&
+        d.get('shuffleChoices', false) is bool &&
+        iOpt(d.get('dailyGoal', 5), 1, 200) &&
+        d.get('defaultDifficulty', 'all') in ['all', 'warm-up', 'stretch', 'challenge'] &&
+        iOpt(d.get('hintRotationSeconds', 60), 0, 300) &&
+        d.get('maintenanceMode', false) is bool &&
+        d.get('allowGuestPractice', false) is bool &&
+        d.get('allowGoogleSignIn', false) is bool;
     }
 
     function isValidSettings(data) {
@@ -403,9 +415,8 @@ service cloud.firestore {
     match /settings/{settingId} {
       allow get: if settingId == 'site';
       allow list: if false;
-      allow create: if isSignedIn() && settingId == 'site' && isValidSettings(incoming()) && isAdmin();
-      allow update: if isSignedIn() && settingId == 'site' && isValidSettings(incoming()) && isAdmin() &&
-        incoming().diff(existing()).affectedKeys().hasOnly(siteSettingsKeys());
+      allow create: if isSignedIn() && settingId == 'site' && isAdmin() && isValidSettings(incoming());
+      allow update: if isSignedIn() && settingId == 'site' && isAdmin() && isValidSettings(incoming());
       allow delete: if isSignedIn() && settingId == 'site' && isAdmin();
     }
   }
