@@ -321,27 +321,42 @@ export async function loadUserAttempts(uid, maxCount = 30) {
 export async function seedDefaultContent(adminUser) {
 	if (!adminUser) throw new Error("Sign in required.");
 	const { db } = await initFirebase();
+	const chunkSize = 10; // Keeps existsAfter() lookups per batch well under Firestore's 20-call limit.
 	try {
-		const batch = writeBatch(db);
+		// 1. Seed subjects and default site settings first (0 cross-doc lookups).
+		const baseBatch = writeBatch(db);
 		for (const subject of DEFAULT_SUBJECTS) {
 			const clean = sanitizeSubjectPayload(subject, subject.id);
-			batch.set(doc(db, "subjects", clean.id), { ...clean, updatedAt: serverTimestamp() });
-		}
-		for (const trick of DEFAULT_TRICKS) {
-			const clean = sanitizeTrickPayload(trick, trick.id);
-			batch.set(doc(db, "tricks", clean.id), { ...clean, updatedAt: serverTimestamp() });
-		}
-		for (const q of DEFAULT_QUESTIONS) {
-			const clean = sanitizeQuestionPayload(q, q.id);
-			batch.set(doc(db, "quiz_questions", clean.id), { ...clean, updatedAt: serverTimestamp() });
+			baseBatch.set(doc(db, "subjects", clean.id), { ...clean, updatedAt: serverTimestamp() });
 		}
 		const cleanSettings = sanitizeSettingsPayload(DEFAULT_SITE_SETTINGS);
-		batch.set(doc(db, "settings", "site"), {
+		baseBatch.set(doc(db, "settings", "site"), {
 			...cleanSettings,
 			updatedAt: serverTimestamp(),
 			updatedBy: adminUser.uid,
 		});
-		await batch.commit();
+		await baseBatch.commit();
+
+		// 2. Seed tricks in small batches (<= 10 existsAfter() checks per batch).
+		for (let i = 0; i < DEFAULT_TRICKS.length; i += chunkSize) {
+			const trickBatch = writeBatch(db);
+			for (const trick of DEFAULT_TRICKS.slice(i, i + chunkSize)) {
+				const clean = sanitizeTrickPayload(trick, trick.id);
+				trickBatch.set(doc(db, "tricks", clean.id), { ...clean, updatedAt: serverTimestamp() });
+			}
+			await trickBatch.commit();
+		}
+
+		// 3. Seed quiz questions in small batches (<= 10 existsAfter() checks per batch).
+		for (let i = 0; i < DEFAULT_QUESTIONS.length; i += chunkSize) {
+			const qBatch = writeBatch(db);
+			for (const q of DEFAULT_QUESTIONS.slice(i, i + chunkSize)) {
+				const clean = sanitizeQuestionPayload(q, q.id);
+				qBatch.set(doc(db, "quiz_questions", clean.id), { ...clean, updatedAt: serverTimestamp() });
+			}
+			await qBatch.commit();
+		}
+
 		return {
 			subjects: DEFAULT_SUBJECTS.length,
 			tricks: DEFAULT_TRICKS.length,

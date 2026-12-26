@@ -102,6 +102,20 @@ function googleMarkSvg() {
 	return `<svg class="google-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.07.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.95H1.29v3.11A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.29a7.2 7.2 0 0 1 0-4.58V6.6H1.29a12 12 0 0 0 0 10.8l4.01-3.11Z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.6l4.01 3.11C6.24 6.87 8.88 4.76 12 4.76Z"/></svg>`;
 }
 
+function friendlyErrorMessage(err, fallback = "Action failed.") {
+	const raw = err instanceof Error ? err.message : String(err || fallback);
+	try {
+		const parsed = JSON.parse(raw);
+		if (parsed && typeof parsed === "object" && parsed.error) {
+			const where = parsed.path ? ` (${parsed.operationType || "write"} ${parsed.path})` : "";
+			return `${parsed.error}${where}`;
+		}
+	} catch {
+		// Not structured JSON; return plain message.
+	}
+	return raw || fallback;
+}
+
 function showToast(message, type = "info") {
 	state.toast = { message, type };
 	if (toastTimer) window.clearTimeout(toastTimer);
@@ -110,7 +124,7 @@ function showToast(message, type = "info") {
 		state.toast = null;
 		const el = document.querySelector(".toast-banner");
 		if (el) el.remove();
-	}, 3600);
+	}, 4600);
 }
 
 function formatDate(ts) {
@@ -224,7 +238,7 @@ async function refreshData() {
 		state.data = await loadAdminDashboardData();
 		state.data.settings = { ...DEFAULT_SITE_SETTINGS, ...(state.data.settings || {}) };
 	} catch (err) {
-		showToast(`Failed to load dashboard: ${err.message || err}`, "error");
+		showToast(`Failed to load dashboard: ${friendlyErrorMessage(err)}`, "error");
 	} finally {
 		state.loading = false;
 		render();
@@ -1268,7 +1282,7 @@ root.addEventListener("click", async (event) => {
 			showToast(`Synced ${counts.subjects} subjects, ${counts.tricks} tricks, and ${counts.questions} questions to Firestore.`, "ok");
 			await refreshData();
 		} catch (err) {
-			showToast(`Seed failed: ${err.message || err}`, "error");
+			showToast(`Seed failed: ${friendlyErrorMessage(err)}`, "error");
 		} finally {
 			state.busy = false;
 			render();
@@ -1487,7 +1501,7 @@ root.addEventListener("click", async (event) => {
 		try {
 			await fn();
 		} catch (err) {
-			showToast(`Action failed: ${err.message || err}`, "error");
+			showToast(`Action failed: ${friendlyErrorMessage(err)}`, "error");
 		} finally {
 			state.busy = false;
 			render();
@@ -1728,7 +1742,7 @@ root.addEventListener("submit", async (event) => {
 			await refreshData();
 		}
 	} catch (err) {
-		showToast(err.message || "Save failed.", "error");
+		showToast(friendlyErrorMessage(err, "Save failed."), "error");
 	} finally {
 		state.busy = false;
 		render();
