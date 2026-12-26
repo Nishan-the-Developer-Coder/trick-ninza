@@ -15,6 +15,7 @@ import {
 	recordPracticeAttempt,
 	loadUserAttempts,
 } from "./firebase-app.js";
+import { renderMath, hasMathDelimiters } from "./katex-helper.js";
 
 // Persistent browser storage keys
 const LOCAL_PROGRESS_KEY = "trick_ninza_progress_v1";
@@ -343,52 +344,52 @@ const nudgeSets = {
 	addition: [
 		{
 			label: "Stretch question",
-			equation: "8 + 7 + 2 = ?",
-			hints: ["Look for a pair that makes 10.", "8 + 2 makes a clean ten.", "Now add the remaining 7."],
+			equation: "$8 + 7 + 2 = ?$",
+			hints: ["Look for a pair that makes $10$.", "$8 + 2$ makes a clean ten.", "Now add the remaining $7$."],
 		},
 		{
 			label: "Quick estimate",
-			equation: "387 + 214 = ?",
-			hints: ["Round each number to a friendly hundred.", "The first number is 13 below 400.", "The second number is 14 above 200."],
+			equation: "$387 + 214 = ?$",
+			hints: ["Round each number to a friendly hundred.", "The first number is $13$ below $400$.", "The second number is $14$ above $200$."],
 		},
 		{
 			label: "Place-value move",
-			equation: "456 + 328 = ?",
-			hints: ["Start with 400 + 300.", "Add the tens next: 50 + 20.", "Finish with 6 + 8."],
+			equation: "$456 + 328 = ?$",
+			hints: ["Start with $400 + 300$.", "Add the tens next: $50 + 20$.", "Finish with $6 + 8$."],
 		},
 	],
 	subtraction: [
 		{
 			label: "Stretch question",
-			equation: "52 - 19 = ?",
-			hints: ["19 is close to 20.", "52 - 20 is an easy step.", "Add 1 back because you subtracted one too many."],
+			equation: "$52 - 19 = ?$",
+			hints: ["$19$ is close to $20$.", "$52 - 20$ is an easy step.", "Add $1$ back because you subtracted one too many."],
 		},
 		{
 			label: "Friendly jump",
-			equation: "84 - 47 = ?",
-			hints: ["Jump from 47 to 50 first.", "Then jump from 50 to 80.", "Finish with the jump from 80 to 84."],
+			equation: "$84 - 47 = ?$",
+			hints: ["Jump from $47$ to $50$ first.", "Then jump from $50$ to $80$.", "Finish with the jump from $80$ to $84$."],
 		},
 		{
 			label: "Place-value move",
-			equation: "735 - 218 = ?",
-			hints: ["Start with 735 - 200.", "Now take away 18.", "Break 18 into 10 and 8."],
+			equation: "$735 - 218 = ?$",
+			hints: ["Start with $735 - 200$.", "Now take away $18$.", "Break $18$ into $10$ and $8$."],
 		},
 	],
 	multiplication: [
 		{
 			label: "Digit sandwich",
-			equation: "43 × 11 = ?",
-			hints: ["Split the digits: 4 _ 3.", "Add the two digits: 4 + 3 = 7.", "Tuck 7 in the middle for 473."],
+			equation: "$43 \\times 11 = ?$",
+			hints: ["Split the digits: $4\\ \\_\\ 3$.", "Add the two digits: $4 + 3 = 7$.", "Tuck $7$ in the middle for $473$."],
 		},
 		{
 			label: "Instant square",
-			equation: "65 × 65 = ?",
-			hints: ["Numbers ending in 5 squared always end in 25.", "Multiply the front digit 6 by 7.", "Put 42 in front of 25."],
+			equation: "$65^{2} = ?$",
+			hints: ["Numbers ending in $5$ squared always end in $25$.", "Multiply the front digit $6$ by $7$.", "Put $42$ in front of $25$."],
 		},
 		{
 			label: "Halve & double",
-			equation: "14 × 25 = ?",
-			hints: ["Halve 14 and double 25.", "That turns into 7 × 50.", "7 × 5 = 35, then attach the zero."],
+			equation: "$14 \\times 25 = ?$",
+			hints: ["Halve $14$ and double $25$.", "That turns into $7 \\times 50$.", "$7 \\times 5 = 35$, then attach the zero."],
 		},
 	],
 };
@@ -590,9 +591,27 @@ function shuffle(items) {
 	return shuffled;
 }
 
+function wrapInlineMath(value) {
+	const text = String(value ?? "").trim();
+	if (!text) return "";
+	return hasMathDelimiters(text) ? text : `$${text}$`;
+}
+
+function formatQuizEquation(rawEq) {
+	const text = String(rawEq ?? "").trim();
+	if (!text) return "";
+	if (text.includes("?")) return text;
+	const inlineMatch = text.match(/^\$([^$]+)\$$/);
+	if (inlineMatch) return `$${inlineMatch[1].trim()} = ?$`;
+	return `${text} = ?`;
+}
+
 function makeGeneratedQuestion(trickId, prompt, equation, answer, explanation, distractors) {
-	const options = shuffle([...new Set([String(answer), ...distractors.map(String)])]).slice(0, 4);
-	return question(`generated-${trickId}-${Date.now()}-${Math.floor(Math.random() * 10000)}`, trickId, prompt, equation, options, String(answer), explanation, "fresh");
+	const formattedEquation = wrapInlineMath(equation);
+	const formattedAnswer = wrapInlineMath(answer);
+	const formattedDistractors = distractors.map(wrapInlineMath);
+	const options = shuffle([...new Set([formattedAnswer, ...formattedDistractors])]).slice(0, 4);
+	return question(`generated-${trickId}-${Date.now()}-${Math.floor(Math.random() * 10000)}`, trickId, prompt, formattedEquation, options, formattedAnswer, explanation, "fresh");
 }
 
 function generatedQuestion(trickId) {
@@ -621,7 +640,7 @@ function generatedQuestion(trickId) {
 			answer = String(left + right);
 			equation = `${left} + ${right}`;
 			prompt = "Add from the highest place value first.";
-			explanation = `${Math.floor(left / 100) * 100} + ${Math.floor(right / 100) * 100}, then finish the tens and ones.`;
+			explanation = `$${Math.floor(left / 100) * 100} + ${Math.floor(right / 100) * 100}$, then finish the tens and ones.`;
 			break;
 		}
 		case "add-making-tens": {
@@ -629,8 +648,8 @@ function generatedQuestion(trickId) {
 			const digits = [pairs[0], 10 - pairs[0], pairs[1], 10 - pairs[1]];
 			answer = "20";
 			equation = digits.join(" + ");
-			prompt = "Group the digits into pairs that make 10.";
-			explanation = `${digits[0]} + ${digits[1]} and ${digits[2]} + ${digits[3]} make two tens.`;
+			prompt = "Group the digits into pairs that make $10$.";
+			explanation = `$${digits[0]} + ${digits[1]}$ and $${digits[2]} + ${digits[3]}$ make two tens.`;
 			offsets = [-2, 2, 4];
 			break;
 		}
@@ -642,7 +661,7 @@ function generatedQuestion(trickId) {
 			answer = String(left + right);
 			equation = `${left} + ${right}`;
 			prompt = "Round, add, then adjust.";
-			explanation = `${left} + ${rounded} - ${adjustment} = ${answer}.`;
+			explanation = `$${left} + ${rounded} - ${adjustment} = ${answer}$.`;
 			break;
 		}
 		case "add-dot-method": {
@@ -650,7 +669,7 @@ function generatedQuestion(trickId) {
 			answer = String(digits.reduce((sum, digit) => sum + digit, 0));
 			equation = digits.join(" + ");
 			prompt = "Keep the ones and count the tens.";
-			explanation = `${Math.floor(Number(answer) / 10)} tens and ${Number(answer) % 10} ones make ${answer}.`;
+			explanation = `$${Math.floor(Number(answer) / 10)}$ tens and $${Number(answer) % 10}$ ones make $${answer}$.`;
 			break;
 		}
 		case "add-partial-sums": {
@@ -659,7 +678,7 @@ function generatedQuestion(trickId) {
 			answer = String(left + right);
 			equation = `${left} + ${right}`;
 			prompt = "Add the hundreds, tens, and ones separately.";
-			explanation = `${left} + ${right} = ${answer} when the partial sums are combined.`;
+			explanation = `$${left} + ${right} = ${answer}$ when the partial sums are combined.`;
 			break;
 		}
 		case "add-column-splitting": {
@@ -670,7 +689,7 @@ function generatedQuestion(trickId) {
 			answer = String(left + right);
 			equation = `${left} + ${right}`;
 			prompt = "Add the two-digit blocks.";
-			explanation = `${leftBlock} + ${rightBlock} on the left, then combine the right blocks.`;
+			explanation = `$${leftBlock} + ${rightBlock}$ on the left, then combine the right blocks.`;
 			break;
 		}
 		case "add-double-adjust": {
@@ -679,7 +698,7 @@ function generatedQuestion(trickId) {
 			answer = String(smaller * 2 + difference);
 			equation = `${smaller} + ${smaller + difference}`;
 			prompt = "Double the smaller number and adjust.";
-			explanation = `${smaller} × 2 + ${difference} = ${answer}.`;
+			explanation = `$${smaller} \\times 2 + ${difference} = ${answer}$.`;
 			break;
 		}
 		case "add-cast-nines": {
@@ -688,20 +707,21 @@ function generatedQuestion(trickId) {
 			answer = String(left + right);
 			equation = `${left} + ${right}`;
 			prompt = "Use digit roots to verify the sum.";
-			explanation = `The digit root of ${left} + ${right} matches the digit root of ${answer}.`;
+			explanation = `The digit root of $${left} + ${right}$ matches the digit root of $${answer}$.`;
 			break;
 		}
 		case "add-fractions": {
 			const whole = randomInt(1, 5);
 			const otherWhole = randomInt(1, 4);
-			answer = `${whole + otherWhole} 1/2`;
-			equation = `${whole} 1/4 + ${otherWhole} 1/4`;
+			const sumWhole = whole + otherWhole;
+			answer = `$${sumWhole}\\dfrac{1}{2}$`;
+			equation = `$${whole}\\dfrac{1}{4} + ${otherWhole}\\dfrac{1}{4}$`;
 			prompt = "Align the fractions and simplify.";
-			explanation = `The quarters make one half, so the total is ${answer}.`;
+			explanation = `The quarters make one half, so the total is $${sumWhole}\\dfrac{1}{2}$.`;
 			return makeGeneratedQuestion(trickId, prompt, equation, answer, explanation, [
-				`${whole + otherWhole} 1/4`,
-				`${whole + otherWhole} 3/4`,
-				`${whole + otherWhole + 1} 1/2`,
+				`$${sumWhole}\\dfrac{1}{4}$`,
+				`$${sumWhole}\\dfrac{3}{4}$`,
+				`$${sumWhole + 1}\\dfrac{1}{2}$`,
 			]);
 		}
 		case "add-balanced": {
@@ -711,15 +731,15 @@ function generatedQuestion(trickId) {
 			answer = String(left + right);
 			equation = `${left} + ${right}`;
 			prompt = "Make the second addend a tidy ten.";
-			explanation = `Shift ${10 - adjustment} from ${left} to ${right} to get ${answer}.`;
+			explanation = `Shift $${10 - adjustment}$ from $${left}$ to $${right}$ to get $${answer}$.`;
 			break;
 		}
 		case "sub-base": {
 			const subtrahend = randomInt(1000, 8000);
 			answer = String(10000 - subtrahend);
 			equation = `10000 - ${subtrahend}`;
-			prompt = "Use 9s and then 10.";
-			explanation = "Subtract each leading digit from 9 and the final non-zero digit from 10.";
+			prompt = "Use $9$s and then $10$.";
+			explanation = "Subtract each leading digit from $9$ and the final non-zero digit from $10$.";
 			break;
 		}
 		case "sub-equal-addition": {
@@ -729,7 +749,7 @@ function generatedQuestion(trickId) {
 			answer = String(top - bottom);
 			equation = `${top} - ${bottom}`;
 			prompt = "Add the same amount to both numbers.";
-			explanation = `Add ${adjustment} to both numbers so the bottom becomes ${bottom + adjustment}.`;
+			explanation = `Add $${adjustment}$ to both numbers so the bottom becomes $${bottom + adjustment}$.`;
 			break;
 		}
 		case "sub-left-right": {
@@ -746,8 +766,8 @@ function generatedQuestion(trickId) {
 			const top = randomInt(bottom + 10, 90);
 			answer = String(top - bottom);
 			equation = `${top} - ${bottom}`;
-			prompt = "Use the 9s complement and end-around carry.";
-			explanation = `The 9s complement of ${bottom} turns the subtraction into addition.`;
+			prompt = "Use the $9$s complement and end-around carry.";
+			explanation = `The $9$s complement of $${bottom}$ turns the subtraction into addition.`;
 			break;
 		}
 		case "sub-column-split": {
@@ -760,7 +780,7 @@ function generatedQuestion(trickId) {
 			answer = String(topNumber - bottomNumber);
 			equation = `${topNumber} - ${bottomNumber}`;
 			prompt = "Subtract the blocks independently.";
-			explanation = `${top} - ${bottom} and ${topOnes} - ${bottomOnes} give the two answer blocks.`;
+			explanation = `$${top} - ${bottom}$ and $${topOnes} - ${bottomOnes}$ give the two answer blocks.`;
 			break;
 		}
 		case "sub-near-benchmark": {
@@ -771,7 +791,7 @@ function generatedQuestion(trickId) {
 			answer = String(top - bottom);
 			equation = `${top} - ${bottom}`;
 			prompt = "Round the subtrahend and return the difference.";
-			explanation = `${top} - ${rounded} + ${adjustment} = ${answer}.`;
+			explanation = `$${top} - ${rounded} + ${adjustment} = ${answer}$.`;
 			break;
 		}
 		case "sub-reversing": {
@@ -779,8 +799,8 @@ function generatedQuestion(trickId) {
 			const ones = randomInt(1, tens - 1);
 			answer = String((tens - ones) * 9);
 			equation = `${tens}${ones} - ${ones}${tens}`;
-			prompt = "Find the digit difference and multiply by 9.";
-			explanation = `|${tens} - ${ones}| × 9 = ${answer}.`;
+			prompt = "Find the digit difference and multiply by $9$.";
+			explanation = `$\\left|${tens} - ${ones}\\right| \\times 9 = ${answer}$.`;
 			break;
 		}
 		case "sub-dot-chain": {
@@ -795,14 +815,15 @@ function generatedQuestion(trickId) {
 		case "sub-fractions": {
 			const whole = randomInt(4, 8);
 			const otherWhole = randomInt(1, whole - 2);
-			answer = `${whole - otherWhole - 1} 1/2`;
-			equation = `${whole} 1/4 - ${otherWhole} 3/4`;
+			const diffWhole = whole - otherWhole - 1;
+			answer = `$${diffWhole}\\dfrac{1}{2}$`;
+			equation = `$${whole}\\dfrac{1}{4} - ${otherWhole}\\dfrac{3}{4}$`;
 			prompt = "Borrow one whole before subtracting.";
-			explanation = `Borrow one whole to make ${whole - 1} 5/4, then subtract the fractional parts.`;
+			explanation = `Borrow one whole to make $${whole - 1}\\dfrac{5}{4}$, then subtract the fractional parts.`;
 			return makeGeneratedQuestion(trickId, prompt, equation, answer, explanation, [
-				`${whole - otherWhole} 1/2`,
-				`${whole - otherWhole - 1} 1/4`,
-				`${whole - otherWhole} 1/4`,
+				`$${diffWhole + 1}\\dfrac{1}{2}$`,
+				`$${diffWhole}\\dfrac{1}{4}$`,
+				`$${diffWhole + 1}\\dfrac{1}{4}$`,
 			]);
 		}
 		case "sub-add-up": {
@@ -812,15 +833,15 @@ function generatedQuestion(trickId) {
 			answer = String(answerNumber);
 			equation = `${top} - ${bottom}`;
 			prompt = "Count up in friendly jumps.";
-			explanation = `Count from ${bottom} to ${top} in friendly jumps to make ${answer}.`;
+			explanation = `Count from $${bottom}$ to $${top}$ in friendly jumps to make $${answer}$.`;
 			break;
 		}
 		case "mul-by-11": {
 			const n = randomInt(12, 89);
 			answer = String(n * 11);
-			equation = `${n} × 11`;
+			equation = `${n} \\times 11`;
 			prompt = "Sandwich the sum of the digits between them.";
-			explanation = `Split ${n} and place ${Math.floor(n / 10)} + ${n % 10} in the middle (carry if ≥ 10) to get ${answer}.`;
+			explanation = `Split $${n}$ and place $${Math.floor(n / 10)} + ${n % 10}$ in the middle (carry if $\\ge 10$) to get $${answer}$.`;
 			offsets = [-11, -10, 10];
 			break;
 		}
@@ -828,9 +849,9 @@ function generatedQuestion(trickId) {
 			const tens = randomInt(1, 9);
 			const n = tens * 10 + 5;
 			answer = String(n * n);
-			equation = `${n} × ${n}`;
-			prompt = "Multiply the front digit by the next number, then attach 25.";
-			explanation = `${tens} × ${tens + 1} = ${tens * (tens + 1)}, attach 25 → ${answer}.`;
+			equation = `${n}^{2}`;
+			prompt = "Multiply the front digit by the next number, then attach $25$.";
+			explanation = `$${tens} \\times ${tens + 1} = ${tens * (tens + 1)}$, attach $25 \\to ${answer}$.`;
 			offsets = [-100, 100, 200];
 			break;
 		}
@@ -839,9 +860,9 @@ function generatedQuestion(trickId) {
 			const mult = is99 ? 99 : 9;
 			const n = is99 ? randomInt(12, 60) : randomInt(14, 95);
 			answer = String(n * mult);
-			equation = `${n} × ${mult}`;
-			prompt = `Multiply by ${mult + 1}, then subtract ${n}.`;
-			explanation = `${n * (mult + 1)} - ${n} = ${answer}.`;
+			equation = `${n} \\times ${mult}`;
+			prompt = `Multiply by $${mult + 1}$, then subtract $${n}$.`;
+			explanation = `$${n * (mult + 1)} - ${n} = ${answer}$.`;
 			offsets = [-mult, -1, mult];
 			break;
 		}
@@ -850,16 +871,16 @@ function generatedQuestion(trickId) {
 			if (is25) {
 				const n = randomInt(4, 24) * 4;
 				answer = String(n * 25);
-				equation = `${n} × 25`;
-				prompt = "Divide by 4, then multiply by 100.";
-				explanation = `${n} ÷ 4 = ${n / 4}, then × 100 = ${answer}.`;
+				equation = `${n} \\times 25`;
+				prompt = "Divide by $4$, then multiply by $100$.";
+				explanation = `$${n} \\div 4 = ${n / 4}$, then $\\times 100 = ${answer}$.`;
 				offsets = [-100, 100, 200];
 			} else {
 				const n = randomInt(11, 49) * 2;
 				answer = String(n * 5);
-				equation = `${n} × 5`;
-				prompt = "Halve the number, then multiply by 10.";
-				explanation = `${n} ÷ 2 = ${n / 2}, then × 10 = ${answer}.`;
+				equation = `${n} \\times 5`;
+				prompt = "Halve the number, then multiply by $10$.";
+				explanation = `$${n} \\div 2 = ${n / 2}$, then $\\times 10 = ${answer}$.`;
 				offsets = [-10, 10, 20];
 			}
 			break;
@@ -868,9 +889,9 @@ function generatedQuestion(trickId) {
 			const a = randomInt(12, 29);
 			const b = randomInt(11, 19);
 			answer = String(a * b);
-			equation = `${a} × ${b}`;
+			equation = `${a} \\times ${b}`;
 			prompt = "Split the second number into tens and ones.";
-			explanation = `(${a} × 10) + (${a} × ${b - 10}) = ${a * 10} + ${a * (b - 10)} = ${answer}.`;
+			explanation = `$\\left(${a} \\times 10\\right) + \\left(${a} \\times ${b - 10}\\right) = ${a * 10} + ${a * (b - 10)} = ${answer}$.`;
 			offsets = [-10, 10, 12];
 			break;
 		}
@@ -878,9 +899,9 @@ function generatedQuestion(trickId) {
 			const even = randomInt(4, 14) * 2;
 			const odd5 = randomInt(2, 9) * 5 + 5;
 			answer = String(even * odd5);
-			equation = `${even} × ${odd5}`;
+			equation = `${even} \\times ${odd5}`;
 			prompt = "Halve the even number and double the other factor.";
-			explanation = `${even / 2} × ${odd5 * 2} = ${answer}.`;
+			explanation = `$${even / 2} \\times ${odd5 * 2} = ${answer}$.`;
 			offsets = [-20, 10, 20];
 			break;
 		}
@@ -890,9 +911,9 @@ function generatedQuestion(trickId) {
 			const a = 100 - d1;
 			const b = 100 - d2;
 			answer = String(a * b);
-			equation = `${a} × ${b}`;
-			prompt = "Cross-subtract deficits from 100 and multiply them.";
-			explanation = `${a} - ${d2} = ${a - d2}, and ${d1} × ${d2} = ${d1 * d2} → ${answer}.`;
+			equation = `${a} \\times ${b}`;
+			prompt = "Cross-subtract deficits from $100$ and multiply them.";
+			explanation = `$${a} - ${d2} = ${a - d2}$, and $${d1} \\times ${d2} = ${d1 * d2} \\to ${answer}$.`;
 			offsets = [-100, 10, 100];
 			break;
 		}
@@ -900,9 +921,9 @@ function generatedQuestion(trickId) {
 			const mid = randomInt(2, 7) * 10;
 			const d = randomInt(1, 4);
 			answer = String(mid * mid - d * d);
-			equation = `${mid - d} × ${mid + d}`;
-			prompt = `Use the midpoint ${mid}: compute m² - d².`;
-			explanation = `${mid}² - ${d}² = ${mid * mid} - ${d * d} = ${answer}.`;
+			equation = `${mid - d} \\times ${mid + d}`;
+			prompt = `Use the midpoint $${mid}$: compute $m^{2} - d^{2}$.`;
+			explanation = `$${mid}^{2} - ${d}^{2} = ${mid * mid} - ${d * d} = ${answer}$.`;
 			offsets = [-2, d * d, 10];
 			break;
 		}
@@ -910,9 +931,9 @@ function generatedQuestion(trickId) {
 			const mult = Math.random() > 0.5 ? 8 : 4;
 			const n = randomInt(12, 48);
 			answer = String(n * mult);
-			equation = `${n} × ${mult}`;
+			equation = `${n} \\times ${mult}`;
 			prompt = mult === 8 ? "Double the number three times." : "Double the number twice.";
-			explanation = mult === 8 ? `${n} → ${n * 2} → ${n * 4} → ${answer}.` : `${n} → ${n * 2} → ${answer}.`;
+			explanation = mult === 8 ? `$${n} \\to ${n * 2} \\to ${n * 4} \\to ${answer}$.` : `$${n} \\to ${n * 2} \\to ${answer}$.`;
 			offsets = [-4, 4, 8];
 			break;
 		}
@@ -920,9 +941,9 @@ function generatedQuestion(trickId) {
 			const a = randomInt(12, 34);
 			const b = randomInt(11, 29);
 			answer = String(a * b);
-			equation = `${a} × ${b}`;
+			equation = `${a} \\times ${b}`;
 			prompt = "Use vertical and crosswise products.";
-			explanation = `${a} × ${b} = ${answer} by combining ones, crosswise tens, and tens.`;
+			explanation = `$${a} \\times ${b} = ${answer}$ by combining ones, crosswise tens, and tens.`;
 			offsets = [-10, 10, 20];
 			break;
 		}
@@ -930,9 +951,9 @@ function generatedQuestion(trickId) {
 			const a = randomInt(12, 49);
 			const b = randomInt(11, 19);
 			answer = String(a * b);
-			equation = `${a} × ${b}`;
+			equation = `${a} \\times ${b}`;
 			prompt = "Break apart into friendly place values.";
-			explanation = `${a} × ${b} = ${answer}.`;
+			explanation = `$${a} \\times ${b} = ${answer}$.`;
 			offsets = [-10, 10, 15];
 		}
 	}
@@ -1074,16 +1095,16 @@ function landingView() {
 function equationStack(onDark = false, subject = "addition") {
 	if (subject === "multiplication") {
 		return `<div class="equation-stack">
-		<div><p class="equation-label">horizontal</p><div class="equation-box">35 × 11 = 385</div></div>
+		<div><p class="equation-label">horizontal</p><div class="equation-box">$35 \\times 11 = 385$</div></div>
 		<strong aria-hidden="true">→</strong>
-		<div><p class="equation-label">sandwich it</p><div class="equation-box stacked">3 _ 5<br>3+5 = 8<br>──<br>385</div></div>
+		<div><p class="equation-label">sandwich it</p><div class="equation-box stacked">$3\\ \\_\\ 5$<br>$3 + 5 = 8$<br>──<br>$385$</div></div>
 	</div>`;
 	}
 	if (subject === "subtraction") {
 		return `<div class="equation-stack">
-		<div><p class="equation-label">horizontal</p><div class="equation-box">18 - 7 = 11</div></div>
+		<div><p class="equation-label">horizontal</p><div class="equation-box">$18 - 7 = 11$</div></div>
 		<strong aria-hidden="true">→</strong>
-		<div><p class="equation-label">stack it</p><div class="equation-box stacked">18<br>- 7<br>──<br>11</div></div>
+		<div><p class="equation-label">stack it</p><div class="equation-box stacked">$18$<br>$-7$<br>──<br>$11$</div></div>
 	</div>`;
 	}
 	if (subject !== "addition") {
@@ -1093,9 +1114,9 @@ function equationStack(onDark = false, subject = "addition") {
 	</div>`;
 	}
 	return `<div class="equation-stack">
-	<div><p class="equation-label">horizontal</p><div class="equation-box">18 + 7 = 25</div></div>
+	<div><p class="equation-label">horizontal</p><div class="equation-box">$18 + 7 = 25$</div></div>
 	<strong aria-hidden="true">→</strong>
-	<div><p class="equation-label">stack it</p><div class="equation-box stacked">18<br>+ 7<br>──<br>25</div></div>
+	<div><p class="equation-label">stack it</p><div class="equation-box stacked">$18$<br>$+7$<br>──<br>$25$</div></div>
 </div>`;
 }
 
@@ -1114,7 +1135,7 @@ function quizCard(item, anotherLabel = "Another question", puzzle = false) {
 	const displayChoices = getOrderedChoices(item);
 	return `<div class="quiz-card" data-quiz="${esc(item.id)}">
 	<div class="quiz-meta"><span class="difficulty">${esc(item.difficulty)}</span><span>${guestBlocked ? "Sign in required to answer" : "Try it without writing first"}</span></div>
-	<p class="quiz-prompt">${esc(item.prompt)}<span class="quiz-equation">${esc(item.equation)} = ?</span></p>
+	<p class="quiz-prompt">${esc(item.prompt)}<span class="quiz-equation">${esc(formatQuizEquation(item.equation))}</span></p>
 	<div class="choices">${displayChoices
 		.map((choice) => {
 			const className = hasPicked
@@ -1168,7 +1189,7 @@ function trickRow(trick) {
 		isExpanded
 			? `<div class="trick-detail ${state.revealTrick === trick.id ? "revealing" : ""}">
 	<p class="trick-description">${esc(trick.description)}</p>
-	<div class="formula">${esc(trick.formula)}</div>
+	<div class="formula${hasMathDelimiters(trick.formula) ? " katex-formula" : ""}">${esc(trick.formula)}</div>
 	<div class="action-buttons">
 		<button class="action-button primary btn-press" data-action="open-action" data-trick="${esc(trick.id)}" data-panel-action="learn">${icon("-")} Learn step-by-step</button>
 		${siteSettings.enableVideoSection !== false ? `<button class="action-button btn-press" data-action="open-action" data-trick="${esc(trick.id)}" data-panel-action="video">${icon("▶")} Video overview</button>` : ""}
@@ -1207,9 +1228,10 @@ function rotateNudge() {
 	const eq = hint.querySelector(".hint-equation");
 	const btn = hint.querySelector('[data-action="hint"]');
 	if (lbl) lbl.textContent = nudge.label;
-	if (eq) eq.textContent = nudge.equation;
+	if (eq) eq.innerHTML = esc(nudge.equation);
 	if (btn) btn.textContent = "Show a hint";
 	hint.querySelector(".hint-copy")?.remove();
+	renderMath(hint);
 }
 
 function puzzleRoom() {
@@ -1484,6 +1506,7 @@ function render() {
 		if (detail) window.requestAnimationFrame(() => detail.classList.remove("revealing"));
 	}
 	applyTourHighlight();
+	renderMath(app);
 }
 
 function openAction(trickId, action) {
@@ -1502,6 +1525,7 @@ function openAction(trickId, action) {
 	} else {
 		detail.insertAdjacentHTML("beforeend", actionPanel(trick));
 	}
+	renderMath(detail);
 }
 
 async function fetchAttemptsIfNeeded(force = false) {
@@ -1710,7 +1734,9 @@ app.addEventListener("click", async (event) => {
 
 		const quiz = target.closest(".quiz-card");
 		if (quiz && item) {
+			const parent = quiz.parentElement;
 			quiz.outerHTML = quizCard(item, state.view === "puzzles" ? "Another random puzzle" : "Another question", state.view === "puzzles");
+			if (parent) renderMath(parent);
 		} else {
 			render();
 		}
@@ -1756,7 +1782,9 @@ app.addEventListener("click", async (event) => {
 			delete state.shuffledChoiceCache[nextQuestion.id];
 		}
 		if (quiz && nextQuestion) {
+			const parent = quiz.parentElement;
 			quiz.outerHTML = quizCard(nextQuestion);
+			if (parent) renderMath(parent);
 		} else {
 			render();
 		}
@@ -1789,6 +1817,7 @@ app.addEventListener("click", async (event) => {
 				hintBody
 					.querySelector(".hint-equation")
 					.insertAdjacentHTML("afterend", `<p class="hint-copy page-in">${esc(hints[state.hintLevel - 1])}</p>`);
+				renderMath(hintBody);
 			}
 			target.textContent =
 				state.hintLevel === hints.length ? "↻ Start hint again" : state.hintLevel === 0 ? "Show a hint" : "One more hint";

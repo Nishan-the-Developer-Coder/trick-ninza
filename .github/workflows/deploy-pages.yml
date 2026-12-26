@@ -29,6 +29,7 @@ jobs:
 
       - name: Validate JavaScript syntax
         run: |
+          node --check src/katex-helper.js
           node --check src/data.js
           node --check src/firebase-app.js
           node --check src/home.js

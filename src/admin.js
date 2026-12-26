@@ -29,6 +29,14 @@ import {
 	grantAdmin,
 	revokeAdmin,
 } from "./firebase-app.js";
+import {
+	renderMath,
+	renderMathPreviewHtml,
+	renderMathToolbarMarkup,
+	renderMathCheatSheetMarkup,
+	insertLatexAtCursor,
+	hasMathDelimiters,
+} from "./katex-helper.js";
 
 const VIEW_MODE_KEY = "trick_ninza_view_mode";
 const TUTORIAL_KEY = "trick_ninza_tutorial_seen_v1";
@@ -161,6 +169,51 @@ function renderVideoPreview(rawUrl, title = "Video preview") {
 			<a class="video-source-link" href="${esc(parsed.originalUrl)}" target="_blank" rel="noopener noreferrer">${icon("open_in_new")} Open video</a>
 		</div>
 	</div>`;
+}
+
+function formatQuizEquation(rawEq) {
+	const text = String(rawEq ?? "").trim();
+	if (!text) return "";
+	if (text.includes("?")) return text;
+	const inlineMatch = text.match(/^\$([^$]+)\$$/);
+	if (inlineMatch) return `$${inlineMatch[1].trim()} = ?$`;
+	return `${text} = ?`;
+}
+
+function buildMathPreviewMarkup(rawText, { isMultiline = false, label = "Live preview" } = {}) {
+	const { html, errors } = renderMathPreviewHtml(rawText, { isMultiline });
+	const errorBanner = errors.length
+		? `<div class="katex-error-list" role="alert">
+			<strong>${icon("error")} ${errors.length} LaTeX syntax issue${errors.length === 1 ? "" : "s"} found:</strong>
+			<ul>${errors.map((e) => `<li><code>${esc(e.expr)}</code> — ${esc(e.message)}</li>`).join("")}</ul>
+		</div>`
+		: "";
+	return `<div class="katex-preview-head"><span>${icon("visibility")} ${esc(label)}</span>${errors.length ? `<span class="katex-status-bad">${errors.length} error${errors.length === 1 ? "" : "s"}</span>` : String(rawText || "").trim() ? `<span class="katex-status-ok">Valid</span>` : ""}</div>
+	<div class="katex-preview-content">${html}</div>
+	${errorBanner}`;
+}
+
+function updateLiveMathPreview(inputId, previewId, isMultiline = false, label = "Live preview") {
+	const inputEl = document.getElementById(inputId);
+	const previewEl = document.getElementById(previewId);
+	if (!inputEl || !previewEl) return;
+	previewEl.innerHTML = buildMathPreviewMarkup(inputEl.value, { isMultiline, label });
+}
+
+function scheduleMathPreviewsRefresh(attempt = 0) {
+	if (!state.modal || (state.modal.type !== "trick" && state.modal.type !== "question")) return;
+	if (typeof window.katex?.renderToString === "function") {
+		if (state.modal.type === "trick") {
+			updateLiveMathPreview("trick-formula-input", "trick-formula-preview", false, "Formula preview");
+			updateLiveMathPreview("trick-steps-input", "trick-steps-preview", true, "Steps preview");
+		} else if (state.modal.type === "question") {
+			updateLiveMathPreview("question-equation-input", "question-equation-preview", false, "Equation preview");
+		}
+		return;
+	}
+	if (attempt < 8) {
+		window.setTimeout(() => scheduleMathPreviewsRefresh(attempt + 1), 150);
+	}
 }
 
 async function refreshData() {
@@ -362,7 +415,7 @@ function renderTricksTab() {
 										.map((t) => {
 											const qCount = state.data.questions.filter((q) => q.trickId === t.id).length;
 											return `<tr>
-											<td><strong>${esc(t.title)}</strong><br><span class="mono small-note">${esc(t.formula)}</span></td>
+											<td><strong>${esc(t.title)}</strong><br><span class="small-note admin-math-cell">${esc(t.formula)}</span></td>
 											<td><span class="admin-subject-badge ${esc(t.subjectId)}">${esc(subjectLabel(t.subjectId))}</span></td>
 											<td><span class="tag">${esc(t.label)}</span></td>
 											<td>${t.videoUrl ? `<span class="tag video-tag">${icon("play_circle")} Video</span>` : `<span class="small-note">—</span>`}</td>
@@ -430,9 +483,9 @@ function renderQuestionsTab() {
 								: filtered
 										.map(
 											(q) => `<tr>
-											<td><strong>${esc(q.prompt)}</strong><br><span class="mono small-note">${esc(q.equation)}</span></td>
+											<td><strong>${esc(q.prompt)}</strong><br><span class="small-note admin-math-cell">${esc(q.equation)}</span></td>
 											<td>${esc(trickTitle(q.trickId))}</td>
-											<td class="mono"><strong>${esc(q.answer)}</strong></td>
+											<td class="admin-math-cell"><strong>${esc(q.answer)}</strong></td>
 											<td><span class="tag">${esc(q.difficulty)}</span></td>
 											<td class="admin-row-actions">
 												<button class="admin-btn-sm" data-action="preview-question" data-id="${esc(q.id)}">${icon("visibility")} Preview</button>
@@ -799,7 +852,7 @@ function renderPreviewModal(m) {
 				</div>
 				<h3>${esc(trick.title)}</h3>
 				<p class="trick-description">${esc(trick.description)}</p>
-				${trick.formula ? `<div class="formula">${esc(trick.formula)}</div>` : ""}
+				${trick.formula ? `<div class="formula${hasMathDelimiters(trick.formula) ? " katex-formula" : ""}">${esc(trick.formula)}</div>` : ""}
 				${
 					Array.isArray(trick.steps) && trick.steps.length
 						? `<div class="preview-section"><h4>Step-by-step</h4><div class="steps">${trick.steps.map((step, i) => `<div class="step"><span class="step-number">${i + 1}</span><p>${esc(step)}</p></div>`).join("")}</div></div>`
@@ -812,7 +865,7 @@ function renderPreviewModal(m) {
 						q
 							? `<div class="quiz-card">
 							<div class="quiz-meta"><span class="difficulty">${esc(q.difficulty)}</span><span>Question ${qIdx + 1} of ${qs.length}</span></div>
-							<p class="quiz-prompt">${esc(q.prompt)}<span class="quiz-equation">${esc(q.equation)} = ?</span></p>
+							<p class="quiz-prompt">${esc(q.prompt)}<span class="quiz-equation">${esc(formatQuizEquation(q.equation))}</span></p>
 							<div class="choices">${(q.choices || [])
 								.map((c) => {
 									const cls = hasPicked ? `${c === q.answer ? "correct" : c === picked ? "wrong" : ""} ${c === picked ? "selected" : ""}`.trim() : "";
@@ -849,7 +902,7 @@ function renderPreviewModal(m) {
 			<h3>How learners see this question</h3>
 			<div class="quiz-card">
 				<div class="quiz-meta"><span class="difficulty">${esc(q.difficulty)}</span><span>Try it without writing first</span></div>
-				<p class="quiz-prompt">${esc(q.prompt)}<span class="quiz-equation">${esc(q.equation)} = ?</span></p>
+				<p class="quiz-prompt">${esc(q.prompt)}<span class="quiz-equation">${esc(formatQuizEquation(q.equation))}</span></p>
 				<div class="choices">${(q.choices || [])
 					.map((c) => {
 						const cls = hasPicked ? `${c === q.answer ? "correct" : c === picked ? "wrong" : ""} ${c === picked ? "selected" : ""}`.trim() : "";
@@ -951,13 +1004,18 @@ function renderModal() {
 					</div>
 					<label>Description</label>
 					<textarea class="admin-textarea" name="description" maxlength="1000" required>${esc(t.description)}</textarea>
-					<label>Worked formula / example</label>
-					<input class="admin-input mono" name="formula" maxlength="300" value="${esc(t.formula)}" placeholder="35 × 11 = 385" />
+					<label>Worked formula / example <span class="small-note">(supports LaTeX: <code>$$...$$</code> display or <code>$...$</code> inline)</span></label>
+					${renderMathToolbarMarkup("trick-formula-input")}
+					<input class="admin-input mono" id="trick-formula-input" name="formula" maxlength="300" value="${esc(t.formula)}" placeholder="$$35 \\times 11 = 385$$" />
+					<div class="katex-live-preview" id="trick-formula-preview">${buildMathPreviewMarkup(t.formula, { isMultiline: false, label: "Formula preview" })}</div>
 					<label>Video URL <span class="small-note">(any source, optional — YouTube, Vimeo, Loom, Drive, MP4/WebM, or embed link)</span></label>
 					<input class="admin-input" type="url" name="videoUrl" id="trick-video-url-input" maxlength="1000" value="${esc(t.videoUrl || "")}" placeholder="https://www.youtube.com/watch?v=..." />
 					<div id="trick-video-live-preview">${renderVideoPreview(t.videoUrl || "", t.title || "Trick video")}</div>
-					<label>Steps (one per line, max 12)</label>
-					<textarea class="admin-textarea" name="steps" rows="4">${esc((t.steps || []).join("\n"))}</textarea>
+					<label>Steps (one per line, max 12 · wrap math in <code>$...$</code>)</label>
+					${renderMathToolbarMarkup("trick-steps-input")}
+					<textarea class="admin-textarea mono-soft" id="trick-steps-input" name="steps" rows="4" placeholder="Split the digits: $3\\ \\_\\ 5$">${esc((t.steps || []).join("\n"))}</textarea>
+					<div class="katex-live-preview" id="trick-steps-preview">${buildMathPreviewMarkup((t.steps || []).join("\n"), { isMultiline: true, label: "Steps preview" })}</div>
+					${renderMathCheatSheetMarkup()}
 					<div class="admin-form-actions">
 						<button type="button" class="outline-button" data-action="close-modal">Cancel</button>
 						<button type="submit" class="primary-button" ${state.busy ? "disabled" : ""}>Save trick</button>
@@ -994,17 +1052,19 @@ function renderModal() {
 					</div>
 					<label>Prompt</label>
 					<input class="admin-input" name="prompt" maxlength="300" value="${esc(q.prompt)}" required />
-					<div class="admin-row-2">
-						<div><label>Equation</label><input class="admin-input mono" name="equation" maxlength="200" value="${esc(q.equation)}" placeholder="35 × 11" /></div>
-						<div><label>Sort order</label><input class="admin-input" name="sortOrder" type="number" min="0" max="1000" value="${esc(q.sortOrder || 1)}" /></div>
-					</div>
+					<label>Equation <span class="small-note">(wrap math in <code>$...$</code>)</span></label>
+					${renderMathToolbarMarkup("question-equation-input")}
+					<input class="admin-input mono" id="question-equation-input" name="equation" maxlength="200" value="${esc(q.equation)}" placeholder="$35 \\times 11$" />
+					<div class="katex-live-preview" id="question-equation-preview">${buildMathPreviewMarkup(q.equation, { isMultiline: false, label: "Equation preview" })}</div>
+					<label>Sort order</label>
+					<input class="admin-input" name="sortOrder" type="number" min="0" max="1000" value="${esc(q.sortOrder || 1)}" />
 					<label>Answer choices (select the correct option)</label>
 					<div id="choice-inputs">
 						${choices
 							.map(
 								(c, i) => `<div class="admin-choice-row">
 								<input type="radio" name="correctIndex" value="${i}" ${i === answerIndex ? "checked" : ""} aria-label="Mark choice ${i + 1} correct" />
-								<input class="admin-input" type="text" name="choice_${i}" value="${esc(c)}" placeholder="Choice ${i + 1}" />
+								<input class="admin-input" type="text" name="choice_${i}" value="${esc(c)}" placeholder="Choice ${i + 1} (e.g. $385$ or $\\frac{3}{4}$)" />
 								${choices.length > 2 ? `<button type="button" class="admin-btn-sm danger" data-action="remove-choice" data-index="${i}">${icon("close")}</button>` : ""}
 							</div>`,
 							)
@@ -1013,6 +1073,7 @@ function renderModal() {
 					${choices.length < 6 ? `<button type="button" class="outline-button" data-action="add-choice">${icon("add")} Add choice</button>` : ""}
 					<label>Explanation</label>
 					<textarea class="admin-textarea" name="explanation" maxlength="500">${esc(q.explanation)}</textarea>
+					${renderMathCheatSheetMarkup()}
 					<div class="admin-form-actions">
 						<button type="button" class="outline-button" data-action="close-modal">Cancel</button>
 						<button type="submit" class="primary-button" ${state.busy ? "disabled" : ""}>Save question</button>
@@ -1105,7 +1166,16 @@ function render() {
 		${renderModal()}
 		${toast}
 	</div>`;
+	renderMath(root);
+	scheduleMathPreviewsRefresh();
 }
+
+// Keep cursor focus inside the target math input when clicking toolbar symbol buttons.
+root.addEventListener("mousedown", (event) => {
+	if (event.target.closest('[data-action="insert-math"]')) {
+		event.preventDefault();
+	}
+});
 
 root.addEventListener("click", async (event) => {
 	const overlay = event.target.matches('[data-action="close-modal-overlay"]');
@@ -1117,6 +1187,16 @@ root.addEventListener("click", async (event) => {
 	const btn = event.target.closest("[data-action]");
 	if (!btn) return;
 	const action = btn.dataset.action;
+
+	if (action === "insert-math") {
+		const targetEl = document.getElementById(btn.dataset.target || "");
+		const snippet = btn.dataset.snippet || "";
+		const offset = btn.dataset.offset !== undefined && btn.dataset.offset !== "" ? Number(btn.dataset.offset) : null;
+		if (targetEl && snippet) {
+			insertLatexAtCursor(targetEl, snippet, Number.isFinite(offset) ? offset : null);
+		}
+		return;
+	}
 
 	if (action === "demo-mode") {
 		enterDemoUserMode();
@@ -1433,6 +1513,19 @@ function syncQuestionModalDraft(form) {
 }
 
 root.addEventListener("input", (event) => {
+	// Live KaTeX previews inside trick and question modals
+	if (event.target.id === "trick-formula-input") {
+		updateLiveMathPreview("trick-formula-input", "trick-formula-preview", false, "Formula preview");
+		return;
+	}
+	if (event.target.id === "trick-steps-input") {
+		updateLiveMathPreview("trick-steps-input", "trick-steps-preview", true, "Steps preview");
+		return;
+	}
+	if (event.target.id === "question-equation-input") {
+		updateLiveMathPreview("question-equation-input", "question-equation-preview", false, "Equation preview");
+		return;
+	}
 	// Live video URL preview inside trick modal
 	if (event.target.id === "trick-video-url-input") {
 		const box = document.getElementById("trick-video-live-preview");
