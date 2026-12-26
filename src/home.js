@@ -21,6 +21,16 @@ import { renderMath, hasMathDelimiters } from "./katex-helper.js";
 const LOCAL_PROGRESS_KEY = "trick_ninza_progress_v1";
 const VIEW_MODE_KEY = "trick_ninza_view_mode";
 const TUTORIAL_KEY = "trick_ninza_tutorial_seen_v1";
+const UI_STYLE_KEY = "trick_ninza_ui_style";
+const USER_PREFS_KEY = "trick_ninza_user_prefs_v1";
+
+const USER_THEME_OPTIONS = [
+	{ id: "ocean", label: "Ocean Blue", swatch: "#2984a5" },
+	{ id: "forest", label: "Forest Green", swatch: "#2e7d5b" },
+	{ id: "sunset", label: "Warm Sunset", swatch: "#c86238" },
+	{ id: "lavender", label: "Soft Lavender", swatch: "#6c56a6" },
+	{ id: "midnight", label: "Midnight Slate", swatch: "#1e3a5f" },
+];
 
 // Live catalog hydrated immediately from defaults, then updated from Firestore.
 let subjects = {};
@@ -181,15 +191,48 @@ function syncPageMetadata() {
 	}
 }
 
+function loadUserPrefs() {
+	const raw = safeGetStorage(USER_PREFS_KEY);
+	if (!raw) return {};
+	try {
+		const parsed = JSON.parse(raw);
+		return parsed && typeof parsed === "object" ? parsed : {};
+	} catch {
+		return {};
+	}
+}
+
+function saveUserPrefs(next) {
+	safeSetStorage(USER_PREFS_KEY, JSON.stringify(next || {}));
+}
+
+function switchUiStyle(style, targetHash = null) {
+	const next = style === "material" ? "material" : "iconic";
+	safeSetStorage(UI_STYLE_KEY, next);
+	if (next === "material") {
+		const demo = isDemoModeActive() ? "?demo=1" : "";
+		const hash = targetHash || (state.view === "puzzles" ? "#puzzles" : state.view === "history" ? "#history" : state.view === "settings" ? "#settings" : state.screen === "landing" ? "#home" : `#${encodeURIComponent(state.subject)}`);
+		navigateToPage(`material.html${demo}${hash}`);
+	} else {
+		showToast("Switched to Iconic UI.", "ok");
+	}
+}
+
 function applySiteThemeAndBehavior() {
+	const prefs = loadUserPrefs();
+	const effTheme = prefs.themePreset || siteSettings.themePreset || "ocean";
+	const effCompact = prefs.compactMode !== undefined ? Boolean(prefs.compactMode) : Boolean(siteSettings.compactMode);
 	const rootEl = document.documentElement;
-	rootEl.dataset.theme = siteSettings.themePreset || "ocean";
-	rootEl.dataset.compact = siteSettings.compactMode ? "1" : "0";
+	rootEl.dataset.theme = effTheme;
+	rootEl.dataset.compact = effCompact ? "1" : "0";
 	if (!settingsAppliedOnce) {
 		settingsAppliedOnce = true;
-		if (siteSettings.showRoutineByDefault) state.routine = true;
-		if (siteSettings.defaultSidebarCollapsed) state.sidebarCollapsed = true;
-		if (siteSettings.autoExpandFirstTrick === false) state.expanded = null;
+		const showRoutine = prefs.showRoutineByDefault !== undefined ? prefs.showRoutineByDefault : siteSettings.showRoutineByDefault;
+		const collapseSide = prefs.sidebarCollapsed !== undefined ? prefs.sidebarCollapsed : siteSettings.defaultSidebarCollapsed;
+		const autoExp = prefs.autoExpandFirstTrick !== undefined ? prefs.autoExpandFirstTrick : siteSettings.autoExpandFirstTrick;
+		if (showRoutine) state.routine = true;
+		if (collapseSide) state.sidebarCollapsed = true;
+		if (autoExp === false) state.expanded = null;
 	}
 	syncHintRotationTimer();
 	syncPageMetadata();
@@ -293,9 +336,12 @@ const defaultExpanded = {
 
 const loadedLocal = loadLocalProgress();
 
+const requestedView = (urlParams.get("view") || window.location.hash.replace(/^#/, "")).toLowerCase();
+const initialView = ["settings", "puzzles", "history"].includes(requestedView) ? requestedView : "learn";
+
 const state = {
-	screen: initialState[pageName]?.screen || "landing",
-	view: "learn",
+	screen: initialView !== "learn" ? "workspace" : (initialState[pageName]?.screen || "landing"),
+	view: initialView,
 	sidebarCollapsed: false,
 	subject: initialState[pageName]?.subject || initialSubject,
 	expanded: defaultExpanded[initialSubject] || null,
@@ -572,7 +618,8 @@ function trickById(id) {
 
 function questionsForTrick(id) {
 	const list = quizQuestions[id] || [];
-	const diff = siteSettings.defaultDifficulty || "all";
+	const prefs = loadUserPrefs();
+	const diff = prefs.defaultDifficulty || siteSettings.defaultDifficulty || "all";
 	if (diff === "all") return list;
 	const filtered = list.filter((q) => q.difficulty === diff);
 	return filtered.length ? filtered : list;
@@ -1042,6 +1089,7 @@ function landingView() {
 	<nav class="landing-nav">
 		${brand()}
 		<div class="landing-nav-actions">
+			<button class="outline-button btn-press" data-action="settings">${icon("settings")} Settings</button>
 			<button class="outline-button btn-press" data-action="start-tour">${icon("help")} Tour</button>
 			<button class="outline-button btn-press" data-action="routine">${state.routine ? "Hide routine" : `${icon("▤")} 10-min routine`}</button>
 			${authControl()}
@@ -1121,7 +1169,9 @@ function equationStack(onDark = false, subject = "addition") {
 }
 
 function getOrderedChoices(item) {
-	if (!siteSettings.shuffleChoices) return item.choices;
+	const prefs = loadUserPrefs();
+	const shouldShuffle = prefs.shuffleChoices !== undefined ? prefs.shuffleChoices : siteSettings.shuffleChoices;
+	if (!shouldShuffle) return item.choices;
 	if (!state.shuffledChoiceCache[item.id]) {
 		state.shuffledChoiceCache[item.id] = shuffle(item.choices);
 	}
@@ -1318,6 +1368,112 @@ function historyView() {
 	</section>`;
 }
 
+function userSettingsView() {
+	const prefs = loadUserPrefs();
+	const curTheme = prefs.themePreset || siteSettings.themePreset || "ocean";
+	const curGrain = prefs.showGrainTexture !== undefined ? Boolean(prefs.showGrainTexture) : siteSettings.showGrainTexture !== false;
+	const curCompact = prefs.compactMode !== undefined ? Boolean(prefs.compactMode) : Boolean(siteSettings.compactMode);
+	const curShuffle = prefs.shuffleChoices !== undefined ? Boolean(prefs.shuffleChoices) : Boolean(siteSettings.shuffleChoices);
+	const curAutoExpand = prefs.autoExpandFirstTrick !== undefined ? Boolean(prefs.autoExpandFirstTrick) : siteSettings.autoExpandFirstTrick !== false;
+	const curRoutine = prefs.showRoutineByDefault !== undefined ? Boolean(prefs.showRoutineByDefault) : Boolean(siteSettings.showRoutineByDefault);
+	const curDiff = prefs.defaultDifficulty || siteSettings.defaultDifficulty || "all";
+	const curStyle = safeGetStorage(UI_STYLE_KEY) === "material" ? "material" : "iconic";
+
+	return `<section class="settings-view">
+		<div class="section-head">
+			<div>
+				<p class="section-kicker">${icon("settings")} User preferences</p>
+				<h1 class="display">Make it<br><span class="accent">feel like yours.</span></h1>
+				<p class="section-copy">Switch between Trick-Ninza's Iconic UI and Material 3 Expressive UI, customize appearance, and tune your practice flow.</p>
+			</div>
+			<div class="history-head-actions">
+				<button class="outline-button btn-press" data-action="reset-user-prefs">${icon("restart_alt")} Reset preferences</button>
+			</div>
+		</div>
+
+		<div class="admin-settings-grid" style="margin-top:20px;">
+			<section class="surface admin-panel admin-form">
+				<h3>${icon("view_quilt")} Interface Style</h3>
+				<p class="small-note">Choose the visual design for Trick-Ninza on this device. Your lessons, streaks, and progress stay synced either way.</p>
+				<div class="ui-style-grid">
+					<button type="button" class="ui-style-card ${curStyle === "iconic" ? "selected" : ""}" data-action="set-ui-style" data-style="iconic">
+						<span class="ui-style-icon">${icon("auto_awesome")}</span>
+						<strong>Iconic UI (Classic)</strong>
+						<span class="small-note">Your signature Trick-Ninza look with soft paper warmth and playful cards.</span>
+					</button>
+					<button type="button" class="ui-style-card ${curStyle === "material" ? "selected" : ""}" data-action="set-ui-style" data-style="material">
+						<span class="ui-style-icon">${icon("palette")}</span>
+						<strong>Material UI (Expressive)</strong>
+						<span class="small-note">Beer CSS Material Design 3 Expressive with dynamic colors and dark mode.</span>
+					</button>
+				</div>
+			</section>
+
+			<section class="surface admin-panel admin-form">
+				<h3>${icon("palette")} Appearance</h3>
+				<label>Color theme preset</label>
+				<div class="admin-theme-picker">
+					${USER_THEME_OPTIONS.map(
+						(t) => `<button type="button" class="admin-theme-option ${curTheme === t.id ? "selected" : ""}" data-action="set-user-theme" data-theme="${t.id}">
+						<span class="admin-theme-swatch" style="background:${t.swatch};"></span>
+						<span>${esc(t.label)}</span>
+					</button>`,
+					).join("")}
+				</div>
+				<div class="admin-toggle-list" style="margin-top:12px;">
+					<label class="admin-toggle-row">
+						<span class="admin-toggle-meta"><strong>Subtle paper grain</strong><span class="small-note">Adds a calm, tactile surface texture.</span></span>
+						<span class="admin-switch"><input type="checkbox" data-action="user-pref-toggle" data-pref="showGrainTexture" ${curGrain ? "checked" : ""} /><span class="admin-switch-track"></span></span>
+					</label>
+					<label class="admin-toggle-row">
+						<span class="admin-toggle-meta"><strong>Compact spacing</strong><span class="small-note">Tighter cards and rows for smaller screens.</span></span>
+						<span class="admin-switch"><input type="checkbox" data-action="user-pref-toggle" data-pref="compactMode" ${curCompact ? "checked" : ""} /><span class="admin-switch-track"></span></span>
+					</label>
+					<label class="admin-toggle-row">
+						<span class="admin-toggle-meta"><strong>Collapse sidebar</strong><span class="small-note">Keep the left rail compact by default.</span></span>
+						<span class="admin-switch"><input type="checkbox" data-action="user-pref-toggle" data-pref="sidebarCollapsed" ${state.sidebarCollapsed ? "checked" : ""} /><span class="admin-switch-track"></span></span>
+					</label>
+				</div>
+			</section>
+
+			<section class="surface admin-panel admin-form">
+				<h3>${icon("tune")} Practice Preferences</h3>
+				<label>Default quiz difficulty</label>
+				<select class="admin-select" data-action="user-pref-select" data-pref="defaultDifficulty">
+					${["all", "warm-up", "stretch", "challenge"].map((d) => `<option value="${d}" ${curDiff === d ? "selected" : ""}>${d === "all" ? "All levels" : d.charAt(0).toUpperCase() + d.slice(1)}</option>`).join("")}
+				</select>
+				<div class="admin-toggle-list" style="margin-top:12px;">
+					<label class="admin-toggle-row">
+						<span class="admin-toggle-meta"><strong>Shuffle answer choices</strong><span class="small-note">Randomize quiz button order each time.</span></span>
+						<span class="admin-switch"><input type="checkbox" data-action="user-pref-toggle" data-pref="shuffleChoices" ${curShuffle ? "checked" : ""} /><span class="admin-switch-track"></span></span>
+					</label>
+					<label class="admin-toggle-row">
+						<span class="admin-toggle-meta"><strong>Auto-expand first trick</strong><span class="small-note">Open the first lesson automatically.</span></span>
+						<span class="admin-switch"><input type="checkbox" data-action="user-pref-toggle" data-pref="autoExpandFirstTrick" ${curAutoExpand ? "checked" : ""} /><span class="admin-switch-track"></span></span>
+					</label>
+					<label class="admin-toggle-row">
+						<span class="admin-toggle-meta"><strong>Show 10-min routine by default</strong><span class="small-note">Keep the study rhythm expanded on Home.</span></span>
+						<span class="admin-switch"><input type="checkbox" data-action="user-pref-toggle" data-pref="showRoutineByDefault" ${curRoutine ? "checked" : ""} /><span class="admin-switch-track"></span></span>
+					</label>
+				</div>
+			</section>
+
+			<section class="surface admin-panel admin-form">
+				<h3>${icon("save")} Local Data &amp; Tour</h3>
+				<p class="small-note">Your settings and guest streaks are saved right in this browser.</p>
+				<div class="admin-head-actions" style="flex-wrap:wrap;margin-top:10px;">
+					<button type="button" class="outline-button btn-press" data-action="start-tour">${icon("help")} Replay guided tour</button>
+					${
+						state.confirmClearLocal
+							? `<button type="button" class="outline-button btn-press admin-btn-sm danger" data-action="confirm-clear-local">Confirm clear</button><button type="button" class="outline-button btn-press admin-btn-sm" data-action="cancel-clear-local">Cancel</button>`
+							: `<button type="button" class="outline-button btn-press" data-action="ask-clear-local">${icon("delete_sweep")} Clear local history</button>`
+					}
+				</div>
+			</section>
+		</div>
+	</section>`;
+}
+
 function learnView() {
 	const subject = currentSubject();
 	if (!subject) return `<div class="error">Subject not found.</div>`;
@@ -1466,16 +1622,17 @@ function workspaceView() {
 	<button class="${currentView === "learn" ? "active" : ""}" data-action="learn">${icon("=")}<span class="side-nav-label">Learn tricks</span>${currentView === "learn" ? '<span class="count"></span>' : ""}</button>
 	${showPuzzle ? `<button class="${currentView === "puzzles" ? "active" : ""}" data-action="puzzles">${icon("◇")}<span class="side-nav-label">Puzzles</span></button>` : ""}
 	${showHistory ? `<button class="${currentView === "history" ? "active" : ""}" data-action="history">${icon("history")}<span class="side-nav-label">History</span></button>` : ""}
+	<button class="${currentView === "settings" ? "active" : ""}" data-action="settings">${icon("settings")}<span class="side-nav-label">Settings</span></button>
 	</nav>${streakWidget()}<button class="sidebar-info-button" data-action="start-tour">${icon("help")}<span>Tour</span></button><button class="sidebar-info-button" data-action="open-info">${icon("info")}<span>About</span></button></aside>
 	<div class="workspace-main">
 	<header class="topbar">
-		<div class="desktop-heading"><p class="top-kicker">A good day to try</p><p class="top-title">${currentView === "puzzles" ? "Your puzzle room" : currentView === "history" ? "Your practice history" : "Your learning nook"}</p></div>
+		<div class="desktop-heading"><p class="top-kicker">A good day to try</p><p class="top-title">${currentView === "puzzles" ? "Your puzzle room" : currentView === "history" ? "Your practice history" : currentView === "settings" ? "Your settings" : "Your learning nook"}</p></div>
 		<div class="top-actions">${authControl()}<a class="home-button" href="${homeHref()}" data-action="exit">Home</a></div>
 	</header>
 	<main class="workspace-content">
 	${siteSettings.maintenanceMode && state.isAdmin ? `<div class="announcement-bar tone-warning workspace-announcement" role="status">${icon("construction")}<span>Maintenance mode is ON — only admins can browse right now.</span></div>` : ""}
 	${announcementBar("workspace-announcement")}
-	${currentView === "puzzles" ? puzzleRoom() : currentView === "history" ? historyView() : learnView()}
+	${currentView === "puzzles" ? puzzleRoom() : currentView === "history" ? historyView() : currentView === "settings" ? userSettingsView() : learnView()}
 	<footer class="workspace-footer"><span>${icon("✦")} ${esc(siteSettings.footerText || "Made for curious minds")}</span><span class="mono">practice / pause / repeat</span></footer>
 	</main>
 	</div>
@@ -1491,7 +1648,9 @@ function render() {
 	const previousScrollTop = previousContent?.scrollTop;
 	const revealTrick = state.revealTrick;
 	const toastMarkup = state.toast ? `<div class="toast-banner toast-${esc(state.toast.type)}" role="status">${esc(state.toast.message)}</div>` : "";
-	const grainClass = siteSettings.showGrainTexture === false ? "" : "grain";
+	const prefs = loadUserPrefs();
+	const showGrain = prefs.showGrainTexture !== undefined ? Boolean(prefs.showGrainTexture) : siteSettings.showGrainTexture !== false;
+	const grainClass = showGrain ? "grain" : "";
 	const inMaintenanceForUser = siteSettings.maintenanceMode && !state.isAdmin;
 
 	app.innerHTML = `<div class="${grainClass} app-shell ${demoModeBar() ? "has-demo-bar" : ""}">${demoModeBar()}${inMaintenanceForUser ? maintenanceView() : state.screen === "landing" ? landingView() : workspaceView()}${renderTourOverlay()}${toastMarkup}</div>`;
@@ -1802,6 +1961,26 @@ app.addEventListener("click", async (event) => {
 		state.view = "history";
 		render();
 		if (state.user) fetchAttemptsIfNeeded();
+	} else if (action === "settings") {
+		state.screen = "workspace";
+		state.view = "settings";
+		render();
+		window.scrollTo({ top: 0, behavior: "smooth" });
+	} else if (action === "set-ui-style") {
+		switchUiStyle(target.dataset.style);
+	} else if (action === "set-user-theme") {
+		const prefs = loadUserPrefs();
+		prefs.themePreset = target.dataset.theme;
+		saveUserPrefs(prefs);
+		applySiteThemeAndBehavior();
+		showToast("Theme updated.", "ok");
+		render();
+	} else if (action === "reset-user-prefs") {
+		safeRemoveStorage(USER_PREFS_KEY);
+		state.shuffledChoiceCache = {};
+		applySiteThemeAndBehavior();
+		showToast("Preferences reset to defaults.", "ok");
+		render();
 	} else if (action === "toggle-sidebar") {
 		state.sidebarCollapsed = !state.sidebarCollapsed;
 		render();
@@ -1853,6 +2032,26 @@ app.addEventListener("change", (event) => {
 	if (event.target.matches('[data-action="subject"]')) {
 		const nextSubject = event.target.value;
 		navigateToPage(subjectHref(nextSubject));
+		return;
+	}
+	if (event.target.matches('[data-action="user-pref-toggle"]')) {
+		const key = event.target.dataset.pref;
+		const prefs = loadUserPrefs();
+		prefs[key] = Boolean(event.target.checked);
+		if (key === "sidebarCollapsed") state.sidebarCollapsed = prefs[key];
+		if (key === "showRoutineByDefault") state.routine = prefs[key];
+		if (key === "shuffleChoices") state.shuffledChoiceCache = {};
+		saveUserPrefs(prefs);
+		applySiteThemeAndBehavior();
+		render();
+		return;
+	}
+	if (event.target.matches('[data-action="user-pref-select"]')) {
+		const key = event.target.dataset.pref;
+		const prefs = loadUserPrefs();
+		prefs[key] = event.target.value;
+		saveUserPrefs(prefs);
+		render();
 	}
 });
 

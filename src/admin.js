@@ -40,6 +40,7 @@ import {
 
 const VIEW_MODE_KEY = "trick_ninza_view_mode";
 const TUTORIAL_KEY = "trick_ninza_tutorial_seen_v1";
+const UI_STYLE_KEY = "trick_ninza_ui_style";
 
 const root = document.getElementById("admin-app");
 
@@ -724,7 +725,20 @@ function renderSettingsTab() {
 					show("appearance")
 						? `<section class="surface admin-panel admin-form">
 					<h3>${icon("palette")} Appearance &amp; Layout</h3>
-					<label>Color theme preset</label>
+					<label>Interface style (this device)</label>
+					<div class="ui-style-grid">
+						<button type="button" class="ui-style-card selected" data-action="set-ui-style" data-style="iconic">
+							<span class="ui-style-icon">${icon("auto_awesome")}</span>
+							<strong>Iconic UI (Classic)</strong>
+							<span class="small-note">Signature Trick-Ninza look with warm tactile cards.</span>
+						</button>
+						<button type="button" class="ui-style-card" data-action="set-ui-style" data-style="material">
+							<span class="ui-style-icon">${icon("palette")}</span>
+							<strong>Material UI (Expressive)</strong>
+							<span class="small-note">Beer CSS Material Design 3 Expressive with dynamic colors &amp; dark mode.</span>
+						</button>
+					</div>
+					<label style="margin-top:12px;">Color theme preset</label>
 					<div class="admin-theme-picker">
 						${VALID_THEMES.map(
 							(id) => `<label class="admin-theme-option ${s.themePreset === id ? "selected" : ""}">
@@ -1249,6 +1263,16 @@ root.addEventListener("click", async (event) => {
 	if (action === "reset-tour-flag") {
 		safeRemoveStorage(TUTORIAL_KEY);
 		showToast("Tour reset! Open Demo User Mode to experience it again.", "ok");
+		return;
+	}
+	if (action === "set-ui-style") {
+		const style = btn.dataset.style === "material" ? "material" : "iconic";
+		safeSetStorage(UI_STYLE_KEY, style);
+		if (style === "material") {
+			window.location.href = "material.html#admin";
+		} else {
+			showToast("Already using Iconic UI.", "ok");
+		}
 		return;
 	}
 	if (action === "confirm-reset-settings") {

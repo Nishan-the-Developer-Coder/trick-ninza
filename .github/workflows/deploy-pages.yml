@@ -41,7 +41,7 @@ jobs:
       - name: Assemble static site artifact
         run: |
           mkdir -p _site
-          for file in index.html addition.html subtraction.html multiplication.html admin.html 404.html robots.txt sitemap.xml firebase-applet-config.json google716256c5752fd8c5.html; do
+          for file in index.html addition.html subtraction.html multiplication.html admin.html material.html 404.html robots.txt sitemap.xml firebase-applet-config.json google716256c5752fd8c5.html; do
             if [ -f "$file" ]; then cp "$file" _site/; fi
           done
           touch _site/.nojekyll
