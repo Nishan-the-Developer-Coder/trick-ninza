@@ -51,11 +51,82 @@ service cloud.firestore {
       return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
     }
 
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || (data[field] is bool);
+    }
+
+    function isValidOptionalInt(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidOptionalUrl(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is string &&
+        data[field].size() <= maxLen &&
+        (data[field] == '' || data[field].matches('^https?://.*'))
+      );
+    }
+
+    function isValidOptionalEnum(data, field, allowed) {
+      return !(field in data) || (data[field] is string && data[field] in allowed);
+    }
+
+    function isValidOptionalVideoUrl(data) {
+      return isValidOptionalUrl(data, 'videoUrl', 1000);
+    }
+
     function isValidStringList(val, minItems, maxItems) {
       return val is list &&
         val.size() >= minItems &&
         val.size() <= maxItems &&
         (val.size() == 0 || (val[0] is string && val[0].size() <= 400));
+    }
+
+    function siteSettingsKeys() {
+      return [
+        'announcement',
+        'announcementTone',
+        'announcementLink',
+        'announcementLinkLabel',
+        'siteTitle',
+        'brandTagline',
+        'heroEyebrow',
+        'heroHeadline',
+        'heroSubtitle',
+        'ctaLabel',
+        'routineTitle',
+        'routineText',
+        'footerText',
+        'featuredSubject',
+        'themePreset',
+        'showGrainTexture',
+        'compactMode',
+        'defaultSidebarCollapsed',
+        'enableTutorial',
+        'enableVideoSection',
+        'enablePuzzleRoom',
+        'enableHintHelper',
+        'enableLocalStorage',
+        'enableHistoryTab',
+        'enableMasteryBadges',
+        'showStreakWidget',
+        'showWarmupCard',
+        'showFeatureRow',
+        'autoExpandFirstTrick',
+        'showRoutineByDefault',
+        'shuffleChoices',
+        'dailyGoal',
+        'defaultDifficulty',
+        'hintRotationSeconds',
+        'maintenanceMode',
+        'maintenanceMessage',
+        'allowGuestPractice',
+        'allowGoogleSignIn',
+        'githubUrl',
+        'supportEmail',
+        'updatedAt',
+        'updatedBy'
+      ];
     }
 
     // ---- Validation blueprints ----
@@ -76,16 +147,17 @@ service cloud.firestore {
 
     function isValidTrick(data, trickId) {
       return data.keys().hasAll(['id', 'subjectId', 'title', 'label', 'duration', 'tint', 'description', 'formula', 'steps', 'sortOrder', 'updatedAt']) &&
-        data.keys().hasOnly(['id', 'subjectId', 'title', 'label', 'duration', 'tint', 'description', 'formula', 'steps', 'sortOrder', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'subjectId', 'title', 'label', 'duration', 'tint', 'description', 'formula', 'videoUrl', 'steps', 'sortOrder', 'updatedAt']) &&
         data.id == trickId &&
         isValidId(data.id) &&
-        data.subjectId in ['addition', 'subtraction', 'multiplication'] &&
+        isValidId(data.subjectId) &&
         isValidString(data.title, 1, 120) &&
         isValidString(data.label, 1, 60) &&
         isValidString(data.duration, 1, 40) &&
         data.tint in ['saffron', 'coral', 'blue'] &&
         isValidString(data.description, 1, 1000) &&
         isValidString(data.formula, 0, 300) &&
+        isValidOptionalVideoUrl(data) &&
         isValidStringList(data.steps, 0, 12) &&
         data.sortOrder is number &&
         data.sortOrder >= 0 &&
@@ -157,7 +229,7 @@ service cloud.firestore {
         data.userId == request.auth.uid &&
         isValidString(data.questionId, 1, 160) &&
         isValidId(data.trickId) &&
-        data.subjectId in ['addition', 'subtraction', 'multiplication'] &&
+        isValidId(data.subjectId) &&
         isValidString(data.equation, 0, 200) &&
         isValidString(data.selectedChoice, 1, 200) &&
         data.isCorrect is bool &&
@@ -179,13 +251,57 @@ service cloud.firestore {
         data.createdAt == request.time;
     }
 
+    function isValidSettingsText(data) {
+      return isValidString(data.announcement, 0, 240) &&
+        isValidOptionalEnum(data, 'announcementTone', ['info', 'success', 'warning']) &&
+        isValidOptionalUrl(data, 'announcementLink', 500) &&
+        isValidOptionalString(data, 'announcementLinkLabel', 50) &&
+        isValidOptionalString(data, 'siteTitle', 80) &&
+        isValidOptionalString(data, 'brandTagline', 140) &&
+        isValidOptionalString(data, 'heroEyebrow', 120) &&
+        isValidOptionalString(data, 'heroHeadline', 80) &&
+        isValidString(data.heroSubtitle, 0, 400) &&
+        isValidOptionalString(data, 'ctaLabel', 40) &&
+        isValidOptionalString(data, 'routineTitle', 100) &&
+        isValidString(data.routineText, 0, 300) &&
+        isValidOptionalString(data, 'footerText', 120) &&
+        isValidId(data.featuredSubject) &&
+        isValidOptionalString(data, 'maintenanceMessage', 300) &&
+        isValidOptionalUrl(data, 'githubUrl', 500) &&
+        isValidOptionalString(data, 'supportEmail', 254);
+    }
+
+    function isValidSettingsFlags(data) {
+      return isValidOptionalEnum(data, 'themePreset', ['ocean', 'forest', 'sunset', 'lavender', 'midnight']) &&
+        isValidOptionalBool(data, 'showGrainTexture') &&
+        isValidOptionalBool(data, 'compactMode') &&
+        isValidOptionalBool(data, 'defaultSidebarCollapsed') &&
+        isValidOptionalBool(data, 'enableTutorial') &&
+        isValidOptionalBool(data, 'enableVideoSection') &&
+        isValidOptionalBool(data, 'enablePuzzleRoom') &&
+        isValidOptionalBool(data, 'enableHintHelper') &&
+        isValidOptionalBool(data, 'enableLocalStorage') &&
+        isValidOptionalBool(data, 'enableHistoryTab') &&
+        isValidOptionalBool(data, 'enableMasteryBadges') &&
+        isValidOptionalBool(data, 'showStreakWidget') &&
+        isValidOptionalBool(data, 'showWarmupCard') &&
+        isValidOptionalBool(data, 'showFeatureRow') &&
+        isValidOptionalBool(data, 'autoExpandFirstTrick') &&
+        isValidOptionalBool(data, 'showRoutineByDefault') &&
+        isValidOptionalBool(data, 'shuffleChoices') &&
+        isValidOptionalInt(data, 'dailyGoal', 1, 200) &&
+        isValidOptionalEnum(data, 'defaultDifficulty', ['all', 'warm-up', 'stretch', 'challenge']) &&
+        isValidOptionalInt(data, 'hintRotationSeconds', 0, 300) &&
+        isValidOptionalBool(data, 'maintenanceMode') &&
+        isValidOptionalBool(data, 'allowGuestPractice') &&
+        isValidOptionalBool(data, 'allowGoogleSignIn');
+    }
+
     function isValidSettings(data) {
       return data.keys().hasAll(['announcement', 'heroSubtitle', 'routineText', 'featuredSubject', 'updatedAt', 'updatedBy']) &&
-        data.keys().hasOnly(['announcement', 'heroSubtitle', 'routineText', 'featuredSubject', 'updatedAt', 'updatedBy']) &&
-        isValidString(data.announcement, 0, 240) &&
-        isValidString(data.heroSubtitle, 0, 400) &&
-        isValidString(data.routineText, 0, 300) &&
-        data.featuredSubject in ['addition', 'subtraction', 'multiplication'] &&
+        data.keys().hasOnly(siteSettingsKeys()) &&
+        isValidSettingsText(data) &&
+        isValidSettingsFlags(data) &&
         data.updatedAt is timestamp &&
         data.updatedAt == request.time &&
         isValidId(data.updatedBy) &&
@@ -213,7 +329,7 @@ service cloud.firestore {
         existsAfter(/databases/$(database)/documents/subjects/$(incoming().subjectId));
       allow update: if isSignedIn() && isValidId(trickId) && isValidTrick(incoming(), trickId) && isAdmin() &&
         incoming().id == existing().id &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['subjectId', 'title', 'label', 'duration', 'tint', 'description', 'formula', 'steps', 'sortOrder', 'updatedAt']) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['subjectId', 'title', 'label', 'duration', 'tint', 'description', 'formula', 'videoUrl', 'steps', 'sortOrder', 'updatedAt']) &&
         existsAfter(/databases/$(database)/documents/subjects/$(incoming().subjectId));
       allow delete: if isSignedIn() && isValidId(trickId) && isAdmin();
     }
@@ -286,7 +402,7 @@ service cloud.firestore {
       allow list: if false;
       allow create: if isSignedIn() && settingId == 'site' && isValidSettings(incoming()) && isAdmin();
       allow update: if isSignedIn() && settingId == 'site' && isValidSettings(incoming()) && isAdmin() &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['announcement', 'heroSubtitle', 'routineText', 'featuredSubject', 'updatedAt', 'updatedBy']);
+        incoming().diff(existing()).affectedKeys().hasOnly(siteSettingsKeys());
       allow delete: if isSignedIn() && settingId == 'site' && isAdmin();
     }
   }

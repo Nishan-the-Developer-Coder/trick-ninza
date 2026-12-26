@@ -6,6 +6,9 @@ export const BOOTSTRAPPED_ADMIN_EMAIL = "nishansinghagomunda@gmail.com";
 export const VALID_SUBJECT_IDS = ["addition", "subtraction", "multiplication"];
 export const VALID_TINTS = ["saffron", "coral", "blue"];
 export const VALID_DIFFICULTIES = ["warm-up", "stretch", "challenge"];
+export const VALID_DEFAULT_DIFFICULTIES = ["all", "warm-up", "stretch", "challenge"];
+export const VALID_ANNOUNCEMENT_TONES = ["info", "success", "warning"];
+export const VALID_THEMES = ["ocean", "forest", "sunset", "lavender", "midnight"];
 
 export const DEFAULT_SUBJECTS = [
 	{
@@ -554,10 +557,46 @@ export const DEFAULT_QUESTIONS = [
 
 export const DEFAULT_SITE_SETTINGS = {
 	announcement: "",
+	announcementTone: "info",
+	announcementLink: "",
+	announcementLinkLabel: "Learn more",
+	siteTitle: "Trick-Ninza",
+	brandTagline: "math, made friendly, faster & easy, a webapp made by Nishan",
+	heroEyebrow: "Your friendly pocket practice space",
+	heroHeadline: "Think in shortcuts.",
 	heroSubtitle:
 		"Trick-Ninza turns fast math methods into small, friendly moves you can actually remember. Master addition, subtraction, and multiplication shortcuts.",
+	ctaLabel: "Get started",
+	routineTitle: "A tiny routine that sticks",
 	routineText: "4 min to learn a trick, 3 min to try it, 3 min to play with it. Stop while it still feels good.",
+	footerText: "Made for curious minds",
 	featuredSubject: "addition",
+	themePreset: "ocean",
+	showGrainTexture: true,
+	compactMode: false,
+	defaultSidebarCollapsed: false,
+	enableTutorial: true,
+	enableVideoSection: true,
+	enablePuzzleRoom: true,
+	enableHintHelper: true,
+	enableLocalStorage: true,
+	enableHistoryTab: true,
+	enableMasteryBadges: true,
+	showStreakWidget: true,
+	showWarmupCard: true,
+	showFeatureRow: true,
+	autoExpandFirstTrick: true,
+	showRoutineByDefault: false,
+	shuffleChoices: false,
+	dailyGoal: 5,
+	defaultDifficulty: "all",
+	hintRotationSeconds: 60,
+	maintenanceMode: false,
+	maintenanceMessage: "We are adding new mental-math tricks. Check back in a few minutes!",
+	allowGuestPractice: true,
+	allowGoogleSignIn: true,
+	githubUrl: "https://github.com/Nishan-the-Developer-Coder/trick-ninza",
+	supportEmail: "",
 };
 
 export const ID_REGEX = /^[a-zA-Z0-9_\-]+$/;
@@ -566,18 +605,122 @@ export function isValidId(value) {
 	return typeof value === "string" && value.length >= 1 && value.length <= 128 && ID_REGEX.test(value);
 }
 
-export function slugId(prefix, text) {
-	const base = String(text || "")
+export function slugifySubjectId(text) {
+	return String(text || "")
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, "-")
 		.replace(/^-+|-+$/g, "")
 		.slice(0, 48);
+}
+
+export function slugId(prefix, text) {
+	const base = slugifySubjectId(text);
 	const suffix = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 	return `${prefix}-${base || "item"}-${suffix}`.slice(0, 128);
 }
 
 function clampString(val, maxLen) {
 	return String(val ?? "").trim().slice(0, maxLen);
+}
+
+function clampInt(val, minVal, maxVal, fallback) {
+	const n = Math.round(Number(val));
+	if (!Number.isFinite(n)) return fallback;
+	return Math.max(minVal, Math.min(maxVal, n));
+}
+
+function toBool(val, fallback) {
+	if (typeof val === "boolean") return val;
+	if (val === "true" || val === "on" || val === "1") return true;
+	if (val === "false" || val === "off" || val === "0") return false;
+	return fallback;
+}
+
+export function sanitizeHttpUrl(val, maxLen = 500, label = "URL") {
+	const raw = clampString(val || "", maxLen);
+	if (!raw) return "";
+	let parsed;
+	try {
+		parsed = new URL(raw);
+	} catch {
+		throw new Error(`${label} must be a valid http:// or https:// address.`);
+	}
+	if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+		throw new Error(`${label} must start with http:// or https://.`);
+	}
+	return parsed.toString().slice(0, maxLen);
+}
+
+export function sanitizeVideoUrl(val) {
+	return sanitizeHttpUrl(val, 1000, "Video URL");
+}
+
+export function parseVideoSource(rawUrl) {
+	const originalUrl = String(rawUrl || "").trim();
+	if (!originalUrl) return { type: "none", embedUrl: "", originalUrl: "", label: "" };
+
+	let parsed;
+	try {
+		parsed = new URL(originalUrl);
+	} catch {
+		return { type: "none", embedUrl: "", originalUrl: "", label: "" };
+	}
+	if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+		return { type: "none", embedUrl: "", originalUrl: "", label: "" };
+	}
+
+	const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+	const path = parsed.pathname;
+
+	// YouTube (watch, youtu.be, shorts, embed, live)
+	if (host === "youtu.be") {
+		const id = path.replace(/^\/+/, "").split("/")[0];
+		if (/^[a-zA-Z0-9_-]{6,20}$/.test(id)) {
+			return { type: "youtube", embedUrl: `https://www.youtube-nocookie.com/embed/${id}`, originalUrl, label: "YouTube" };
+		}
+	}
+	if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+		let id = "";
+		if (path === "/watch") id = parsed.searchParams.get("v") || "";
+		else if (path.startsWith("/shorts/")) id = path.split("/shorts/")[1]?.split("/")[0] || "";
+		else if (path.startsWith("/embed/")) id = path.split("/embed/")[1]?.split("/")[0] || "";
+		else if (path.startsWith("/live/")) id = path.split("/live/")[1]?.split("/")[0] || "";
+		if (/^[a-zA-Z0-9_-]{6,20}$/.test(id)) {
+			return { type: "youtube", embedUrl: `https://www.youtube-nocookie.com/embed/${id}`, originalUrl, label: "YouTube" };
+		}
+	}
+
+	// Vimeo
+	if (host === "vimeo.com" || host === "player.vimeo.com") {
+		const m = path.match(/\/(?:video\/)?(\d{5,15})/);
+		if (m) {
+			return { type: "vimeo", embedUrl: `https://player.vimeo.com/video/${m[1]}`, originalUrl, label: "Vimeo" };
+		}
+	}
+
+	// Loom
+	if (host === "loom.com" || host.endsWith(".loom.com")) {
+		const m = path.match(/\/(?:share|embed)\/([a-zA-Z0-9]+)/);
+		if (m) {
+			return { type: "loom", embedUrl: `https://www.loom.com/embed/${m[1]}`, originalUrl, label: "Loom" };
+		}
+	}
+
+	// Google Drive video preview
+	if (host === "drive.google.com") {
+		const m = path.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+		if (m) {
+			return { type: "drive", embedUrl: `https://drive.google.com/file/d/${m[1]}/preview`, originalUrl, label: "Google Drive" };
+		}
+	}
+
+	// Direct video files (.mp4, .webm, .ogg, .m4v)
+	if (/\.(mp4|webm|ogg|m4v)(\?|#|$)/i.test(path)) {
+		return { type: "video", embedUrl: originalUrl, originalUrl, label: "Video file" };
+	}
+
+	// Generic HTTPS/HTTP embed URL fallback
+	return { type: "iframe", embedUrl: originalUrl, originalUrl, label: host || "External video" };
 }
 
 export function sanitizeSubjectPayload(input, id) {
@@ -594,13 +737,15 @@ export function sanitizeSubjectPayload(input, id) {
 export function sanitizeTrickPayload(input, id) {
 	const cleanId = clampString(id || input.id, 128);
 	if (!isValidId(cleanId)) throw new Error("Trick ID must use letters, numbers, hyphens, or underscores.");
-	const subjectId = VALID_SUBJECT_IDS.includes(input.subjectId) ? input.subjectId : "addition";
+	const candidateSubject = clampString(input.subjectId, 128);
+	const subjectId = isValidId(candidateSubject) ? candidateSubject : "addition";
 	const title = clampString(input.title, 120);
 	const label = clampString(input.label || "Shortcut", 60);
 	const duration = clampString(input.duration || "4 min", 40);
 	const tint = VALID_TINTS.includes(input.tint) ? input.tint : "saffron";
 	const description = clampString(input.description, 1000);
 	const formula = clampString(input.formula || "", 300);
+	const videoUrl = sanitizeVideoUrl(input.videoUrl || "");
 	const rawSteps = Array.isArray(input.steps)
 		? input.steps
 		: String(input.steps || "")
@@ -610,7 +755,7 @@ export function sanitizeTrickPayload(input, id) {
 	const steps = rawSteps.map((s) => clampString(s, 400)).filter(Boolean).slice(0, 12);
 	const sortOrder = Math.max(0, Math.min(1000, Number(input.sortOrder) || 0));
 	if (!title || !description) throw new Error("Trick title and description are required.");
-	return { id: cleanId, subjectId, title, label, duration, tint, description, formula, steps, sortOrder };
+	return { id: cleanId, subjectId, title, label, duration, tint, description, formula, videoUrl, steps, sortOrder };
 }
 
 export function sanitizeQuestionPayload(input, id) {
@@ -633,9 +778,68 @@ export function sanitizeQuestionPayload(input, id) {
 }
 
 export function sanitizeSettingsPayload(input) {
-	const announcement = clampString(input.announcement || "", 240);
-	const heroSubtitle = clampString(input.heroSubtitle || DEFAULT_SITE_SETTINGS.heroSubtitle, 400);
-	const routineText = clampString(input.routineText || DEFAULT_SITE_SETTINGS.routineText, 300);
-	const featuredSubject = VALID_SUBJECT_IDS.includes(input.featuredSubject) ? input.featuredSubject : "addition";
-	return { announcement, heroSubtitle, routineText, featuredSubject };
+	const d = DEFAULT_SITE_SETTINGS;
+	const announcement = clampString(input.announcement ?? "", 240);
+	const announcementTone = VALID_ANNOUNCEMENT_TONES.includes(input.announcementTone) ? input.announcementTone : d.announcementTone;
+	const announcementLink = sanitizeHttpUrl(input.announcementLink || "", 500, "Announcement link");
+	const announcementLinkLabel = clampString(input.announcementLinkLabel ?? d.announcementLinkLabel, 50) || d.announcementLinkLabel;
+	const siteTitle = clampString(input.siteTitle || d.siteTitle, 80);
+	const brandTagline = clampString(input.brandTagline ?? d.brandTagline, 140);
+	const heroEyebrow = clampString(input.heroEyebrow ?? d.heroEyebrow, 120);
+	const heroHeadline = clampString(input.heroHeadline || d.heroHeadline, 80);
+	const heroSubtitle = clampString(input.heroSubtitle || d.heroSubtitle, 400);
+	const ctaLabel = clampString(input.ctaLabel || d.ctaLabel, 40);
+	const routineTitle = clampString(input.routineTitle || d.routineTitle, 100);
+	const routineText = clampString(input.routineText || d.routineText, 300);
+	const footerText = clampString(input.footerText ?? d.footerText, 120);
+	const candidateFeatured = clampString(input.featuredSubject, 128);
+	const featuredSubject = isValidId(candidateFeatured) ? candidateFeatured : d.featuredSubject;
+	const themePreset = VALID_THEMES.includes(input.themePreset) ? input.themePreset : d.themePreset;
+	const defaultDifficulty = VALID_DEFAULT_DIFFICULTIES.includes(input.defaultDifficulty) ? input.defaultDifficulty : d.defaultDifficulty;
+	const maintenanceMessage = clampString(input.maintenanceMessage || d.maintenanceMessage, 300);
+	const githubUrl = sanitizeHttpUrl(input.githubUrl || "", 500, "GitHub URL");
+	const supportEmail = clampString(input.supportEmail || "", 254);
+
+	return {
+		announcement,
+		announcementTone,
+		announcementLink,
+		announcementLinkLabel,
+		siteTitle,
+		brandTagline,
+		heroEyebrow,
+		heroHeadline,
+		heroSubtitle,
+		ctaLabel,
+		routineTitle,
+		routineText,
+		footerText,
+		featuredSubject,
+		themePreset,
+		showGrainTexture: toBool(input.showGrainTexture, d.showGrainTexture),
+		compactMode: toBool(input.compactMode, d.compactMode),
+		defaultSidebarCollapsed: toBool(input.defaultSidebarCollapsed, d.defaultSidebarCollapsed),
+		enableTutorial: toBool(input.enableTutorial, d.enableTutorial),
+		enableVideoSection: toBool(input.enableVideoSection, d.enableVideoSection),
+		enablePuzzleRoom: toBool(input.enablePuzzleRoom, d.enablePuzzleRoom),
+		enableHintHelper: toBool(input.enableHintHelper, d.enableHintHelper),
+		enableLocalStorage: toBool(input.enableLocalStorage, d.enableLocalStorage),
+		enableHistoryTab: toBool(input.enableHistoryTab, d.enableHistoryTab),
+		enableMasteryBadges: toBool(input.enableMasteryBadges, d.enableMasteryBadges),
+		showStreakWidget: toBool(input.showStreakWidget, d.showStreakWidget),
+		showWarmupCard: toBool(input.showWarmupCard, d.showWarmupCard),
+		showFeatureRow: toBool(input.showFeatureRow, d.showFeatureRow),
+		autoExpandFirstTrick: toBool(input.autoExpandFirstTrick, d.autoExpandFirstTrick),
+		showRoutineByDefault: toBool(input.showRoutineByDefault, d.showRoutineByDefault),
+		shuffleChoices: toBool(input.shuffleChoices, d.shuffleChoices),
+		dailyGoal: clampInt(input.dailyGoal, 1, 200, d.dailyGoal),
+		defaultDifficulty,
+		hintRotationSeconds: clampInt(input.hintRotationSeconds, 0, 300, d.hintRotationSeconds),
+		maintenanceMode: toBool(input.maintenanceMode, d.maintenanceMode),
+		maintenanceMessage,
+		allowGuestPractice: toBool(input.allowGuestPractice, d.allowGuestPractice),
+		allowGoogleSignIn: toBool(input.allowGoogleSignIn, d.allowGoogleSignIn),
+		githubUrl,
+		supportEmail,
+	};
 }

@@ -221,7 +221,7 @@ export async function loadCatalog() {
 
 	try {
 		const [subSnap, trkSnap, qSnap, setSnap] = await Promise.all([
-			getDocs(query(collection(db, "subjects"), limit(20))),
+			getDocs(query(collection(db, "subjects"), limit(100))),
 			getDocs(query(collection(db, "tricks"), limit(200))),
 			getDocs(query(collection(db, "quiz_questions"), limit(500))),
 			getDoc(doc(db, "settings", "site")),
@@ -271,7 +271,7 @@ export async function recordPracticeAttempt(user, currentProfile, attempt) {
 			userId: user.uid,
 			questionId: String(attempt.questionId || "unknown").slice(0, 160),
 			trickId: isValidId(attempt.trickId) ? attempt.trickId : "add-left-right",
-			subjectId: ["addition", "subtraction", "multiplication"].includes(attempt.subjectId) ? attempt.subjectId : "addition",
+			subjectId: isValidId(attempt.subjectId) ? attempt.subjectId : "addition",
 			equation: String(attempt.equation || "").slice(0, 200),
 			selectedChoice: String(attempt.selectedChoice || "").slice(0, 200),
 			isCorrect: Boolean(attempt.isCorrect),
@@ -356,7 +356,7 @@ export async function loadAdminDashboardData() {
 	const { db } = await initFirebase();
 	try {
 		const [subSnap, trkSnap, qSnap, userSnap, attSnap, adminSnap, setSnap] = await Promise.all([
-			getDocs(query(collection(db, "subjects"), limit(20))),
+			getDocs(query(collection(db, "subjects"), limit(100))),
 			getDocs(query(collection(db, "tricks"), limit(200))),
 			getDocs(query(collection(db, "quiz_questions"), limit(500))),
 			getDocs(query(collection(db, "users"), limit(100))),
@@ -402,6 +402,33 @@ export async function saveSubject(input) {
 		return clean;
 	} catch (error) {
 		handleFirestoreError(error, OperationType.WRITE, `subjects/${clean.id}`);
+	}
+}
+
+export async function deleteSubject(subjectId) {
+	if (!isValidId(subjectId)) throw new Error("Invalid subject ID.");
+	const { db } = await initFirebase();
+	try {
+		const trkSnap = await getDocs(query(collection(db, "tricks"), where("subjectId", "==", subjectId), limit(200)));
+		const refsToDelete = [];
+		for (const trkDoc of trkSnap.docs) {
+			const qSnap = await getDocs(query(collection(db, "quiz_questions"), where("trickId", "==", trkDoc.id), limit(100)));
+			for (const qDoc of qSnap.docs) {
+				refsToDelete.push(qDoc.ref);
+			}
+			refsToDelete.push(trkDoc.ref);
+		}
+		refsToDelete.push(doc(db, "subjects", subjectId));
+
+		for (let i = 0; i < refsToDelete.length; i += 400) {
+			const batch = writeBatch(db);
+			for (const ref of refsToDelete.slice(i, i + 400)) {
+				batch.delete(ref);
+			}
+			await batch.commit();
+		}
+	} catch (error) {
+		handleFirestoreError(error, OperationType.DELETE, `subjects/${subjectId}`);
 	}
 }
 
